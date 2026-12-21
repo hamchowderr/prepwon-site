@@ -10,7 +10,6 @@ export const TOOLS = {
   googleMeet: tool("Google Meet", "google-meet.svg"),
   teams: tool("Microsoft Teams", "microsoft-teams.svg"),
   webex: tool("Webex", "webex.svg"),
-  pocket: tool("Pocket", "pocket.svg"),
   fluentcrm: tool("FluentCRM", "fluentcrm.svg"),
   gohighlevel: tool("GoHighLevel", "gohighlevel.png"),
   hubspot: tool("HubSpot", "hubspot.svg"),
@@ -57,5 +56,9 @@ export const TOOL_GROUPS: { title: string; does: string; tools: Tool[] }[] = [
   { title: "Team Chat", does: "Reports and summaries", tools: [TOOLS.slack, TOOLS.teams, TOOLS.telegram] },
 ];
 
-/** Where prepwon listens in, shown under the hero: the three meeting apps and the Pocket recorder for calls in person. */
-export const HERO_CAPTURE: Tool[] = [TOOLS.zoom, TOOLS.googleMeet, TOOLS.teams, TOOLS.pocket];
+/** The meeting apps named, with their logos, in the hero's "Live co-pilot for" line. */
+export const HERO_CALL_APPS = [
+  { ...TOOLS.zoom, label: "Zoom" },
+  { ...TOOLS.googleMeet, label: "Meet" },
+  { ...TOOLS.teams, label: "Teams" },
+];

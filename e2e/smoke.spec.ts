@@ -555,11 +555,13 @@ test("every playbook card types its price in", async ({ page }) => {
   }
 });
 
-test("the hero shows the meeting apps and Pocket", async ({ page }) => {
+test("the hero's co-pilot line shows the Zoom, Meet and Teams logos", async ({ page }) => {
   await page.goto(base() + "/");
-  const list = page.getByRole("list", { name: "Works with" });
-  await expect(list.getByRole("listitem")).toHaveText(["Zoom", "Google Meet", "Microsoft Teams", "Pocket"]);
-  for (const img of await list.locator("img").all()) {
+  const line = page.getByRole("link", { name: /Live co-pilot for/ });
+  await expect(line).toHaveText(/Live co-pilot for\s*Zoom,\s*Meet and\s*Teams\s*→/);
+  const logos = line.locator("img");
+  await expect(logos).toHaveCount(3);
+  for (const img of await logos.all()) {
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   }
 });
