@@ -13,6 +13,7 @@ import type { Tone } from "./logo";
  * a closed beta: on submit it goes to the app's sign-in page with what was
  * typed and join=1, so a new email lands on the waitlist and an approved one
  * gets its sign-in code. Without an email the sign-in page asks for it.
+ * A ?ref= share code on this page goes along, so the friend who shared it moves up.
  */
 export function StartForm({
   tone,
@@ -37,7 +38,7 @@ export function StartForm({
     const found = validateStart(fields, { email: askEmail });
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    window.location.assign(signInHref(fields));
+    window.location.assign(signInHref(fields, new URLSearchParams(window.location.search).get("ref") ?? ""));
   }
 
   const input = night

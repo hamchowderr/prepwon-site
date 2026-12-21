@@ -57,6 +57,13 @@ describe("signInHref", () => {
     expect(params.get("join")).toBe("1");
   });
 
+  it("passes on a friend's share code, and drops one that isn't a code", () => {
+    const fields = { email: "rep@acme.com", website: "acme.com" };
+    expect(new URL(signInHref(fields, " ABC23456 ")).searchParams.get("ref")).toBe("abc23456");
+    expect(new URL(signInHref(fields, "x")).searchParams.has("ref")).toBe(false);
+    expect(new URL(signInHref(fields, "<script>")).searchParams.has("ref")).toBe(false);
+  });
+
   it("leaves the email out when none was given", () => {
     expect(signInHref({ email: " ", website: "https://Acme.com/" })).toBe("https://app.prepwon.com/sign-in?website=acme.com&join=1");
   });

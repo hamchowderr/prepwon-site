@@ -49,11 +49,23 @@ export function validateStart(
   return errors;
 }
 
-/** The app's /sign-in?email=..&website=..&join=1 with the values normalized and URL-encoded; an empty email is left out. */
-export function signInHref(fields: StartFields): string {
+/** A friend's share code from a waitlist link (?ref=), or "" when it isn't one. */
+export function shareCode(input: string | null | undefined): string {
+  const code = (input ?? "").trim().toLowerCase();
+  return /^[a-z0-9]{6,16}$/.test(code) ? code : "";
+}
+
+/**
+ * The app's /sign-in?email=..&website=..&join=1 with the values normalized and
+ * URL-encoded; an empty email is left out. `ref` (a friend's share code from
+ * this page's ?ref=) moves that friend up the waitlist when this email joins.
+ */
+export function signInHref(fields: StartFields, ref = ""): string {
   const email = normalizeEmail(fields.email);
   const params = new URLSearchParams(email ? { email } : {});
   params.set("website", normalizeWebsite(fields.website));
   params.set("join", "1");
+  const code = shareCode(ref);
+  if (code) params.set("ref", code);
   return `${SIGN_IN_HREF}?${params.toString()}`;
 }

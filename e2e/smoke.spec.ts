@@ -104,6 +104,17 @@ test("/start sends the website and email to the app", async ({ page }) => {
   expect(url.searchParams.get("join")).toBe("1");
 });
 
+test("/start passes a friend's share code on to the app", async ({ page }) => {
+  await stubApp(page);
+  await page.goto(base() + "/start?ref=abc23456");
+  const form = page.locator("main form").first();
+  await form.getByLabel(/website/i).fill("acme.com");
+  await form.getByLabel(/email/i).fill("rep@acme.com");
+  await form.getByRole("button", { name: "Join the Waitlist" }).click();
+  await page.waitForURL(/\/sign-in\?/);
+  expect(new URL(page.url()).searchParams.get("ref")).toBe("abc23456");
+});
+
 test("/start shows how to fix an invalid entry and stays put", async ({ page }) => {
   await page.goto(base() + "/start");
   const form = page.locator("main form").first();
