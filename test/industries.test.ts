@@ -46,3 +46,19 @@ describe("filterPlaybooks", () => {
     expect(filterPlaybooks(none, "margin")).toEqual([]);
   });
 });
+
+describe("starter library", () => {
+  it("lists the app's 12 services and 23 industries, each once", async () => {
+    const { FIXES, INDUSTRY_PLAYBOOKS } = await import("@/lib/library");
+    expect(FIXES).toHaveLength(12);
+    expect(new Set(FIXES.map((f) => f.name)).size).toBe(12);
+    expect(INDUSTRY_PLAYBOOKS).toHaveLength(23);
+    expect(new Set(INDUSTRY_PLAYBOOKS).size).toBe(23);
+  });
+
+  it("puts every service under one of the five numbers", async () => {
+    const { FIXES, LEVER_ORDER, fixesFor } = await import("@/lib/library");
+    for (const { lever } of LEVER_ORDER) expect(fixesFor(lever).length, lever).toBeGreaterThan(0);
+    expect(LEVER_ORDER.flatMap(({ lever }) => fixesFor(lever))).toHaveLength(FIXES.length);
+  });
+});

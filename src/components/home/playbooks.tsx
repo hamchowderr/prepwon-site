@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { FIXES, INDUSTRY_PLAYBOOKS } from "@/lib/library";
 import { cn } from "@/lib/utils";
 import { filterPlaybooks, type Industry, type Lever } from "./industries";
 import { IndustryPicker, PerIndustry } from "./picker";
@@ -15,40 +17,38 @@ const FILTERS: { label: string; lever?: Lever }[] = [
 ];
 
 /**
- * One playbook card. Every card types its sample price in, holds it and clears it on a loop
- * (`.typ`, off when reduced motion is asked for). Cards start at different times so they
- * don't type in step.
+ * One playbook row: an open row with a thin rule, no box, so a filter that leaves one or two
+ * playbooks never stretches a card. Every row types its sample price in, holds it and clears
+ * it on a loop (`.typ`, off when reduced motion is asked for). Rows start at different times
+ * so they don't type in step.
  */
-function PlaybookCard({ playbook, index }: { playbook: Industry["playbooks"][number]; index: number }) {
+function PlaybookRow({ playbook, index }: { playbook: Industry["playbooks"][number]; index: number }) {
   return (
     <li
       data-testid="playbook-card"
-      className="pn flex flex-col gap-[12px] rounded-[16px] [border-color:rgba(242,184,154,.45)] p-[20px] [box-shadow:0_30px_80px_-40px_rgba(242,184,154,.45)]"
+      className="grid grid-cols-[1fr_150px_auto] items-center gap-[28px] [border-top:1px_solid_rgba(241,236,246,.10)] py-[20px] max-[760px]:grid-cols-[1fr_auto] max-[760px]:gap-x-[16px] max-[760px]:gap-y-[14px]"
     >
-      <div className="flex items-center justify-between gap-[10px]">
-        <span className="ml text-[10.5px] text-[#f2b89a]">Fixes {playbook.lever}</span>
-        <span className="font-mono text-[11px] text-[#9a96aa]">{playbook.questions} questions</span>
+      <div className="flex min-w-0 flex-col gap-[4px] max-[760px]:col-span-2">
+        <span className="ml text-[10.5px]">
+          <span className="text-[#f2b89a]">Fixes {playbook.lever}</span> · {playbook.questions} questions
+        </span>
+        <h3 className="m-0 font-serif text-[26px] leading-[1.1] font-normal tracking-[-0.03em]">{playbook.name}</h3>
+        <span className="text-[15px] text-[#9a96aa]">{playbook.audience}</span>
       </div>
-      <h3 className="m-0 font-serif text-[26px] leading-[1.1] font-normal tracking-[-0.03em]">
-        {playbook.name}
-      </h3>
-      <span className="text-[14px] text-[#9a96aa]">{playbook.audience}</span>
-      <div className="mt-auto flex min-h-[44px] items-center justify-between gap-[10px] [border-top:1px_solid_rgba(241,236,246,.10)] pt-[12px]">
-        <div className="flex flex-col gap-[2px]">
-          <span className="ml text-[10px]">Your Price</span>
-          <div
-            className="typ overflow-hidden font-mono text-[15px] whitespace-nowrap text-[#f3efe7] [border-right:2px_solid_#f2b89a]"
-            style={{
-              width: `${playbook.price.length}ch`,
-              animationDelay: `${index * -0.8}s`,
-              ["--w" as string]: `${playbook.price.length}ch`,
-            }}
-          >
-            {playbook.price}
-          </div>
+      <div className="flex flex-col gap-[2px]">
+        <span className="ml text-[10px]">Your Price</span>
+        <div
+          className="typ overflow-hidden font-mono text-[16px] whitespace-nowrap text-[#f3efe7] [border-right:2px_solid_#f2b89a]"
+          style={{
+            width: `${playbook.price.length}ch`,
+            animationDelay: `${index * -0.8}s`,
+            ["--w" as string]: `${playbook.price.length}ch`,
+          }}
+        >
+          {playbook.price}
         </div>
-        <span className="b bp min-h-[38px] p-[0_14px] text-[13px] text-[#1e2033]">Added ✓</span>
       </div>
+      <span className="b bp min-h-[38px] p-[0_14px] text-[13px] text-[#1e2033]">Added ✓</span>
     </li>
   );
 }
@@ -94,9 +94,9 @@ export function Playbooks() {
           {(ind) => {
             const shown = filterPlaybooks(ind.playbooks, lever);
             return shown.length > 0 ? (
-              <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-[16px] p-0">
+              <ul className="m-0 flex list-none flex-col p-0 [border-bottom:1px_solid_rgba(241,236,246,.10)]">
                 {shown.map((p, i) => (
-                  <PlaybookCard key={p.name} playbook={p} index={i} />
+                  <PlaybookRow key={p.name} playbook={p} index={i} />
                 ))}
               </ul>
             ) : (
@@ -106,6 +106,9 @@ export function Playbooks() {
             );
           }}
         </PerIndustry>
+        <Link href="/playbooks" className="b bg self-start">
+          See All {FIXES.length} Services and {INDUSTRY_PLAYBOOKS.length} Industries <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

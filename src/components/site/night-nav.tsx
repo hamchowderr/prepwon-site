@@ -23,7 +23,7 @@ export const MENUS: Menu[] = [
     entries: [
       { href: "/product", title: "How It Works", line: "From a booking to a better sales call", Icon: Route },
       { href: "/product#report", title: "The Pre-Call Report", line: "What you know before you say hello", Icon: FileText },
-      { href: "/#playbooks", title: "Playbooks", line: "Your services and prices, shared by every rep", Icon: Layers },
+      { href: "/playbooks", title: "Playbooks", line: "Your services and prices, shared by every rep", Icon: Layers },
     ],
   },
   {

@@ -20,6 +20,7 @@ export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
     title: "Product",
     links: [
       { href: "/product", label: "How It Works" },
+      { href: "/playbooks", label: "Playbooks" },
       { href: "/integrations", label: "Integrations" },
       { href: START_HREF, label: "Start Free" },
     ],
