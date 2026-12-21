@@ -554,3 +554,12 @@ test("every playbook card types its price in", async ({ page }) => {
     await expect(price).toHaveCSS("animation-name", "typ");
   }
 });
+
+test("the hero shows the meeting apps and Pocket", async ({ page }) => {
+  await page.goto(base() + "/");
+  const list = page.getByRole("list", { name: "Works with" });
+  await expect(list.getByRole("listitem")).toHaveText(["Zoom", "Google Meet", "Microsoft Teams", "Pocket"]);
+  for (const img of await list.locator("img").all()) {
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
+});

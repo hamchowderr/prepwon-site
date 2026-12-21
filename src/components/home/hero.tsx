@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { CreditCard, Globe, MailCheck } from "lucide-react";
 import { StartForm } from "@/components/site/start-form";
+import { ToolLogo } from "@/components/site/tool-logo";
+import { HERO_CAPTURE } from "@/lib/integrations";
 import { cn } from "@/lib/utils";
 import type { Industry } from "./industries";
 import { INDUSTRIES } from "./industries";
@@ -150,6 +152,20 @@ export function Hero() {
               </li>
             ))}
           </ul>
+          <div className="up d4 flex flex-col items-center gap-[10px]">
+            <span className="ml text-[10.5px] text-[#9a96aa]">Works With</span>
+            <ul
+              aria-label="Works with"
+              className="m-0 flex list-none flex-wrap justify-center gap-x-[18px] gap-y-[10px] p-0 text-[13.5px] text-[#f3efe7]"
+            >
+              {HERO_CAPTURE.map((t) => (
+                <li key={t.name} className="flex items-center gap-[8px]">
+                  <ToolLogo src={t.logo} alt="" size={16} className="h-[26px] w-[26px] rounded-[7px]" />
+                  {t.name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div className="up d3 flex min-w-0 flex-col gap-[12px]">
           <div className="flex flex-col gap-[8px]">
