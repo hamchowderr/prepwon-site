@@ -55,3 +55,10 @@ export const TOOL_GROUPS: { title: string; does: string; tools: Tool[] }[] = [
   },
   { title: "Team Chat", does: "Reports and summaries", tools: [TOOLS.slack, TOOLS.teams, TOOLS.telegram] },
 ];
+
+/** The meeting apps named, with their logos, in the hero's "Live co-pilot for" line. */
+export const HERO_CALL_APPS = [
+  { ...TOOLS.zoom, label: "Zoom" },
+  { ...TOOLS.googleMeet, label: "Meet" },
+  { ...TOOLS.teams, label: "Teams" },
+];
