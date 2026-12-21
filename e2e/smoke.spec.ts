@@ -542,3 +542,15 @@ test("app addresses on this domain forward to the app", async ({ request }) => {
     expect(res.headers().location).toBe(to);
   }
 });
+
+test("every playbook card types its price in", async ({ page }) => {
+  await page.goto(base() + "/");
+  const cards = page.locator("#playbooks").getByTestId("playbook-card").filter({ visible: true });
+  const count = await cards.count();
+  expect(count).toBeGreaterThan(1);
+  for (let i = 0; i < count; i++) {
+    const price = cards.nth(i).locator(".typ");
+    await expect(price).toHaveText(/^\$[\d,]+ (\/ mo|once)$/);
+    await expect(price).toHaveCSS("animation-name", "typ");
+  }
+});

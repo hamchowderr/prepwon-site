@@ -18,6 +18,10 @@ describe("INDUSTRIES", () => {
     expect(industry.playbooks.length).toBeGreaterThan(0);
   });
 
+  it.each(INDUSTRIES.map((i) => [i.id, i] as const))("%s gives every playbook a sample price", (_id, industry) => {
+    for (const p of industry.playbooks) expect(p.price, p.name).toMatch(/^\$[\d,]+ (\/ mo|once)$/);
+  });
+
   it("never uses the banned word for a user", () => {
     expect(JSON.stringify(INDUSTRIES)).not.toMatch(BANNED);
   });

@@ -14,14 +14,16 @@ const FILTERS: { label: string; lever?: Lever }[] = [
   { label: "Margin", lever: "margin" },
 ];
 
-function PlaybookCard({ playbook }: { playbook: Industry["playbooks"][number] }) {
-  const added = playbook.price !== undefined;
+/**
+ * One playbook card. Every card types its sample price in, holds it and clears it on a loop
+ * (`.typ`, off when reduced motion is asked for). Cards start at different times so they
+ * don't type in step.
+ */
+function PlaybookCard({ playbook, index }: { playbook: Industry["playbooks"][number]; index: number }) {
   return (
     <li
-      className={cn(
-        "pn flex flex-col gap-[12px] rounded-[16px] p-[20px]",
-        added && "[border-color:rgba(242,184,154,.45)] [box-shadow:0_30px_80px_-40px_rgba(242,184,154,.45)]",
-      )}
+      data-testid="playbook-card"
+      className="pn flex flex-col gap-[12px] rounded-[16px] [border-color:rgba(242,184,154,.45)] p-[20px] [box-shadow:0_30px_80px_-40px_rgba(242,184,154,.45)]"
     >
       <div className="flex items-center justify-between gap-[10px]">
         <span className="ml text-[10.5px] text-[#f2b89a]">Fixes {playbook.lever}</span>
@@ -34,23 +36,18 @@ function PlaybookCard({ playbook }: { playbook: Industry["playbooks"][number] })
       <div className="mt-auto flex min-h-[44px] items-center justify-between gap-[10px] [border-top:1px_solid_rgba(241,236,246,.10)] pt-[12px]">
         <div className="flex flex-col gap-[2px]">
           <span className="ml text-[10px]">Your Price</span>
-          {added ? (
-            <div
-              className="typ overflow-hidden font-mono text-[15px] whitespace-nowrap text-[#f3efe7] [border-right:2px_solid_#f2b89a]"
-              style={{
-                width: `${playbook.price!.length}ch`,
-                ["--w" as string]: `${playbook.price!.length}ch`,
-              }}
-            >
-              {playbook.price}
-            </div>
-          ) : (
-            <span className="text-[14px] text-[#9a96aa]">Set your price</span>
-          )}
+          <div
+            className="typ overflow-hidden font-mono text-[15px] whitespace-nowrap text-[#f3efe7] [border-right:2px_solid_#f2b89a]"
+            style={{
+              width: `${playbook.price.length}ch`,
+              animationDelay: `${index * -0.8}s`,
+              ["--w" as string]: `${playbook.price.length}ch`,
+            }}
+          >
+            {playbook.price}
+          </div>
         </div>
-        <span className={cn("b min-h-[38px] p-[0_14px] text-[13px]", added ? "bp text-[#1e2033]" : "bg")}>
-          {added ? "Added ✓" : "Add"}
-        </span>
+        <span className="b bp min-h-[38px] p-[0_14px] text-[13px] text-[#1e2033]">Added ✓</span>
       </div>
     </li>
   );
@@ -98,8 +95,8 @@ export function Playbooks() {
             const shown = filterPlaybooks(ind.playbooks, lever);
             return shown.length > 0 ? (
               <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-[16px] p-0">
-                {shown.map((p) => (
-                  <PlaybookCard key={p.name} playbook={p} />
+                {shown.map((p, i) => (
+                  <PlaybookCard key={p.name} playbook={p} index={i} />
                 ))}
               </ul>
             ) : (
