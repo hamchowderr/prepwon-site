@@ -194,7 +194,7 @@ function SiteRead({ ind }: { ind: Industry }) {
 }
 
 /** The pre-call report the rep gets. */
-function BriefSheet({ ind }: { ind: Industry }) {
+export function BriefSheet({ ind }: { ind: Industry }) {
   const b = ind.brief;
   return (
     <article
