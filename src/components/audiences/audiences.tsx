@@ -142,7 +142,7 @@ export function AudienceHero() {
           </p>
           <div className="up d3 flex flex-wrap gap-[12px]">
             <Link href="/start" className="b bp text-[#1e2033]">
-              Start Free <span aria-hidden="true">→</span>
+              Join the Beta <span aria-hidden="true">→</span>
             </Link>
             <a href="#teams-story" className="b bg">
               See How Builders Use It

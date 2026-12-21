@@ -1,8 +1,9 @@
 import { SIGN_IN_HREF } from "./site";
 
 /**
- * The start forms send people to the app's sign-in page with what they typed,
- * so the sign-in page can send the code and remember their company website.
+ * The start forms send people to the app's sign-in page with what they typed
+ * and join=1. prepwon is a closed beta: the app puts a new email on the
+ * waitlist, and sends an approved one its sign-in code.
  */
 export type StartFields = { email: string; website: string };
 
@@ -42,16 +43,17 @@ export function validateStart(
   else if (!HOST.test(website))
     errors.website = "That doesn't look like a website. Try yourcompany.com.";
   if (!ask.email) return errors;
-  if (!email) errors.email = "Enter your work email so we can send the code.";
+  if (!email) errors.email = "Enter your work email so we can tell you when your spot opens.";
   else if (!EMAIL.test(email))
     errors.email = "That doesn't look like an email. Try you@yourcompany.com.";
   return errors;
 }
 
-/** The app's /sign-in?email=..&website=.. with the values normalized and URL-encoded; an empty email is left out. */
+/** The app's /sign-in?email=..&website=..&join=1 with the values normalized and URL-encoded; an empty email is left out. */
 export function signInHref(fields: StartFields): string {
   const email = normalizeEmail(fields.email);
   const params = new URLSearchParams(email ? { email } : {});
   params.set("website", normalizeWebsite(fields.website));
+  params.set("join", "1");
   return `${SIGN_IN_HREF}?${params.toString()}`;
 }

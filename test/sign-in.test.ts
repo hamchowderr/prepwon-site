@@ -50,13 +50,14 @@ describe("validateStart", () => {
 describe("signInHref", () => {
   it("builds the app's sign-in address with normalized, encoded email and website", () => {
     const href = signInHref({ email: " Rep+Calls@Acme.com ", website: "https://Acme.com/" });
-    expect(href).toBe("https://app.prepwon.com/sign-in?email=rep%2Bcalls%40acme.com&website=acme.com");
+    expect(href).toBe("https://app.prepwon.com/sign-in?email=rep%2Bcalls%40acme.com&website=acme.com&join=1");
     const params = new URL(href).searchParams;
     expect(params.get("email")).toBe("rep+calls@acme.com");
     expect(params.get("website")).toBe("acme.com");
+    expect(params.get("join")).toBe("1");
   });
 
   it("leaves the email out when none was given", () => {
-    expect(signInHref({ email: " ", website: "https://Acme.com/" })).toBe("https://app.prepwon.com/sign-in?website=acme.com");
+    expect(signInHref({ email: " ", website: "https://Acme.com/" })).toBe("https://app.prepwon.com/sign-in?website=acme.com&join=1");
   });
 });

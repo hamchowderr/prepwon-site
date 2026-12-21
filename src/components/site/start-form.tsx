@@ -9,9 +9,10 @@ import { cn } from "@/lib/utils";
 import type { Tone } from "./logo";
 
 /**
- * Company website, plus the work email unless `askEmail` is false. On submit
- * it goes to the app's sign-in page with what was typed; with an email the sign-in page
- * sends the code at once, without one it asks for the email there.
+ * Company website, plus the work email unless `askEmail` is false. prepwon is
+ * a closed beta: on submit it goes to the app's sign-in page with what was
+ * typed and join=1, so a new email lands on the waitlist and an approved one
+ * gets its sign-in code. Without an email the sign-in page asks for it.
  */
 export function StartForm({
   tone,
@@ -52,7 +53,7 @@ export function StartForm({
   return (
     <form
       noValidate
-      aria-label="Start free"
+      aria-label="Join the beta"
       onSubmit={onSubmit}
       className={cn(
         "flex flex-col gap-[14px]",
@@ -121,7 +122,7 @@ export function StartForm({
             : "btn pri min-h-[48px] rounded-[6px] px-[20px] text-[16px]",
         )}
       >
-        {askEmail ? "Email Me a Sign-In Code" : "Start Free"}{" "}
+        {askEmail ? "Join the Waitlist" : "Join the Beta"}{" "}
         {night && <span aria-hidden="true">→</span>}
       </Button>
     </form>
