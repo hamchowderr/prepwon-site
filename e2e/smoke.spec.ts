@@ -5,6 +5,7 @@ const ROUTES = [
   { path: "/product", heading: /From a Booking to a\s+Better\s+Sales Call\./i },
   { path: "/who-its-for", heading: /Made for the people who build\./i },
   { path: "/integrations", heading: /Works with the tools you already use\./i },
+  { path: "/playbooks", heading: /Every Playbook You\s+Start\s+With\./i },
   { path: "/start", heading: /Start free/i },
 ];
 
@@ -543,7 +544,7 @@ test("app addresses on this domain forward to the app", async ({ request }) => {
   }
 });
 
-test("every playbook card types its price in", async ({ page }) => {
+test("every playbook row types its price in", async ({ page }) => {
   await page.goto(base() + "/");
   const cards = page.locator("#playbooks").getByTestId("playbook-card").filter({ visible: true });
   const count = await cards.count();
@@ -573,4 +574,27 @@ test("on a phone the co-pilot line breaks only before the app names", async ({ b
   const tops = await line.locator("img").evaluateAll((imgs) => imgs.map((i) => Math.round(i.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
   await page.close();
+});
+
+test("a filter that leaves one playbook shows one short row, not a stretched card", async ({ page }) => {
+  await page.goto(base() + "/");
+  const section = page.locator("#playbooks");
+  await section.getByRole("button", { name: "Average Sale" }).click();
+  const rows = section.getByTestId("playbook-card").filter({ visible: true });
+  await expect(rows).toHaveCount(1);
+  const row = rows.first();
+  const box = (await row.boundingBox())!;
+  expect(box.height).toBeLessThan(160);
+  // Open row: no box around it.
+  await expect(row).toHaveCSS("border-left-width", "0px");
+  await expect(row).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
+
+test("the home playbooks link to the page with every playbook", async ({ page }) => {
+  await page.goto(base() + "/");
+  await page.locator("#playbooks").getByRole("link", { name: /See All 12 Services and 23 Industries/ }).click();
+  await expect(page).toHaveURL(/\/playbooks$/);
+  await expect(page.getByTestId("service")).toHaveCount(12);
+  await expect(page.getByTestId("service-group")).toHaveCount(5);
+  await expect(page.getByTestId("industry")).toHaveCount(23);
 });
