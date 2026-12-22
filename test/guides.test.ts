@@ -13,7 +13,7 @@ describe("guides", () => {
   it("cover 17 industries, each with its own page, title and description", () => {
     expect(GUIDES).toHaveLength(17);
     expect(GUIDE_HREFS).toEqual(GUIDES.map(guideHref));
-    for (const key of ["slug", "industry", "title", "description"] as const) {
+    for (const key of ["slug", "industry", "icon", "title", "description"] as const) {
       expect(new Set(GUIDES.map((g) => g[key])).size, key).toBe(GUIDES.length);
     }
   });

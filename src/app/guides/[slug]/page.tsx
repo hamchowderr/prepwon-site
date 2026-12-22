@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GuideClosing, PickTheFix, QuestionList, QuestionSection, Sources } from "@/components/guides/guide";
+import { GuideClosing, IndustryIcon, PickTheFix, QuestionList, QuestionSection, Sources } from "@/components/guides/guide";
 import { HeroBackdrop } from "@/components/home/hero";
 import { SiteShell } from "@/components/site/shell";
 import { GUIDES_HREF } from "@/lib/guide-links";
@@ -33,6 +33,10 @@ export default async function GuidePage({ params }: Props) {
         <section className="relative p-[76px_0_110px] max-[760px]:pb-[64px]">
           <div className="w grid grid-cols-[repeat(auto-fit,minmax(min(520px,100%),1fr))] items-center gap-[48px]">
             <div className="flex flex-col gap-[24px]">
+              <p className="up d1 m-0 flex items-center gap-[14px] text-[17px] font-semibold text-[#f3efe7]">
+                <IndustryIcon Icon={guide.icon} />
+                {guide.industry}
+              </p>
               <h1 className="h1 up d1 m-0 font-serif text-[68px] leading-[1] font-normal tracking-[-0.05em] max-[760px]:text-[44px]!">
                 {guide.title}{" "}
                 <span className="bg-[linear-gradient(100deg,#f2b89a_10%,#e9e2f2_90%)] bg-clip-text pr-[.06em] text-transparent italic [-webkit-background-clip:text]">

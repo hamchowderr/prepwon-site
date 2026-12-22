@@ -1,8 +1,10 @@
+import { AirVent } from "lucide-react";
 import type { Guide } from "./types";
 
 export const HVAC: Guide = {
   slug: "hvac-owner-questions",
   industry: "HVAC",
+  icon: AirVent,
   title: "Five Questions to Ask an HVAC Owner",
   card: "HVAC *Owner.*",
   description:
