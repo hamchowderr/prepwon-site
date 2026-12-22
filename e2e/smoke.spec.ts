@@ -67,6 +67,41 @@ test("header menus open a panel that leads to each page", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+for (const width of [800, 1440]) {
+  test(`header menus at ${width}px open sideways in rows, inside the window`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base() + "/");
+    const nav = page.locator("header nav").first();
+    for (const [name, perRow] of [["Product", 3], ["Who It's For", 3], ["Integrations", 4]] as const) {
+      await expect(async () => {
+        await page.mouse.move(0, 0);
+        await nav.getByRole("button", { name, exact: true }).hover();
+        await expect(nav.locator("[data-entries]").last()).toBeVisible({ timeout: 1000 });
+      }).toPass({ timeout: 10_000 });
+      const panel = nav.locator("[data-entries]").last();
+      await panel.evaluate((el) => Promise.all(el.closest("nav")!.getAnimations({ subtree: true }).map((a) => a.finished)));
+      const tops = await panel.locator("[data-entry]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+      // The first row holds a full row of entries side by side, not one stacked list.
+      expect(tops.filter((t) => t === tops[0]).length).toBe(perRow);
+      // Every row is full: each row's last entry ends at the panel's right edge, with no gaps.
+      const edges = await panel.evaluate((el) => {
+        const right = Math.round(el.getBoundingClientRect().right);
+        const rows = new Map<number, number>();
+        for (const e of el.querySelectorAll("[data-entry]")) {
+          const r = e.getBoundingClientRect();
+          rows.set(Math.round(r.top), Math.max(rows.get(Math.round(r.top)) ?? 0, Math.round(r.right)));
+        }
+        return [...rows.values()].map((r) => right - r);
+      });
+      for (const gap of edges) expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+      const box = (await nav.locator(".nav-viewport").boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(box.width).toBeGreaterThan(box.height);
+    }
+  });
+}
+
 test("every header menu entry points at a page or section that exists", async ({ page }) => {
   await page.goto(base() + "/");
   const nav = page.locator("header nav").first();
