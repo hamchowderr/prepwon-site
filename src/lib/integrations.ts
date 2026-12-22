@@ -57,7 +57,13 @@ export const TOOL_GROUPS: { title: string; does: string; tools: Tool[] }[] = [
 ];
 
 /** Tools a new account can connect today, for the beta page. Add one only once the app connects it. */
-export const WORKS_WITH = [TOOLS.googleCalendar, TOOLS.outlookCalendar, TOOLS.gohighlevel, TOOLS.hubspot];
+export const WORKS_WITH = [
+  TOOLS.googleCalendar,
+  TOOLS.outlookCalendar,
+  TOOLS.gohighlevel,
+  TOOLS.hubspot,
+  TOOLS.salesforce,
+];
 
 /** The meeting apps named, with their logos, in the hero's "Live co-pilot for" line. */
 export const HERO_CALL_APPS = [

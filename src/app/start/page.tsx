@@ -193,11 +193,14 @@ export default function StartPage() {
               </div>
             ))}
           </div>
-          <div aria-label="Works With" className="flex flex-col items-center gap-[14px]">
+          <div className="flex flex-col items-center gap-[14px]">
             <span className="ml text-[11px]">Works With</span>
-            <ul className="m-0 grid list-none grid-cols-2 gap-x-[24px] gap-y-[14px] p-0 text-[14px] text-[#c9c5d6] sm:flex sm:gap-x-[32px]">
+            <ul
+              aria-label="Works With"
+              className="m-0 flex max-w-[440px] list-none flex-wrap justify-center gap-x-[14px] gap-y-[14px] p-0 text-[13px] text-[#c9c5d6] sm:gap-x-[32px] sm:text-[14px] lg:max-w-none"
+            >
               {WORKS_WITH.map((t) => (
-                <li key={t.name} className="flex items-center gap-[10px] whitespace-nowrap">
+                <li key={t.name} className="flex items-center gap-[7px] whitespace-nowrap sm:gap-[10px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={t.logo} alt="" width={20} height={20} className="h-[20px] w-[20px] flex-none object-contain" />
                   {t.name}

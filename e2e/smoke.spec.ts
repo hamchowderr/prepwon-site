@@ -125,7 +125,7 @@ test("/start shows a report, the beta deal and the beta questions", async ({ pag
   await expect(page.getByText(/Each friend who joins with it moves you up 5 spots/)).toBeVisible();
 });
 
-for (const width of [390, 1280]) {
+for (const width of [360, 390, 1280]) {
   test(`/start at ${width}px: beta badge, one form box, check row, only tools that connect`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(base() + "/start");
@@ -137,7 +137,11 @@ for (const width of [390, 1280]) {
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(width);
     const text = await page.locator("main").innerText();
-    expect(text).not.toMatch(/Salesforce|FluentCRM/);
+    expect(text).not.toMatch(/FluentCRM/);
+    const tools = page.getByRole("list", { name: "Works With" }).getByRole("listitem");
+    await expect(tools.filter({ hasText: "Salesforce" })).toBeVisible();
+    const tops = await tools.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(tops.filter((top) => top === Math.max(...tops)).length).toBeGreaterThan(1);
     expect(text).not.toMatch(/sample/i);
     const h1 = page.getByRole("heading", { level: 1 });
     const lh = await h1.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight));
