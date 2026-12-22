@@ -185,6 +185,22 @@ for (const width of [360, 390, 1280]) {
   });
 }
 
+test("/start at 1280px: the form card and the report end level, and Works With has room below", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(base() + "/start");
+  // Both columns rise in with a short entrance animation; measure after it ends.
+  await page.locator("main .up").evaluateAll((els) =>
+    Promise.all(els.flatMap((el) => el.getAnimations().map((a) => a.finished))),
+  );
+  const card = (await page.locator("main .pn").first().boundingBox())!;
+  const frame = (await page.getByTestId("report-frame").boundingBox())!;
+  expect(Math.abs(card.y + card.height - (frame.y + frame.height))).toBeLessThanOrEqual(2);
+  expect(Math.abs(card.y - frame.y)).toBeGreaterThan(0);
+  const logos = (await page.getByLabel("Works With").boundingBox())!;
+  const next = (await page.locator("#after-you-join").boundingBox())!;
+  expect(next.y - (logos.y + logos.height)).toBeGreaterThanOrEqual(64);
+});
+
 test("/start: the industry picker switches the report and the join steps", async ({ page }) => {
   await page.goto(base() + "/start");
   await page.locator("main label[for='ind-hvac']").first().click();

@@ -115,58 +115,70 @@ export default function StartPage() {
         </>
       }
     >
-      <div className="w relative grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-start gap-[56px]">
-        <div className="up flex min-w-0 flex-col gap-[20px]">
-          <div className="pn flex max-w-[520px] flex-col gap-[18px] p-[36px] max-[760px]:p-[24px]">
-            <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[8px]">
-              <h1 className="m-0 font-serif text-[44px] leading-[1.05] font-normal tracking-[-0.03em] max-[760px]:text-[38px]">
-                Join the Beta
-              </h1>
-              <span
-                data-testid="beta-badge"
-                className="rounded-full [border:1px_solid_rgba(242,184,154,.45)] bg-[rgba(242,184,154,.10)] p-[3px_10px] text-[12px] font-semibold tracking-[.08em] text-[#f2b89a] uppercase"
-              >
-                Beta
-              </span>
-            </div>
-            <p className="m-0 text-[16px] leading-[1.6] text-[#9a96aa]">
-              prepwon is in a closed beta. Join the waitlist and we&apos;ll email you when your spot opens. Free during
-              the beta.
-            </p>
-            <StartForm tone="night" framed={false} />
-            <p className="m-0 text-[14px] text-[#c9c5d6]">
-              After you join, share your link: each friend who joins moves you up {SPOTS_PER_FRIEND} spots.
-            </p>
-            <p className="m-0 text-[13px] text-[#9a96aa]">
+      <div className="w relative grid items-stretch gap-[48px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="pn up flex min-w-0 flex-col gap-[18px] p-[36px] max-[760px]:p-[24px]">
+          <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[8px]">
+            <h1 className="m-0 font-serif text-[44px] leading-[1.05] font-normal tracking-[-0.03em] max-[760px]:text-[38px]">
+              Join the Beta
+            </h1>
+            <span
+              data-testid="beta-badge"
+              className="rounded-full [border:1px_solid_rgba(242,184,154,.45)] bg-[rgba(242,184,154,.10)] p-[3px_10px] text-[12px] font-semibold tracking-[.08em] text-[#f2b89a] uppercase"
+            >
+              Beta
+            </span>
+          </div>
+          <p className="m-0 text-[16px] leading-[1.6] text-[#9a96aa]">
+            prepwon is in a closed beta. Join the waitlist and we&apos;ll email you when your spot opens. Free during the
+            beta.
+          </p>
+          <StartForm tone="night" framed={false} />
+          <p className="m-0 text-[14px] leading-[1.55] text-[#c9c5d6]">
+            After you join, share your link: each friend who joins moves you up {SPOTS_PER_FRIEND} spots.
+          </p>
+          <div className="mt-auto flex flex-col gap-[16px] [border-top:1px_solid_rgba(241,236,246,.10)] pt-[18px]">
+            <ul
+              aria-label="Free to start"
+              className="m-0 flex list-none gap-x-[12px] p-0 text-[12.5px] whitespace-nowrap text-[#c9c5d6] max-[379px]:gap-x-[8px] max-[379px]:text-[11.5px] sm:gap-x-[18px] sm:text-[13px]"
+            >
+              {CHECKS.map(([Icon, label]) => (
+                <li key={label} className="flex items-center gap-[6px]">
+                  <Icon aria-hidden="true" className="size-[14px] flex-none text-[#f2b89a]" strokeWidth={1.75} />
+                  {label}
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 text-[13px] leading-[1.55] text-[#9a96aa]">
               Already in? <a href={SIGN_IN_HREF}>Sign In</a>. By continuing you agree to the{" "}
               <a href={TERMS_HREF}>Terms</a> and <a href={PRIVACY_HREF}>Privacy Policy</a>.
             </p>
           </div>
-          <ul
-            aria-label="Free to start"
-            className="m-0 flex max-w-[520px] list-none justify-center gap-x-[12px] p-0 text-[12.5px] whitespace-nowrap text-[#9a96aa] max-[379px]:gap-x-[8px] max-[379px]:text-[11.5px] sm:gap-x-[18px] sm:text-[13px]"
-          >
-            {CHECKS.map(([Icon, label]) => (
-              <li key={label} className="flex items-center gap-[6px]">
-                <Icon aria-hidden="true" className="size-[14px] flex-none text-[#f2b89a]" strokeWidth={1.75} />
-                {label}
-              </li>
-            ))}
-          </ul>
         </div>
-        <div className="up d2 flex min-w-0 flex-col gap-[20px]">
-          <h2 className="m-0 font-serif text-[32px] leading-[1.1] font-normal tracking-[-0.02em]">
-            What You Get Before Every Call
+        <div className="up d2 flex min-w-0 flex-col gap-[18px]">
+          <h2 className="m-0 font-serif text-[30px] leading-[1.1] font-normal tracking-[-0.02em] max-[760px]:text-[26px]">
+            Your Report Before Every Call
           </h2>
-          <p className="m-0 text-[16px] leading-[1.6] text-[#9a96aa]">
-            A pre-call report built from your prospect&apos;s website, reviews and listings. Pick an industry to see one.
-          </p>
           <IndustryPicker label="See a report for:" />
-          <PerIndustry>{(ind) => <BriefSheet ind={ind} />}</PerIndustry>
+          <div
+            data-testid="report-frame"
+            className="relative min-h-[380px] flex-1 overflow-hidden rounded-[14px] [container-type:size] motion-reduce:overflow-y-auto max-lg:h-[480px] max-lg:flex-none"
+          >
+            <PerIndustry>
+              {(ind) => (
+                <div className="rs">
+                  <BriefSheet ind={ind} />
+                </div>
+              )}
+            </PerIndustry>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[56px] rounded-b-[14px] bg-[linear-gradient(rgba(251,246,238,0),#fbf6ee_75%)]"
+            />
+          </div>
         </div>
       </div>
 
-      <section aria-labelledby="deal-title" className="p-[110px_0_0]">
+      <section aria-labelledby="deal-title" className="p-[110px_0_110px]">
         <div className="w flex flex-col gap-[40px]">
           <h2 id="deal-title" className="h2 text-[52px] max-[760px]:text-[42px]">
             The Beta Deal.
