@@ -54,13 +54,16 @@ export const MENUS: Menu[] = [
   },
 ];
 
-function EntryLink({ entry }: { entry: Entry }) {
+function EntryLink({ entry, className }: { entry: Entry; className?: string }) {
   return (
     <NavigationMenu.Link asChild>
       <Link
         href={entry.href}
         data-entry
-        className="group flex min-w-0 flex-col gap-[10px] rounded-[14px] p-[14px] no-underline transition-colors duration-200 hover:bg-[rgba(241,236,246,.05)]"
+        className={cn(
+          "group flex min-w-0 flex-col gap-[12px] rounded-[14px] p-[16px] no-underline [border:1px_solid_rgba(241,236,246,.07)] bg-[rgba(241,236,246,.025)] transition-colors duration-200 hover:[border-color:rgba(242,184,154,.28)] hover:bg-[rgba(241,236,246,.06)]",
+          className,
+        )}
       >
         {entry.Icon ? (
           <span className="flex size-[36px] flex-none items-center justify-center rounded-[10px] [border:1px_solid_rgba(241,236,246,.08)] bg-[rgba(242,184,154,.10)] text-[#f2b89a] transition-[background-color,transform] duration-200 group-hover:-translate-y-[2px] group-hover:bg-[rgba(242,184,154,.18)]">
@@ -146,29 +149,36 @@ export function NightNav({ current }: { current: string }) {
                         <span className="absolute bottom-[2px] left-1/2 size-[4px] -translate-x-1/2 rounded-full bg-[#f2b89a]" />
                       ) : null}
                     </NavigationMenu.Trigger>
-                    <NavigationMenu.Content className="nav-content absolute top-0 left-0 grid w-[min(900px,calc(100vw-40px))] grid-cols-[190px_minmax(0,1fr)] gap-[10px] p-[10px]">
-                      <div className="flex flex-col justify-between gap-[18px] rounded-[14px] bg-[linear-gradient(160deg,rgba(242,184,154,.12),rgba(241,236,246,.03)_60%)] p-[18px] [border:1px_solid_rgba(241,236,246,.06)]">
-                        <div className="flex flex-col gap-[8px]">
-                          <span className="text-[20px] leading-[1.15] text-[#f3efe7] [font-family:var(--font-serif)]">{menu.label}</span>
-                          <span className="text-[13px] leading-[1.45] text-[#a9a5b8]">{menu.blurb}</span>
-                        </div>
+                    <NavigationMenu.Content
+                      className={cn(
+                        "nav-content absolute top-0 left-0 flex flex-col gap-[8px] p-[8px]",
+                        menu.cols === 4 ? "w-[min(820px,calc(100vw-40px))]" : "w-[min(720px,calc(100vw-40px))]",
+                      )}
+                    >
+                      <div
+                        data-entries
+                        className={cn("grid gap-[8px]", menu.cols === 4 ? "grid-cols-4" : menu.entries.length === 5 ? "grid-cols-6" : "grid-cols-3")}
+                      >
+                        {menu.entries.map((entry, i) => (
+                          <EntryLink
+                            key={entry.title}
+                            entry={entry}
+                            // Five entries fill two rows evenly: three across, then two wider ones.
+                            className={menu.entries.length === 5 ? (i < 3 ? "col-span-2" : "col-span-3") : undefined}
+                          />
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between gap-[16px] rounded-[12px] bg-[rgba(241,236,246,.04)] p-[6px_6px_6px_16px]">
+                        <span className="min-w-0 text-[13px] leading-[1.4] text-[#a9a5b8]">{menu.blurb}</span>
                         <NavigationMenu.Link asChild>
                           <Link
                             href={menu.href}
-                            className="flex items-center justify-between gap-[8px] rounded-[10px] bg-[rgba(241,236,246,.06)] p-[10px_12px] text-[13px] font-semibold text-[#f2b89a] no-underline hover:bg-[rgba(241,236,246,.1)]"
+                            className="flex flex-none items-center gap-[8px] rounded-[9px] p-[8px_12px] text-[13px] font-semibold text-[#f2b89a] no-underline hover:bg-[rgba(241,236,246,.07)]"
                           >
                             {menu.href === "/product" ? "See How It Works" : `See ${menu.label}`}
                             <span aria-hidden="true">→</span>
                           </Link>
                         </NavigationMenu.Link>
-                      </div>
-                      <div
-                        data-entries
-                        className={cn("flex flex-wrap content-start justify-center", menu.cols === 4 ? "[&>*]:basis-1/4" : "[&>*]:basis-1/3")}
-                      >
-                        {menu.entries.map((entry) => (
-                          <EntryLink key={entry.title} entry={entry} />
-                        ))}
                       </div>
                     </NavigationMenu.Content>
                   </NavigationMenu.Item>

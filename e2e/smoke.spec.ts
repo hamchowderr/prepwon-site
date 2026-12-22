@@ -83,6 +83,17 @@ for (const width of [800, 1440]) {
       const tops = await panel.locator("[data-entry]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
       // The first row holds a full row of entries side by side, not one stacked list.
       expect(tops.filter((t) => t === tops[0]).length).toBe(perRow);
+      // Every row is full: each row's last entry ends at the panel's right edge, with no gaps.
+      const edges = await panel.evaluate((el) => {
+        const right = Math.round(el.getBoundingClientRect().right);
+        const rows = new Map<number, number>();
+        for (const e of el.querySelectorAll("[data-entry]")) {
+          const r = e.getBoundingClientRect();
+          rows.set(Math.round(r.top), Math.max(rows.get(Math.round(r.top)) ?? 0, Math.round(r.right)));
+        }
+        return [...rows.values()].map((r) => right - r);
+      });
+      for (const gap of edges) expect(Math.abs(gap)).toBeLessThanOrEqual(1);
       const box = (await nav.locator(".nav-viewport").boundingBox())!;
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width);
