@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const ROUTES = [
   { path: "/", heading: /Turn booked calls into\s+signed\s+clients\./i },
@@ -193,12 +193,20 @@ test("every header menu entry points at a page or section that exists", async ({
   }
 });
 
-test("/start sends the website and email to the app", async ({ page }) => {
+/** Answers the three beta questions on the /start form. */
+async function answerQuestions(form: Locator): Promise<void> {
+  await form.getByRole("group", { name: "What Do You Build?" }).getByText("Voice AI Agency").click();
+  await form.getByRole("group", { name: "Sales Calls Booked a Month?" }).getByText("6–20").click();
+  await form.getByRole("group", { name: "Which CRM?" }).getByText("HubSpot").click();
+}
+
+test("/start sends the website, email and beta answers to the app", async ({ page }) => {
   await stubApp(page);
   await page.goto(base() + "/start");
   const form = page.locator("main form").first();
   await form.getByLabel(/website/i).fill("https://Acme.com/");
   await form.getByLabel(/email/i).fill("Rep@Acme.com");
+  await answerQuestions(form);
   await form.getByRole("button", { name: "Join the Waitlist" }).click();
   await page.waitForURL(/\/sign-in\?/);
   const url = new URL(page.url());
@@ -206,7 +214,49 @@ test("/start sends the website and email to the app", async ({ page }) => {
   expect(url.searchParams.get("email")).toBe("rep@acme.com");
   expect(url.searchParams.get("website")).toBe("acme.com");
   expect(url.searchParams.get("join")).toBe("1");
+  expect(url.searchParams.get("builds")).toBe("voice-ai-agency");
+  expect(url.searchParams.get("calls")).toBe("6-20");
+  expect(url.searchParams.get("crm")).toBe("hubspot");
 });
+
+test("/start will not send until each beta question is answered", async ({ page }) => {
+  await page.goto(base() + "/start");
+  const form = page.locator("main form").first();
+  await form.getByLabel(/website/i).fill("acme.com");
+  await form.getByLabel(/email/i).fill("rep@acme.com");
+  await form.getByRole("button", { name: "Join the Waitlist" }).click();
+  await expect(form.getByText("Pick one.")).toHaveCount(3);
+  await form.getByRole("group", { name: "Which CRM?" }).getByText("None").click();
+  await expect(form.getByText("Pick one.")).toHaveCount(2);
+  await expect(page).toHaveURL(base() + "/start");
+});
+
+for (const width of [390, 1280]) {
+  test(`/start at ${width}px: the beta picks fill even rows and nothing scrolls sideways`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base() + "/start");
+    const rows = await page.locator("main form [data-picks]").evaluateAll((grids) =>
+      grids.map((g) => {
+        const right = Math.round(g.getBoundingClientRect().right);
+        const ends = new Map<number, number>();
+        for (const c of g.children) {
+          const r = c.getBoundingClientRect();
+          ends.set(Math.round(r.top), Math.max(ends.get(Math.round(r.top)) ?? 0, Math.round(r.right)));
+        }
+        return [...ends.values()].map((end) => right - end);
+      }),
+    );
+    expect(rows).toHaveLength(3);
+    for (const gaps of rows) for (const gap of gaps) expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+    // The "Free to start" checks stay inside the form card.
+    const spill = await page.getByRole("list", { name: "Free to start" }).evaluate((ul) => {
+      const card = ul.closest(".pn")!.getBoundingClientRect();
+      return Math.max(...[...ul.children].map((li) => li.getBoundingClientRect().right - card.right));
+    });
+    expect(spill).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
 
 test("/start passes a friend's share code on to the app", async ({ page }) => {
   await stubApp(page);
@@ -214,6 +264,7 @@ test("/start passes a friend's share code on to the app", async ({ page }) => {
   const form = page.locator("main form").first();
   await form.getByLabel(/website/i).fill("acme.com");
   await form.getByLabel(/email/i).fill("rep@acme.com");
+  await answerQuestions(form);
   await form.getByRole("button", { name: "Join the Waitlist" }).click();
   await page.waitForURL(/\/sign-in\?/);
   expect(new URL(page.url()).searchParams.get("ref")).toBe("abc23456");

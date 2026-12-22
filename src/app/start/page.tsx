@@ -133,17 +133,18 @@ export default function StartPage() {
             prepwon is in a closed beta. Join the waitlist and we&apos;ll email you when your spot opens. Free during the
             beta.
           </p>
-          <StartForm tone="night" framed={false} />
+          <StartForm tone="night" framed={false} askQuestions />
           <p className="m-0 text-[14px] leading-[1.55] text-[#c9c5d6]">
             After you join, share your link: each friend who joins moves you up {SPOTS_PER_FRIEND} spots.
           </p>
           <div className="mt-auto flex flex-col gap-[16px] [border-top:1px_solid_rgba(241,236,246,.10)] pt-[18px]">
             <ul
               aria-label="Free to start"
-              className="m-0 flex list-none gap-x-[12px] p-0 text-[12.5px] whitespace-nowrap text-[#c9c5d6] max-[379px]:gap-x-[8px] max-[379px]:text-[11.5px] sm:gap-x-[18px] sm:text-[13px]"
+              className="m-0 grid list-none grid-cols-3 gap-x-[10px] p-0 text-center text-[12.5px] leading-[1.3] text-[#c9c5d6] sm:flex sm:gap-x-[18px] sm:text-left sm:text-[13px] sm:whitespace-nowrap"
             >
+              {/* Phones stack each icon over its words, three even columns; wider screens keep one line. */}
               {CHECKS.map(([Icon, label]) => (
-                <li key={label} className="flex items-center gap-[6px]">
+                <li key={label} className="flex flex-col items-center gap-[6px] sm:flex-row">
                   <Icon aria-hidden="true" className="size-[14px] flex-none text-[#f2b89a]" strokeWidth={1.75} />
                   {label}
                 </li>

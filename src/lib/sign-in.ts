@@ -5,10 +5,53 @@ import { SIGN_IN_HREF } from "./site";
  * and join=1. prepwon is a closed beta: the app puts a new email on the
  * waitlist, and sends an approved one its sign-in code.
  */
-export type StartFields = { email: string; website: string };
+export type StartFields = { email: string; website: string } & Partial<Record<BetaQuestion, string>>;
 
-/** What a start form asks for: the home hero asks only for the website. */
-export type StartAsk = { email: boolean };
+/** What a start form asks for: the home hero asks only for the website; /start also asks the beta questions. */
+export type StartAsk = { email: boolean; questions?: boolean };
+
+/**
+ * The beta form's three one-tap questions. Each choice's value goes to the app,
+ * which keeps only these values and shows the answers on its waitlist page.
+ */
+export const BETA_QUESTIONS = [
+  {
+    name: "builds",
+    legend: "What Do You Build?",
+    choices: [
+      { value: "automation-agency", label: "Automation Agency" },
+      { value: "ai-automation-agency", label: "AI Automation Agency" },
+      { value: "voice-ai-agency", label: "Voice AI Agency" },
+      { value: "solo-builder", label: "Solo Builder" },
+      { value: "agency-sales-team", label: "Agency Sales Team" },
+    ],
+  },
+  {
+    name: "calls",
+    legend: "Sales Calls Booked a Month?",
+    choices: [
+      { value: "1-5", label: "1–5" },
+      { value: "6-20", label: "6–20" },
+      { value: "21+", label: "21+" },
+    ],
+  },
+  {
+    name: "crm",
+    legend: "Which CRM?",
+    choices: [
+      { value: "gohighlevel", label: "GoHighLevel" },
+      { value: "hubspot", label: "HubSpot" },
+      { value: "salesforce", label: "Salesforce" },
+      { value: "other", label: "Another CRM" },
+      { value: "none", label: "None" },
+    ],
+  },
+] as const;
+
+export type BetaQuestion = (typeof BETA_QUESTIONS)[number]["name"];
+
+const isChoice = (name: BetaQuestion, value: string | undefined) =>
+  BETA_QUESTIONS.find((q) => q.name === name)!.choices.some((c) => c.value === value);
 
 /** Trim, drop the scheme and trailing slash, lower-case the host: "https://Acme.com/" -> "acme.com". */
 export function normalizeWebsite(input: string): string {
@@ -46,6 +89,8 @@ export function validateStart(
   if (!email) errors.email = "Enter your work email so we can tell you when your spot opens.";
   else if (!EMAIL.test(email))
     errors.email = "That doesn't look like an email. Try you@yourcompany.com.";
+  if (ask.questions)
+    for (const q of BETA_QUESTIONS) if (!isChoice(q.name, fields[q.name])) errors[q.name] = "Pick one.";
   return errors;
 }
 
@@ -59,6 +104,7 @@ export function shareCode(input: string | null | undefined): string {
  * The app's /sign-in?email=..&website=..&join=1 with the values normalized and
  * URL-encoded; an empty email is left out. `ref` (a friend's share code from
  * this page's ?ref=) moves that friend up the waitlist when this email joins.
+ * The beta answers go along as builds, calls and crm when they are listed choices.
  */
 export function signInHref(fields: StartFields, ref = ""): string {
   const email = normalizeEmail(fields.email);
@@ -67,5 +113,9 @@ export function signInHref(fields: StartFields, ref = ""): string {
   params.set("join", "1");
   const code = shareCode(ref);
   if (code) params.set("ref", code);
+  for (const q of BETA_QUESTIONS) {
+    const value = fields[q.name];
+    if (isChoice(q.name, value)) params.set(q.name, value!);
+  }
   return `${SIGN_IN_HREF}?${params.toString()}`;
 }
