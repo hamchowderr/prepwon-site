@@ -8,7 +8,7 @@ export const alt = "prepwon: Know What to Ask First. The five sections in every 
 export default async function Image() {
   return socialCard({
     headline: ["Know What", "to Ask", "*First.*"],
-    note: "Discovery call guides for automation and AI agencies, one industry at a time.",
+    note: "Discovery call guides for automation and AI agencies, in 17 industries.",
     picture: <GuidePicture />,
   });
 }
