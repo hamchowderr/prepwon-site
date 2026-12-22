@@ -68,3 +68,25 @@ describe("signInHref", () => {
     expect(signInHref({ email: " ", website: "https://Acme.com/" })).toBe("https://app.prepwon.com/sign-in?website=acme.com&join=1");
   });
 });
+
+describe("the beta questions", () => {
+  const filled = { website: "acme.com", email: "rep@acme.com" };
+  it("asks for each one on /start, and not on the home form", () => {
+    expect(validateStart(filled, { email: true, questions: true })).toEqual({
+      builds: "Pick one.",
+      calls: "Pick one.",
+      crm: "Pick one.",
+    });
+    expect(validateStart(filled, { email: true })).toEqual({});
+    expect(validateStart({ ...filled, builds: "solo-builder", calls: "21+", crm: "made-up" }, { email: true, questions: true })).toEqual({
+      crm: "Pick one.",
+    });
+  });
+
+  it("sends listed answers to the app and leaves out the rest", () => {
+    const params = new URL(signInHref({ ...filled, builds: "solo-builder", calls: "21+", crm: "made-up" })).searchParams;
+    expect(params.get("builds")).toBe("solo-builder");
+    expect(params.get("calls")).toBe("21+");
+    expect(params.has("crm")).toBe(false);
+  });
+});

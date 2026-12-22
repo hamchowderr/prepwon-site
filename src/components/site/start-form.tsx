@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { signInHref, validateStart, type StartErrors } from "@/lib/sign-in";
+import { BETA_QUESTIONS, signInHref, validateStart, type StartErrors } from "@/lib/sign-in";
 import { cn } from "@/lib/utils";
 import type { Tone } from "./logo";
 
@@ -14,18 +14,22 @@ import type { Tone } from "./logo";
  * typed and join=1, so a new email lands on the waitlist and an approved one
  * gets its sign-in code. Without an email the sign-in page asks for it.
  * A ?ref= share code on this page goes along, so the friend who shared it moves up.
+ * With `askQuestions` it also asks the three beta questions as one-tap picks,
+ * all required, and sends the answers along.
  */
 export function StartForm({
   tone,
   className,
   askEmail = true,
   framed = true,
+  askQuestions = false,
 }: {
   tone: Tone;
   className?: string;
   askEmail?: boolean;
   /** Night tone draws its own panel around the form; false when the page already puts it in one. */
   framed?: boolean;
+  askQuestions?: boolean;
 }) {
   const id = useId();
   const [errors, setErrors] = useState<StartErrors>({});
@@ -37,8 +41,9 @@ export function StartForm({
     const fields = {
       website: String(data.get("website") ?? ""),
       email: String(data.get("email") ?? ""),
+      ...Object.fromEntries(BETA_QUESTIONS.map((q) => [q.name, String(data.get(q.name) ?? "")])),
     };
-    const found = validateStart(fields, { email: askEmail });
+    const found = validateStart(fields, { email: askEmail, questions: askQuestions });
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     window.location.assign(signInHref(fields, new URLSearchParams(window.location.search).get("ref") ?? ""));
@@ -117,6 +122,48 @@ export function StartForm({
           </div>
         )}
       </div>
+      {askQuestions &&
+        BETA_QUESTIONS.map((q) => {
+          const err = errors[q.name];
+          return (
+            <fieldset
+              key={q.name}
+              aria-describedby={err ? `${id}-${q.name}-error` : undefined}
+              className="m-0 flex min-w-0 flex-col gap-[8px] border-0 p-0"
+            >
+              <legend className={cn(label, "mb-[8px] p-0")}>{q.legend}</legend>
+              {/* Five choices fill two even rows: three across, then two wider ones. */}
+              <div data-picks className={cn("grid gap-[6px]", q.choices.length === 5 ? "grid-cols-6" : "grid-cols-3")}>
+                {q.choices.map((c, i) => (
+                  <label
+                    key={c.value}
+                    className={cn(
+                      "flex min-h-[44px] cursor-pointer items-center justify-center rounded-[10px] px-[8px] py-[8px] text-center text-[13.5px] leading-[1.25] text-[#c9c5d6] transition-colors duration-150",
+                      "[border:1px_solid_rgba(241,236,246,.10)] bg-[rgba(255,255,255,.03)] hover:bg-[rgba(255,255,255,.06)]",
+                      "has-[:checked]:[border-color:#f2b89a] has-[:checked]:bg-[rgba(242,184,154,.14)] has-[:checked]:text-[#f3efe7]",
+                      "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#f2b89a]/40",
+                      q.choices.length === 5 && (i < 3 ? "col-span-2" : "col-span-3"),
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name={q.name}
+                      value={c.value}
+                      className="sr-only"
+                      onChange={() => setErrors((e) => ({ ...e, [q.name]: undefined }))}
+                    />
+                    {c.label}
+                  </label>
+                ))}
+              </div>
+              {err && (
+                <p id={`${id}-${q.name}-error`} className={error}>
+                  {err}
+                </p>
+              )}
+            </fieldset>
+          );
+        })}
       <Button
         type="submit"
         className={cn(
