@@ -115,7 +115,7 @@ export function IntegrationsHero() {
           </p>
           <div className="up d3 flex flex-wrap gap-[12px]">
             <Link href="/start" className="b bp text-[#1e2033]">
-              Start Free <span aria-hidden="true">→</span>
+              Request Access <span aria-hidden="true">→</span>
             </Link>
             <a href="#all-tools" className="b bg">
               See Every Tool

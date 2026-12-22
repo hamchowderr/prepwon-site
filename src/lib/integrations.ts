@@ -63,5 +63,5 @@ export const HERO_CALL_APPS = [
   { ...TOOLS.teams, label: "Teams" },
 ];
 
-/** Tools a new account can connect today, for the Start Free page. Add one only once the app connects it. */
+/** Tools a new account can connect today, for the Request Beta Access page. Add one only once the app connects it. */
 export const WORKS_WITH = [TOOLS.googleCalendar, TOOLS.outlookCalendar, TOOLS.gohighlevel, TOOLS.hubspot];

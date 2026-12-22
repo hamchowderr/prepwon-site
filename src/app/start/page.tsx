@@ -3,11 +3,11 @@ import { CreditCard, Globe, MailCheck } from "lucide-react";
 import { SiteShell } from "@/components/site/shell";
 import { StartForm } from "@/components/site/start-form";
 import { WORKS_WITH } from "@/lib/integrations";
-import { PRIVACY_HREF, TERMS_HREF } from "@/lib/site";
+import { PRIVACY_HREF, SIGN_IN_HREF, TERMS_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Start Free",
-  description: "Start free with your company website and work email. No card. Free while prepwon is in beta.",
+  title: "Request Beta Access",
+  description: "prepwon is in private beta. Request access with your company website and work email.",
 };
 
 const CHECKS = [
@@ -22,7 +22,7 @@ export default function StartPage() {
       <div className="w flex flex-col items-center gap-[28px]">
         <div className="pn flex w-full max-w-[520px] flex-col gap-[18px] p-[36px] max-[760px]:p-[24px]">
           <div className="flex flex-wrap items-center gap-[12px]">
-            <h1 className="m-0 font-serif text-[40px] leading-[1.1] font-normal">Start Free</h1>
+            <h1 className="m-0 font-serif text-[40px] leading-[1.1] font-normal">Request Access</h1>
             <span
               data-testid="beta-badge"
               className="rounded-full border border-[#f2b89a]/50 bg-[#f2b89a]/10 px-[10px] py-[3px] text-[12px] font-semibold tracking-[.04em] text-[#f2b89a] uppercase"
@@ -31,12 +31,12 @@ export default function StartPage() {
             </span>
           </div>
           <p className="m-0 text-[16px] text-[#9a96aa]">
-            prepwon is in beta and free while it is. Tell us your website and we&apos;ll set up your account from
-            it.
+            prepwon is in private beta and free while it is. Tell us your website and work email. We&apos;ll email
+            you once your access is approved.
           </p>
           <StartForm tone="night" framed={false} />
           <p className="m-0 text-[13px] text-[#9a96aa]">
-            Already have an account? The same form signs you in. By continuing you agree to the{" "}
+            Already have access? <a href={SIGN_IN_HREF}>Sign In</a>. By continuing you agree to the{" "}
             <a href={TERMS_HREF}>Terms</a> and <a href={PRIVACY_HREF}>Privacy Policy</a>.
           </p>
         </div>

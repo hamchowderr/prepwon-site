@@ -55,7 +55,7 @@ export function StartForm({
   return (
     <form
       noValidate
-      aria-label="Start free"
+      aria-label="Request access"
       onSubmit={onSubmit}
       className={cn(
         "flex flex-col gap-[14px]",
@@ -124,7 +124,7 @@ export function StartForm({
             : "btn pri min-h-[48px] rounded-[6px] px-[20px] text-[16px]",
         )}
       >
-        {askEmail ? "Email Me a Sign-In Code" : "Start Free"}{" "}
+        Request Access{" "}
         {night && <span aria-hidden="true">→</span>}
       </Button>
     </form>

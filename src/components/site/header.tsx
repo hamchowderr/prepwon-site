@@ -5,7 +5,7 @@ import { Logo, type Tone } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { NightNav } from "./night-nav";
 
-/** Site header: Product, Who It's For, Integrations, Sign in, Start free; a menu button under 760px. */
+/** Site header: Product, Who It's For, Integrations, Sign in, Request Access; a menu button under 760px. */
 export function SiteHeader({ tone, current }: { tone: Tone; current: string }) {
   if (tone === "night") return <NightNav current={current} />;
   return (
@@ -34,7 +34,7 @@ export function SiteHeader({ tone, current }: { tone: Tone; current: string }) {
             </a>
           </span>
           <Link href={START_HREF} className="btn pri">
-            Start Free
+            Request Access
           </Link>
           <MobileMenu tone="day" current={current} />
         </div>

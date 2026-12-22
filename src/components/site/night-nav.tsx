@@ -84,7 +84,7 @@ function EntryLink({ entry }: { entry: Entry }) {
 
 /**
  * The marketing header on wide screens: logo, three menus that open one shared
- * panel, Sign In and Start Free. It sits flat at the top of the page and turns
+ * panel, Sign In and Request Access. It sits flat at the top of the page and turns
  * into a narrower floating bar once the page scrolls. Phones get MobileMenu.
  */
 export function NightNav({ current }: { current: string }) {
@@ -170,8 +170,8 @@ export function NightNav({ current }: { current: string }) {
             <a href={SIGN_IN_HREF} className="hide-sm rounded-full p-[9px_14px]! hover:bg-[rgba(241,236,246,.06)]">
               Sign In
             </a>
-            <Link href={START_HREF} className="b bp min-h-[42px] p-[0_18px] text-[#1e2033]">
-              Start Free
+            <Link href={START_HREF} className="b bp min-h-[42px] p-[0_18px] text-[#1e2033] max-[420px]:p-[0_12px] max-[420px]:text-[14px]">
+              Request Access
             </Link>
             <MobileMenu tone="night" current={current} />
           </div>
