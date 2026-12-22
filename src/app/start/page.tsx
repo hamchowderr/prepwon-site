@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
+import { CreditCard, Globe, MailCheck } from "lucide-react";
 import { BriefSheet } from "@/components/home/brief";
-import { INDUSTRIES } from "@/components/home/industries";
+import { HeroBackdrop } from "@/components/home/hero";
+import { IndustryPicker, IndustryRadios, PerIndustry } from "@/components/home/picker";
+import { Booking, BriefReady, CrmNote, ScrollStory, type StoryStep } from "@/components/home/story";
 import { CircleCheck } from "@/components/site/check";
 import { Faq, type Question } from "@/components/site/faq";
 import { SiteShell } from "@/components/site/shell";
 import { StartForm } from "@/components/site/start-form";
-import { TOOLS } from "@/lib/integrations";
+import { PlaceInLine, Services, SPOTS_PER_FRIEND } from "@/components/start/visuals";
+import { WORKS_WITH } from "@/lib/integrations";
 import { PRIVACY_HREF, SIGN_IN_HREF, TERMS_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Join the Beta",
   description: "prepwon is in a closed beta. Join the waitlist with your company website and work email.",
 };
-
-/** Places each friend who joins with your link moves you up; the app uses the same number. */
-const SPOTS_PER_FRIEND = 5;
 
 const GET = [
   "The full app while it's free: pre-call reports, the live co-pilot and follow-ups.",
@@ -28,25 +29,54 @@ const ASK = [
   "Share your link with people who sell on calls.",
 ];
 
-const NEXT_STEPS = [
+const NEXT_STEPS: StoryStep[] = [
   {
-    title: "We Open Your Spot",
-    body: `We let people in by place in line and email you when it's your turn. Each friend who joins with your link moves you up ${SPOTS_PER_FRIEND} spots.`,
+    Visual: () => <PlaceInLine />,
+    text: () => ({
+      time: "Today",
+      title: "We Open Your Spot",
+      body: `We let people in by place in line and email you when it's your turn. Each friend who joins with your link moves you up ${SPOTS_PER_FRIEND} spots.`,
+    }),
   },
-  { title: "Connect Your Calendar", body: "Google or Outlook. prepwon watches for booked calls with a meeting link." },
-  { title: "Add Your Services", body: "Start from an industry playbook or type your own services and prices." },
-  { title: "Connect Your CRM", body: "Optional. GoHighLevel, HubSpot, Salesforce or FluentCRM." },
-  { title: "Your Next Booked Call Gets a Pre-Call Report", body: "You get a message when it is ready." },
+  {
+    Visual: Booking,
+    text: () => ({
+      time: "Your Turn",
+      title: "Connect Your Calendar",
+      body: "Google or Outlook. prepwon watches for booked calls with a meeting link.",
+    }),
+  },
+  {
+    Visual: Services,
+    text: () => ({
+      time: "Setup",
+      title: "Add Your Services",
+      body: "Start from an industry playbook or type your own services and prices.",
+    }),
+  },
+  {
+    Visual: CrmNote,
+    text: () => ({
+      time: "Optional",
+      title: "Connect Your CRM",
+      body: "GoHighLevel or HubSpot. Notes from each call go to the contact.",
+    }),
+  },
+  {
+    Visual: BriefReady,
+    text: () => ({
+      time: "Every Booked Call",
+      title: "Your Next Booked Call Gets a Pre-Call Report",
+      body: "You get a message when it is ready.",
+    }),
+  },
 ];
 
-const CONNECT_LOGOS = [
-  TOOLS.googleCalendar,
-  TOOLS.outlookCalendar,
-  TOOLS.gohighlevel,
-  TOOLS.hubspot,
-  TOOLS.salesforce,
-  TOOLS.fluentcrm,
-];
+const CHECKS = [
+  [CreditCard, "No Credit Card"],
+  [MailCheck, "No Password"],
+  [Globe, "Built From Your Site"],
+] as const;
 
 const QUESTIONS: Question[] = [
   { q: "What Does the Beta Cost?", a: "Nothing. prepwon is free during the beta, and you don't need a credit card." },
@@ -60,45 +90,79 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "What Does It Work With?",
-    a: "Google and Outlook calendars; Zoom, Google Meet and Microsoft Teams calls; and GoHighLevel, HubSpot, Salesforce or FluentCRM if you use a CRM.",
+    a: "Google and Outlook calendars; Zoom, Google Meet and Microsoft Teams calls; and GoHighLevel or HubSpot if you use a CRM.",
   },
   {
     q: "I Already Have Access. How Do I Sign In?",
     a: (
       <>
-        Go to <a href={SIGN_IN_HREF}>Sign in</a> and use the email you joined with. We send you a code; there's no password.
+        Go to <a href={SIGN_IN_HREF}>Sign In</a> and use the email you joined with. We send you a code; there's no password.
       </>
     ),
   },
 ];
 
-const SAMPLE = INDUSTRIES[0]!;
-
 export default function StartPage() {
   return (
-    <SiteShell tone="night" current="/start" className="[&_main]:p-[64px_0_0]">
-      <div className="w grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] items-start gap-[56px]">
-        <div className="pn flex max-w-[480px] flex-col gap-[18px] p-[36px] max-[760px]:p-[24px]">
-          <h1 className="m-0 font-serif text-[40px] leading-[1.1] font-normal">Join the Beta</h1>
-          <p className="m-0 text-[16px] text-[#9a96aa]">
-            prepwon is in a closed beta. Join the waitlist and we&apos;ll email you when your spot opens. Free during the beta.
-          </p>
-          <StartForm tone="night" />
-          <p className="m-0 text-[14px] text-[#c9c5d6]">
-            After you join, share your link: each friend who joins moves you up {SPOTS_PER_FRIEND} spots.
-          </p>
-          <p className="m-0 text-[13px] text-[#9a96aa]">
-            Already in? <a href={SIGN_IN_HREF}>Sign in</a>. By continuing you agree to the{" "}
-            <a href={TERMS_HREF}>Terms</a> and <a href={PRIVACY_HREF}>Privacy policy</a>.
-          </p>
+    <SiteShell
+      tone="night"
+      current="/start"
+      className="[&_main]:p-[64px_0_0] max-[760px]:[&_main]:p-[32px_0_0]"
+      before={
+        <>
+          <IndustryRadios />
+          <HeroBackdrop />
+        </>
+      }
+    >
+      <div className="w relative grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-start gap-[56px]">
+        <div className="up flex min-w-0 flex-col gap-[20px]">
+          <div className="pn flex max-w-[520px] flex-col gap-[18px] p-[36px] max-[760px]:p-[24px]">
+            <div className="flex flex-wrap items-center gap-x-[14px] gap-y-[8px]">
+              <h1 className="m-0 font-serif text-[44px] leading-[1.05] font-normal tracking-[-0.03em] max-[760px]:text-[38px]">
+                Join the Beta
+              </h1>
+              <span
+                data-testid="beta-badge"
+                className="rounded-full [border:1px_solid_rgba(242,184,154,.45)] bg-[rgba(242,184,154,.10)] p-[3px_10px] text-[12px] font-semibold tracking-[.08em] text-[#f2b89a] uppercase"
+              >
+                Beta
+              </span>
+            </div>
+            <p className="m-0 text-[16px] leading-[1.6] text-[#9a96aa]">
+              prepwon is in a closed beta. Join the waitlist and we&apos;ll email you when your spot opens. Free during
+              the beta.
+            </p>
+            <StartForm tone="night" framed={false} />
+            <p className="m-0 text-[14px] text-[#c9c5d6]">
+              After you join, share your link: each friend who joins moves you up {SPOTS_PER_FRIEND} spots.
+            </p>
+            <p className="m-0 text-[13px] text-[#9a96aa]">
+              Already in? <a href={SIGN_IN_HREF}>Sign In</a>. By continuing you agree to the{" "}
+              <a href={TERMS_HREF}>Terms</a> and <a href={PRIVACY_HREF}>Privacy Policy</a>.
+            </p>
+          </div>
+          <ul
+            aria-label="Free to start"
+            className="m-0 flex max-w-[520px] list-none justify-center gap-x-[12px] p-0 text-[12.5px] whitespace-nowrap text-[#9a96aa] max-[379px]:gap-x-[8px] max-[379px]:text-[11.5px] sm:gap-x-[18px] sm:text-[13px]"
+          >
+            {CHECKS.map(([Icon, label]) => (
+              <li key={label} className="flex items-center gap-[6px]">
+                <Icon aria-hidden="true" className="size-[14px] flex-none text-[#f2b89a]" strokeWidth={1.75} />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="flex min-w-0 flex-col gap-[20px]">
-          <h2 className="m-0 font-serif text-[32px] font-normal">What You Get Before Every Call</h2>
-          <p className="m-0 text-[16px] text-[#9a96aa]">
-            A sample report for {SAMPLE.company}, a {SAMPLE.label.toLowerCase()}. Yours is built from your
-            prospect&apos;s website, reviews and listings.
+        <div className="up d2 flex min-w-0 flex-col gap-[20px]">
+          <h2 className="m-0 font-serif text-[32px] leading-[1.1] font-normal tracking-[-0.02em]">
+            What You Get Before Every Call
+          </h2>
+          <p className="m-0 text-[16px] leading-[1.6] text-[#9a96aa]">
+            A pre-call report built from your prospect&apos;s website, reviews and listings. Pick an industry to see one.
           </p>
-          <BriefSheet ind={SAMPLE} />
+          <IndustryPicker label="See a report for:" />
+          <PerIndustry>{(ind) => <BriefSheet ind={ind} />}</PerIndustry>
         </div>
       </div>
 
@@ -129,54 +193,30 @@ export default function StartPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="next-title" className="p-[110px_0_0]">
-        <div className="w grid grid-cols-[repeat(auto-fit,minmax(min(380px,100%),1fr))] gap-[48px]">
-          <h2 id="next-title" className="h2 text-[52px] max-[760px]:text-[42px]">
-            What Happens
-            <br />
-            <span>After You Join.</span>
-          </h2>
-          <div className="flex flex-col gap-[24px]">
-            <ol className="m-0 flex list-none flex-col p-0">
-              {NEXT_STEPS.map((step, i) => {
-                const last = i === NEXT_STEPS.length - 1;
-                return (
-                  <li
-                    key={step.title}
-                    className="grid grid-cols-[40px_1fr] gap-[14px] [border-top:1px_solid_rgba(241,236,246,.10)] p-[18px_0]"
-                  >
-                    <span
-                      className={
-                        last
-                          ? "inline-flex h-[32px] w-[32px] items-center justify-center rounded-full bg-[#f2b89a] text-[14px] font-semibold text-[#1e2033]"
-                          : "inline-flex h-[32px] w-[32px] items-center justify-center rounded-full bg-[#3b426d] text-[14px] font-semibold text-[#fff]"
-                      }
-                    >
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="m-0 text-[17px] font-semibold">{step.title}</p>
-                      <p className="m-[4px_0_0] text-[15px] text-[#9a96aa]">{step.body}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-            <div className="flex flex-wrap items-center gap-[14px] text-[14px] text-[#9a96aa]">
-              {CONNECT_LOGOS.map((t) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={t.name} src={t.logo} alt={t.name} width={22} height={22} className="h-[22px] w-[22px] flex-none object-contain" />
+          <div aria-label="Works With" className="flex flex-col items-center gap-[14px]">
+            <span className="ml text-[11px]">Works With</span>
+            <ul className="m-0 grid list-none grid-cols-2 gap-x-[24px] gap-y-[14px] p-0 text-[14px] text-[#c9c5d6] sm:flex sm:gap-x-[32px]">
+              {WORKS_WITH.map((t) => (
+                <li key={t.name} className="flex items-center gap-[10px] whitespace-nowrap">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.logo} alt="" width={20} height={20} className="h-[20px] w-[20px] flex-none object-contain" />
+                  {t.name}
+                </li>
               ))}
-              <span>Works with your calendar and CRM.</span>
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="faq-title" className="p-[110px_0]">
+      <ScrollStory
+        id="after-you-join"
+        heading="What Happens"
+        sub="After You Join."
+        pickerLabel="See it for:"
+        steps={NEXT_STEPS}
+      />
+
+      <section aria-labelledby="faq-title" className="p-[40px_0_110px]">
         <div className="w grid grid-cols-[repeat(auto-fit,minmax(min(380px,100%),1fr))] gap-[48px]">
           <h2 id="faq-title" className="h2 text-[52px] max-[760px]:text-[42px]">
             Beta Questions.

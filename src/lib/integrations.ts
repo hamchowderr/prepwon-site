@@ -55,3 +55,6 @@ export const TOOL_GROUPS: { title: string; does: string; tools: Tool[] }[] = [
   },
   { title: "Team Chat", does: "Reports and summaries", tools: [TOOLS.slack, TOOLS.teams, TOOLS.telegram] },
 ];
+
+/** Tools a new account can connect today, for the beta page. Add one only once the app connects it. */
+export const WORKS_WITH = [TOOLS.googleCalendar, TOOLS.outlookCalendar, TOOLS.gohighlevel, TOOLS.hubspot];
