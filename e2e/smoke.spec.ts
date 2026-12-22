@@ -115,6 +115,16 @@ test("/start passes a friend's share code on to the app", async ({ page }) => {
   expect(new URL(page.url()).searchParams.get("ref")).toBe("abc23456");
 });
 
+test("/start shows a sample report, the beta deal and the beta questions", async ({ page }) => {
+  await page.goto(base() + "/start");
+  await expect(page.getByRole("article", { name: "Sample pre-call report" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What You Get", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What We Ask", exact: true })).toBeVisible();
+  await expect(page.getByText(/each friend who joins moves you up 5 spots/)).toBeVisible();
+  await page.getByRole("button", { name: "How Do I Move Up the Line?" }).click();
+  await expect(page.getByText(/Each friend who joins with it moves you up 5 spots/)).toBeVisible();
+});
+
 test("/start shows how to fix an invalid entry and stays put", async ({ page }) => {
   await page.goto(base() + "/start");
   const form = page.locator("main form").first();

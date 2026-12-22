@@ -11,7 +11,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Do I Need a Credit Card?",
-    a: "No. Enter your company's website and your email, type the code we send, and nothing needs a card.",
+    a: "No. prepwon is free during the beta, and nothing needs a card.",
   },
   {
     q: "Who Is It For?",
