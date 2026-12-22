@@ -12,14 +12,15 @@ import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 
 type Entry = { href: string; title: string; line: string; Icon?: typeof Route; tools?: Tool[] };
-type Menu = { href: string; label: string; entries: Entry[]; cols: 1 | 2 };
+type Menu = { href: string; label: string; blurb: string; entries: Entry[]; cols: 3 | 4 };
 
 /** The three menus and what each opens. */
 export const MENUS: Menu[] = [
   {
     href: "/product",
     label: "Product",
-    cols: 1,
+    blurb: "prepwon researches each booked prospect and hands you a report before the call.",
+    cols: 3,
     entries: [
       { href: "/product", title: "How It Works", line: "From a booking to a better sales call", Icon: Route },
       { href: "/product#report", title: "The Pre-Call Report", line: "What you know before you say hello", Icon: FileText },
@@ -29,7 +30,8 @@ export const MENUS: Menu[] = [
   {
     href: "/who-its-for",
     label: "Who It's For",
-    cols: 1,
+    blurb: "Builders: agencies and solo builders who sell automation and AI systems.",
+    cols: 3,
     entries: [
       { href: "/who-its-for#agencies", title: "Automation Agencies", line: "Every rep sells from one menu", Icon: Workflow },
       { href: "/who-its-for#ai-automation", title: "AI Automation Agencies", line: "Find the gap, then pick the fix", Icon: Network },
@@ -41,7 +43,8 @@ export const MENUS: Menu[] = [
   {
     href: "/integrations",
     label: "Integrations",
-    cols: 2,
+    blurb: "Connect your calendar and CRM. The notetaker joins your calls.",
+    cols: 4,
     entries: [
       { href: "/integrations#all-tools", title: "Calendars", line: "Sees each booked call", tools: [TOOLS.googleCalendar, TOOLS.outlookCalendar] },
       { href: "/integrations#all-tools", title: "Meeting Apps", line: "The notetaker joins", tools: [TOOLS.zoom, TOOLS.googleMeet, TOOLS.teams, TOOLS.webex] },
@@ -56,26 +59,27 @@ function EntryLink({ entry }: { entry: Entry }) {
     <NavigationMenu.Link asChild>
       <Link
         href={entry.href}
-        className="group flex items-start gap-[12px] rounded-[12px] p-[12px] no-underline transition-colors duration-200 hover:bg-[rgba(241,236,246,.05)]"
+        data-entry
+        className="group flex min-w-0 flex-col gap-[10px] rounded-[14px] p-[14px] no-underline transition-colors duration-200 hover:bg-[rgba(241,236,246,.05)]"
       >
         {entry.Icon ? (
-          <span className="flex size-[36px] flex-none items-center justify-center rounded-[10px] [border:1px_solid_rgba(241,236,246,.08)] bg-[rgba(242,184,154,.10)] text-[#f2b89a] transition-colors group-hover:bg-[rgba(242,184,154,.18)]">
+          <span className="flex size-[36px] flex-none items-center justify-center rounded-[10px] [border:1px_solid_rgba(241,236,246,.08)] bg-[rgba(242,184,154,.10)] text-[#f2b89a] transition-[background-color,transform] duration-200 group-hover:-translate-y-[2px] group-hover:bg-[rgba(242,184,154,.18)]">
             <entry.Icon aria-hidden="true" className="size-[17px]" strokeWidth={1.75} />
           </span>
         ) : null}
-        <span className="flex min-w-0 flex-col gap-[3px]">
+        {entry.tools ? (
+          <span className="flex h-[36px] items-center gap-[6px] transition-transform duration-200 group-hover:-translate-y-[2px]">
+            {entry.tools.map((t) => (
+              <span key={t.name} className="flex size-[26px] items-center justify-center rounded-[7px] bg-[#fffefa]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={t.logo} alt={t.name} width={15} height={15} className="object-contain" />
+              </span>
+            ))}
+          </span>
+        ) : null}
+        <span className="flex flex-col gap-[3px]">
           <span className="text-[14.5px] font-semibold text-[#f3efe7]">{entry.title}</span>
           <span className="text-[13px] leading-[1.4] text-[#9a96aa]">{entry.line}</span>
-          {entry.tools ? (
-            <span className="mt-[6px] flex gap-[6px]">
-              {entry.tools.map((t) => (
-                <span key={t.name} className="flex size-[24px] items-center justify-center rounded-[6px] bg-[#fffefa]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={t.logo} alt={t.name} width={14} height={14} className="object-contain" />
-                </span>
-              ))}
-            </span>
-          ) : null}
         </span>
       </Link>
     </NavigationMenu.Link>
@@ -101,7 +105,7 @@ export function NightNav({ current }: { current: string }) {
           animate={{ maxWidth: scrolled ? 920 : 1160, y: scrolled ? 4 : 0 }}
           transition={{ type: "spring", stiffness: 220, damping: 32 }}
           className={cn(
-            "mx-auto flex min-h-[60px] items-center gap-[16px] rounded-[18px] p-[0_10px_0_18px] transition-[background-color,border-color,box-shadow] duration-300",
+            "relative mx-auto flex min-h-[60px] items-center gap-[16px] rounded-[18px] p-[0_10px_0_18px] transition-[background-color,border-color,box-shadow] duration-300",
             "[border:1px_solid_transparent]",
             scrolled
               ? "[border-color:rgba(241,236,246,.12)] bg-[rgba(16,17,32,.78)] [box-shadow:0_24px_60px_-28px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.06)] [backdrop-filter:blur(16px)]"
@@ -111,7 +115,7 @@ export function NightNav({ current }: { current: string }) {
           <div className="flex flex-1 basis-0">
             <Logo tone="night" />
           </div>
-          <NavigationMenu.Root aria-label="Main" className="hide-sm relative" delayDuration={80}>
+          <NavigationMenu.Root aria-label="Main" className="hide-sm" delayDuration={80}>
             <NavigationMenu.List className="m-0 flex list-none items-center gap-[2px] p-0" onMouseLeave={() => setHovered(null)}>
               {MENUS.map((menu) => {
                 const here = isCurrent(menu.href, current);
@@ -142,21 +146,30 @@ export function NightNav({ current }: { current: string }) {
                         <span className="absolute bottom-[2px] left-1/2 size-[4px] -translate-x-1/2 rounded-full bg-[#f2b89a]" />
                       ) : null}
                     </NavigationMenu.Trigger>
-                    <NavigationMenu.Content className="nav-content absolute top-0 left-0 w-max p-[10px]">
-                      <div className={cn("grid gap-[2px]", menu.cols === 2 ? "w-[560px] grid-cols-2" : "w-[360px] grid-cols-1")}>
+                    <NavigationMenu.Content className="nav-content absolute top-0 left-0 grid w-[min(900px,calc(100vw-40px))] grid-cols-[190px_minmax(0,1fr)] gap-[10px] p-[10px]">
+                      <div className="flex flex-col justify-between gap-[18px] rounded-[14px] bg-[linear-gradient(160deg,rgba(242,184,154,.12),rgba(241,236,246,.03)_60%)] p-[18px] [border:1px_solid_rgba(241,236,246,.06)]">
+                        <div className="flex flex-col gap-[8px]">
+                          <span className="text-[20px] leading-[1.15] text-[#f3efe7] [font-family:var(--font-serif)]">{menu.label}</span>
+                          <span className="text-[13px] leading-[1.45] text-[#a9a5b8]">{menu.blurb}</span>
+                        </div>
+                        <NavigationMenu.Link asChild>
+                          <Link
+                            href={menu.href}
+                            className="flex items-center justify-between gap-[8px] rounded-[10px] bg-[rgba(241,236,246,.06)] p-[10px_12px] text-[13px] font-semibold text-[#f2b89a] no-underline hover:bg-[rgba(241,236,246,.1)]"
+                          >
+                            {menu.href === "/product" ? "See How It Works" : `See ${menu.label}`}
+                            <span aria-hidden="true">→</span>
+                          </Link>
+                        </NavigationMenu.Link>
+                      </div>
+                      <div
+                        data-entries
+                        className={cn("flex flex-wrap content-start justify-center", menu.cols === 4 ? "[&>*]:basis-1/4" : "[&>*]:basis-1/3")}
+                      >
                         {menu.entries.map((entry) => (
                           <EntryLink key={entry.title} entry={entry} />
                         ))}
                       </div>
-                      <NavigationMenu.Link asChild>
-                        <Link
-                          href={menu.href}
-                          className="mt-[6px] flex items-center justify-between rounded-[12px] bg-[rgba(241,236,246,.04)] p-[11px_14px] text-[13.5px] font-semibold text-[#f2b89a] no-underline hover:bg-[rgba(241,236,246,.07)]"
-                        >
-                          {menu.href === "/product" ? "See How It Works" : `See ${menu.label}`}
-                          <span aria-hidden="true">→</span>
-                        </Link>
-                      </NavigationMenu.Link>
                     </NavigationMenu.Content>
                   </NavigationMenu.Item>
                 );
@@ -167,7 +180,7 @@ export function NightNav({ current }: { current: string }) {
             </div>
           </NavigationMenu.Root>
           <div className="nl flex flex-1 basis-0 items-center justify-end gap-[6px]">
-            <a href={SIGN_IN_HREF} className="hide-sm rounded-full p-[9px_14px]! hover:bg-[rgba(241,236,246,.06)]">
+            <a href={SIGN_IN_HREF} className="hide-sm rounded-full p-[9px_14px]! whitespace-nowrap hover:bg-[rgba(241,236,246,.06)]">
               Sign In
             </a>
             <Link href={START_HREF} className="b bp min-h-[42px] p-[0_18px] text-[#1e2033]">
