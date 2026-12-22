@@ -1,4 +1,4 @@
-import { Check, Search, TriangleAlert } from "lucide-react";
+import { Check, type LucideIcon, Search, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { GuideFigure } from "@/components/guides/figures";
 import { PANEL } from "@/components/home/story";
@@ -21,14 +21,20 @@ export function Cited({ guide, text }: { guide: Guide; text: string }) {
   });
 }
 
+/** An industry's icon in its tile. */
+export function IndustryIcon({ Icon }: { Icon: LucideIcon }) {
+  return (
+    <span className="flex size-[44px] flex-none items-center justify-center rounded-[12px] bg-[rgba(242,184,154,.12)] text-[#f2b89a] [border:1px_solid_rgba(242,184,154,.22)]">
+      <Icon aria-hidden="true" className="size-[22px]" strokeWidth={1.6} />
+    </span>
+  );
+}
+
 /** The guide's questions as a card; each row jumps to its question. */
 export function QuestionList({ guide }: { guide: Guide }) {
   return (
     <div className={PANEL}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-[12px] gap-y-[4px]">
-        <span className="text-[14px] font-semibold">Before You Suggest Anything</span>
-        <span className="ml text-[10.5px]">{guide.industry}</span>
-      </div>
+      <span className="text-[14px] font-semibold">Before You Suggest Anything</span>
       <ol className="m-[18px_0_0] flex list-none flex-col gap-[6px] p-0">
         {SECTIONS.map((section, i) => (
           <li key={section.id}>
@@ -57,44 +63,45 @@ const ANSWERS = [
   { key: "look", label: "Where to Look First", Icon: Search, tint: "bg-[rgba(242,184,154,.12)] text-[#f2b89a]" },
 ] as const;
 
-/** One section: the words to say and why on the left, a picture on the right, then what to listen for. */
+/** One section: the words to say, why, and what to listen for on the left, with a picture on the right. */
 export function QuestionSection({ guide, index }: { guide: Guide; index: number }) {
   const section = SECTIONS[index]!;
   const question = guide.questions[index]!;
   return (
     <section id={section.id} className="scroll-mt-[90px] [border-top:1px_solid_rgba(241,236,246,.10)] p-[90px_0] max-[760px]:p-[64px_0]">
-      <div className="w flex flex-col gap-[36px]">
-        <div className="grid items-center gap-[36px] min-[900px]:grid-cols-[1.25fr_1fr] min-[900px]:gap-[64px]">
-          <div className="flex min-w-0 flex-col gap-[20px]">
-            <h2 className="m-0 text-[15px] font-semibold text-[#f2b89a]">
-              {index + 1}. {section.topic}
-            </h2>
-            <p className="h2 text-[46px] leading-[1.08]! max-[760px]:text-[34px]">“{question.ask}”</p>
-            <div className="flex max-w-[620px] flex-col gap-[14px] text-[17px] leading-[1.65] text-[#c9c5d4] [&_p]:m-0">
-              {question.body.map((text) => (
-                <p key={text}>
-                  <Cited guide={guide} text={text} />
-                </p>
-              ))}
-            </div>
+      <div className="w grid items-center gap-[36px] min-[900px]:grid-cols-[1.25fr_1fr] min-[900px]:gap-[64px]">
+        <div className="flex min-w-0 flex-col gap-[20px]">
+          <h2 className="m-0 text-[15px] font-semibold text-[#f2b89a]">
+            {index + 1}. {section.topic}
+          </h2>
+          <p className="h2 text-[46px] leading-[1.08]! max-[760px]:text-[34px]">“{question.ask}”</p>
+          <div className="flex max-w-[620px] flex-col gap-[14px] text-[17px] leading-[1.65] text-[#c9c5d4] [&_p]:m-0">
+            {question.body.map((text) => (
+              <p key={text}>
+                <Cited guide={guide} text={text} />
+              </p>
+            ))}
           </div>
-          <div className="min-w-0">
-            <GuideFigure figure={question.figure} />
-          </div>
+          <dl className="m-[8px_0_0] flex max-w-[620px] flex-col">
+            {ANSWERS.map(({ key, label, Icon, tint }) => (
+              <div
+                key={key}
+                className="grid gap-x-[20px] gap-y-[6px] p-[14px_0] [border-top:1px_solid_rgba(241,236,246,.12)] min-[560px]:grid-cols-[210px_1fr]"
+              >
+                <dt className="flex items-center gap-[10px] self-start text-[14.5px] leading-[28px] font-semibold">
+                  <span className={cn("flex size-[28px] flex-none items-center justify-center rounded-[8px]", tint)}>
+                    <Icon aria-hidden="true" className="size-[15px]" strokeWidth={2} />
+                  </span>
+                  {label}
+                </dt>
+                <dd className="m-0 text-[15.5px] leading-[1.6] text-[#c9c5d4] min-[560px]:pt-[2px] max-[559px]:pl-[38px]">{question[key]}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl className="m-0 grid gap-[12px] min-[900px]:grid-cols-3">
-          {ANSWERS.map(({ key, label, Icon, tint }) => (
-            <div key={key} className="flex flex-col gap-[10px] rounded-[14px] p-[18px_20px] [border:1px_solid_rgba(241,236,246,.10)] bg-[rgba(22,23,42,.6)]">
-              <dt className="flex items-center gap-[10px] text-[14.5px] font-semibold">
-                <span className={cn("flex size-[28px] flex-none items-center justify-center rounded-[8px]", tint)}>
-                  <Icon aria-hidden="true" className="size-[15px]" strokeWidth={2} />
-                </span>
-                {label}
-              </dt>
-              <dd className="m-0 text-[15px] leading-[1.6] text-[#c9c5d4]">{question[key]}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="min-w-0">
+          <GuideFigure figure={question.figure} />
+        </div>
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+
 /** A published page a guide's number comes from. Body text cites it as `[words](key)`. */
 export type Source = { key: string; href: string; name: string; note: string };
 
@@ -26,6 +28,7 @@ export type GuideQuestion = {
 export type Guide = {
   slug: string;
   industry: string;
+  icon: LucideIcon;
   title: string;
   /** The industry's line on the link picture, with the accent part in asterisks. */
   card: string;

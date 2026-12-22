@@ -1,5 +1,7 @@
+import { CalendarCheck, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IndustryIcon } from "@/components/guides/guide";
 import { PANEL } from "@/components/home/story";
 import { Closing } from "@/components/home/closing";
 import { HeroBackdrop } from "@/components/home/hero";
@@ -18,10 +20,15 @@ export const metadata: Metadata = {
 const CARD =
   "group flex h-full flex-col gap-[14px] rounded-[18px] p-[24px_24px_22px] no-underline transition-colors duration-200 [border:1px_solid_rgba(241,236,246,.12)] hover:[border-color:rgba(242,184,154,.5)]";
 
-function GuideCard({ href, name, line, action, lit = false }: { href: string; name: string; line: string; action: string; lit?: boolean }) {
+type CardProps = { href: string; Icon: LucideIcon; name: string; line: string; action: string; lit?: boolean };
+
+function GuideCard({ href, Icon, name, line, action, lit = false }: CardProps) {
   return (
     <Link href={href} className={cn(CARD, lit ? "bg-[linear-gradient(150deg,rgba(242,184,154,.24),rgba(22,23,42,.7))]" : "bg-[rgba(22,23,42,.6)]")}>
-      <h3 className="m-0 font-serif text-[30px] leading-[1.1] font-normal tracking-[-0.03em] text-[#f3efe7]">{name}</h3>
+      <span className="flex items-center gap-[14px]">
+        <IndustryIcon Icon={Icon} />
+        <h3 className="m-0 font-serif text-[28px] leading-[1.1] font-normal tracking-[-0.03em] text-[#f3efe7]">{name}</h3>
+      </span>
       <p className="m-0 text-[15px] leading-[1.55] text-[#c9c5d4]">{line}</p>
       <span className="mt-auto text-[14.5px] font-semibold text-[#f2b89a]">
         {action}{" "}
@@ -83,6 +90,7 @@ export default function GuidesPage() {
               <li key={guide.slug}>
                 <GuideCard
                   href={guideHref(guide)}
+                  Icon={guide.icon}
                   name={guide.industry}
                   line={`“${guide.questions[0]!.ask}”`}
                   action={`Read the ${guide.industry} Guide`}
@@ -93,6 +101,7 @@ export default function GuidesPage() {
               <GuideCard
                 lit
                 href="/start"
+                Icon={CalendarCheck}
                 name="Your Next Prospect"
                 line="prepwon researches the business that booked with you and writes a report with the questions worth asking."
                 action="Join the Beta"
