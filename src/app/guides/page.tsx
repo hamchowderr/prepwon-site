@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Discovery Call Guides for Builders",
   alternates: { canonical: GUIDES_HREF },
   description:
-    "Guides for automation and AI agencies: what to ask a business owner, by industry, before you suggest a fix.",
+    "Guides for automation and AI agencies in 17 industries: what to ask a business owner before you suggest a fix.",
 };
 
 const CARD =
@@ -46,7 +46,7 @@ export default function GuidesPage() {
               </span>
             </h1>
             <p className="up d2 m-0 max-w-[520px] text-[18px] leading-[1.6] text-[#c9c5d4]">
-              Each guide covers one industry, in the same five sections: what to ask the owner,
+              One guide for each of {GUIDES.length} industries. Each has the same five sections: what to ask the owner,
               what a strong answer sounds like, and where to look when you hear a weak one.
             </p>
             <div className="up d3">
@@ -78,7 +78,7 @@ export default function GuidesPage() {
           <h2 className="h2 text-[56px] max-[760px]:text-[42px]">
             Pick Your Prospect&apos;s <span className="italic">Industry.</span>
           </h2>
-          <ul className="m-0 grid list-none gap-[14px] p-0 min-[640px]:grid-cols-2">
+          <ul className="m-0 grid list-none gap-[14px] p-0 min-[640px]:grid-cols-2 min-[1000px]:grid-cols-3">
             {GUIDES.map((guide) => (
               <li key={guide.slug}>
                 <GuideCard

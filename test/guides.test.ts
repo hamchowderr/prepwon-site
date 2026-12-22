@@ -10,7 +10,8 @@ describe("guides", () => {
     expect(FOOTER_COLUMNS.flatMap((c) => c.links).map((l) => l.href)).toContain("/guides");
   });
 
-  it("have their own page, title and description", () => {
+  it("cover 17 industries, each with its own page, title and description", () => {
+    expect(GUIDES).toHaveLength(17);
     expect(GUIDE_HREFS).toEqual(GUIDES.map(guideHref));
     for (const key of ["slug", "industry", "title", "description"] as const) {
       expect(new Set(GUIDES.map((g) => g[key])).size, key).toBe(GUIDES.length);
