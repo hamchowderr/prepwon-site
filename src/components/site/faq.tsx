@@ -45,7 +45,9 @@ export function Faq({
               <span className="hidden group-data-[state=open]:inline">&minus;</span>
             </span>
           </AccordionTrigger>
+          {/* Closed answers stay in the page, hidden, so search engines can read them. */}
           <AccordionContent
+            forceMount
             className={
               night
                 ? "pb-[22px] text-[15.5px] leading-[1.6] text-[#9a96aa]"

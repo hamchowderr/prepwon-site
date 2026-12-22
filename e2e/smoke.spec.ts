@@ -72,6 +72,43 @@ for (const route of ROUTES) {
   });
 }
 
+test("search engines get a sitemap, a title that fits and one address per page", async ({ page, request }) => {
+  const robots = await (await request.get(base() + "/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://prepwon.com/sitemap.xml");
+  expect(robots).not.toContain("Disallow: /");
+  const sitemap = await (await request.get(base() + "/sitemap.xml")).text();
+  const titles = new Set<string>();
+  for (const { path } of ROUTES) {
+    expect(sitemap).toContain(`<loc>https://prepwon.com${path === "/" ? "" : path}</loc>`);
+    await page.goto(base() + path);
+    const title = await page.title();
+    expect(title.length, title).toBeLessThanOrEqual(60);
+    titles.add(title);
+    if (path !== "/start") {
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      expect(canonical?.replace(/\/$/, "")).toBe(`https://prepwon.com${path === "/" ? "" : path}`);
+    }
+  }
+  expect(titles.size).toBe(ROUTES.length);
+});
+
+test("the home page names the site for Google and holds every FAQ answer", async ({ page }) => {
+  await page.goto(base() + "/");
+  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(data["@graph"][0]).toMatchObject({ "@type": "WebSite", name: "prepwon" });
+  const answer = page.getByText("They see a notetaker named after you.");
+  await expect(answer).toHaveCount(1);
+  await expect(answer).toBeHidden();
+  await page.getByRole("button", { name: "Does the Prospect See the AI?" }).click();
+  await expect(answer).toBeVisible();
+});
+
+test("Vercel's own address forwards to prepwon.com", async ({ request }) => {
+  const res = await request.get(base() + "/product", { headers: { host: "prepwon-site.vercel.app" }, maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers().location).toBe("https://prepwon.com/product");
+});
+
 test("a shared beta link's preview does not point at the page without its code", async ({ page }) => {
   await page.goto(base() + "/start?ref=k7m2q9xa");
   await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);

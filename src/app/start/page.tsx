@@ -12,6 +12,7 @@ import { PlaceInLine, Services, SPOTS_PER_FRIEND } from "@/components/start/visu
 import { WORKS_WITH } from "@/lib/integrations";
 import { PRIVACY_HREF, SIGN_IN_HREF, TERMS_HREF } from "@/lib/site";
 
+// No canonical address: Facebook would treat it as the link's own and drop a shared link's ?ref= code.
 export const metadata: Metadata = {
   title: "Join the Beta",
   description: "prepwon is in a closed beta. Join the waitlist with your company website and work email.",

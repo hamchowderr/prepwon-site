@@ -6,7 +6,8 @@ import { IndustryRadios } from "@/components/home/picker";
 import { SiteShell } from "@/components/site/shell";
 
 export const metadata: Metadata = {
-  title: "Who It's For",
+  title: "Sales Prep for AI Automation Agencies",
+  alternates: { canonical: "/who-its-for" },
   description:
     "For automation and AI agencies: automation agencies, AI automation agencies, voice AI agencies, solo builders and agency sales teams.",
 };

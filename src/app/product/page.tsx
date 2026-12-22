@@ -8,7 +8,8 @@ import { Principles, ProcessHero, ProcessStory } from "@/components/product/proc
 import { SiteShell } from "@/components/site/shell";
 
 export const metadata: Metadata = {
-  title: "How It Works",
+  title: "How Pre-Call Research Reports Work",
+  alternates: { canonical: "/product" },
   description:
     "When a prospect books with you, prepwon looks into the business and the problems its industry usually has, then hands you a pre-call report with the questions worth asking.",
 };
