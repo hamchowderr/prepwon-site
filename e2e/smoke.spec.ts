@@ -46,6 +46,38 @@ for (const route of ROUTES) {
   });
 }
 
+for (const route of ROUTES) {
+  test(`${route.path} has a complete link preview`, async ({ page, request }) => {
+    await page.goto(base() + route.path);
+    const meta = (key: string) => page.locator(`meta[property="${key}"], meta[name="${key}"]`).getAttribute("content");
+    expect(await meta("og:title")).toBe(await page.title());
+    expect(await meta("og:description")).toBe(await meta("description"));
+    expect(await meta("og:site_name")).toBe("prepwon");
+    expect(await meta("og:image:alt")).toMatch(/^prepwon: /);
+    expect(await meta("twitter:card")).toBe("summary_large_image");
+
+    // Social sites fetch the picture from the live site, so its address must be a full one.
+    const image = new URL((await meta("og:image"))!);
+    expect(image.origin).toBe("https://prepwon.com");
+    expect(image.pathname).toBe(`${route.path === "/" ? "" : route.path}/opengraph-image`);
+    expect(await meta("twitter:image")).toBe(image.href);
+
+    const res = await request.get(base() + image.pathname + image.search);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/png");
+    const png = await res.body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    // WhatsApp may leave out larger pictures.
+    expect(png.length).toBeLessThan(300_000);
+  });
+}
+
+test("a shared beta link's preview does not point at the page without its code", async ({ page }) => {
+  await page.goto(base() + "/start?ref=k7m2q9xa");
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+  await expect(page.locator('meta[property="og:url"], link[rel="canonical"]')).toHaveCount(0);
+});
+
 test("header menus open a panel that leads to each page", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto(base() + "/");

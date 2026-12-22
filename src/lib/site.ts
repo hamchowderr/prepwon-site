@@ -7,6 +7,9 @@ export const MAIN_NAV: SiteLink[] = [
   { href: "/integrations", label: "Integrations" },
 ];
 
+/** The website's own address; link previews need full URLs. */
+export const SITE_URL = "https://prepwon.com";
+
 /** Where people sign in and use prepwon (repo hamchowderr/prepwon). */
 export const APP_URL = "https://app.prepwon.com";
 export const SIGN_IN_HREF = `${APP_URL}/sign-in`;
