@@ -153,6 +153,10 @@ for (const width of [360, 390, 1280]) {
 test("/start at 1280px: the form card and the report end level, and Works With has room below", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base() + "/start");
+  // Both columns rise in with a short entrance animation; measure after it ends.
+  await page.locator("main .up").evaluateAll((els) =>
+    Promise.all(els.flatMap((el) => el.getAnimations().map((a) => a.finished))),
+  );
   const card = (await page.locator("main .pn").first().boundingBox())!;
   const frame = (await page.getByTestId("report-frame").boundingBox())!;
   expect(Math.abs(card.y + card.height - (frame.y + frame.height))).toBeLessThanOrEqual(2);

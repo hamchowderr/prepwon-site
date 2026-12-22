@@ -170,6 +170,10 @@ export default function StartPage() {
                 </div>
               )}
             </PerIndustry>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[56px] rounded-b-[14px] bg-[linear-gradient(rgba(251,246,238,0),#fbf6ee_75%)]"
+            />
           </div>
         </div>
       </div>
