@@ -593,3 +593,35 @@ test("app addresses on this domain forward to the app", async ({ request }) => {
     expect(res.headers().location).toBe(to);
   }
 });
+
+test("every playbook card types its price in", async ({ page }) => {
+  await page.goto(base() + "/");
+  const cards = page.locator("#playbooks").getByTestId("playbook-card").filter({ visible: true });
+  const count = await cards.count();
+  expect(count).toBeGreaterThan(1);
+  for (let i = 0; i < count; i++) {
+    const price = cards.nth(i).locator(".typ");
+    await expect(price).toHaveText(/^\$[\d,]+ (\/ mo|once)$/);
+    await expect(price).toHaveCSS("animation-name", "typ");
+  }
+});
+
+test("the hero's co-pilot line shows the Zoom, Meet and Teams logos", async ({ page }) => {
+  await page.goto(base() + "/");
+  const line = page.getByRole("link", { name: /live co-pilot for/i });
+  await expect(line).toHaveAccessibleName("New: live co-pilot for Zoom, Meet and Teams");
+  const logos = line.locator("img");
+  await expect(logos).toHaveCount(3);
+  for (const img of await logos.all()) {
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
+});
+
+test("on a phone the co-pilot line breaks only before the app names", async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(base() + "/");
+  const line = page.getByRole("link", { name: /live co-pilot for/i });
+  const tops = await line.locator("img").evaluateAll((imgs) => imgs.map((i) => Math.round(i.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
+  await page.close();
+});

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CreditCard, Globe, MailCheck } from "lucide-react";
 import { StartForm } from "@/components/site/start-form";
+import { HERO_CALL_APPS } from "@/lib/integrations";
 import { cn } from "@/lib/utils";
 import type { Industry } from "./industries";
 import { INDUSTRIES } from "./industries";
@@ -114,12 +115,27 @@ export function Hero() {
         <div className="flex flex-col gap-[26px]">
           <Link
             href="/product"
+            aria-label="New: live co-pilot for Zoom, Meet and Teams"
             className="up inline-flex items-center gap-[10px] self-start rounded-[10px] [border:1px_solid_rgba(241,236,246,.10)] p-[6px_10px_6px_6px] text-[13px] text-[#9a96aa] no-underline"
           >
             <span className="rounded-[6px] bg-[rgba(242,184,154,.14)] p-[3px_7px] font-mono text-[11px] text-[#f2b89a]">
               NEW
             </span>
-            Live co-pilot for Zoom, Meet and Teams →
+            <span className="inline-flex flex-wrap items-center gap-x-[6px] gap-y-[2px]">
+              <span>Live co-pilot for</span>
+              <span className="inline-flex items-center gap-x-[5px] whitespace-nowrap text-[#f3efe7]">
+                {HERO_CALL_APPS.map((app, i) => (
+                  <span key={app.name} className="inline-flex items-center gap-[4px]">
+                    {i === HERO_CALL_APPS.length - 1 && <span className="text-[#9a96aa]">and</span>}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={app.logo} alt="" width={14} height={14} className="size-[14px] flex-none object-contain" />
+                    {app.label}
+                    {i < HERO_CALL_APPS.length - 2 && ","}
+                  </span>
+                ))}
+                <span className="text-[#9a96aa]">→</span>
+              </span>
+            </span>
           </Link>
           <h1 className="h1 up d1 m-0 font-serif text-[92px] leading-[.96] font-normal tracking-[-0.055em]">
             Turn Booked Calls Into{" "}
