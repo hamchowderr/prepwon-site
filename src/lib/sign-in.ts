@@ -1,8 +1,9 @@
 import { SIGN_IN_HREF } from "./site";
 
 /**
- * The start forms send people to the app's sign-in page with what they typed,
- * so the sign-in page can send the code and remember their company website.
+ * The start forms send people to the app's sign-in page with what they typed
+ * and join=1. prepwon is a closed beta: the app puts a new email on the
+ * waitlist, and sends an approved one its sign-in code.
  */
 export type StartFields = { email: string; website: string };
 
@@ -42,16 +43,29 @@ export function validateStart(
   else if (!HOST.test(website))
     errors.website = "That doesn't look like a website. Try yourcompany.com.";
   if (!ask.email) return errors;
-  if (!email) errors.email = "Enter your work email so we can send the code.";
+  if (!email) errors.email = "Enter your work email so we can tell you when your spot opens.";
   else if (!EMAIL.test(email))
     errors.email = "That doesn't look like an email. Try you@yourcompany.com.";
   return errors;
 }
 
-/** The app's /sign-in?email=..&website=.. with the values normalized and URL-encoded; an empty email is left out. */
-export function signInHref(fields: StartFields): string {
+/** A friend's share code from a waitlist link (?ref=), or "" when it isn't one. */
+export function shareCode(input: string | null | undefined): string {
+  const code = (input ?? "").trim().toLowerCase();
+  return /^[a-z0-9]{6,16}$/.test(code) ? code : "";
+}
+
+/**
+ * The app's /sign-in?email=..&website=..&join=1 with the values normalized and
+ * URL-encoded; an empty email is left out. `ref` (a friend's share code from
+ * this page's ?ref=) moves that friend up the waitlist when this email joins.
+ */
+export function signInHref(fields: StartFields, ref = ""): string {
   const email = normalizeEmail(fields.email);
   const params = new URLSearchParams(email ? { email } : {});
   params.set("website", normalizeWebsite(fields.website));
+  params.set("join", "1");
+  const code = shareCode(ref);
+  if (code) params.set("ref", code);
   return `${SIGN_IN_HREF}?${params.toString()}`;
 }

@@ -16,7 +16,7 @@ export function Closing({
         </h2>
         <div className="flex flex-wrap justify-center gap-[12px]">
           <Link href="/start" className="b bp text-[#1e2033]">
-            Start Free <span aria-hidden="true">→</span>
+            Join the Beta <span aria-hidden="true">→</span>
           </Link>
           <Link href={secondary.href} className="b bg">
             {secondary.label}

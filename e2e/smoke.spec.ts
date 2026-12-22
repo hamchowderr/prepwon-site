@@ -5,7 +5,7 @@ const ROUTES = [
   { path: "/product", heading: /From a Booking to a\s+Better\s+Sales Call\./i },
   { path: "/who-its-for", heading: /Made for the people who build\./i },
   { path: "/integrations", heading: /Works with the tools you already use\./i },
-  { path: "/start", heading: /Start free/i },
+  { path: "/start", heading: /Join the Beta/i },
 ];
 
 const NAV = [
@@ -95,12 +95,24 @@ test("/start sends the website and email to the app", async ({ page }) => {
   const form = page.locator("main form").first();
   await form.getByLabel(/website/i).fill("https://Acme.com/");
   await form.getByLabel(/email/i).fill("Rep@Acme.com");
-  await form.getByRole("button", { name: "Email me a sign-in code" }).click();
+  await form.getByRole("button", { name: "Join the Waitlist" }).click();
   await page.waitForURL(/\/sign-in\?/);
   const url = new URL(page.url());
   expect(url.origin + url.pathname).toBe(`${APP}/sign-in`);
   expect(url.searchParams.get("email")).toBe("rep@acme.com");
   expect(url.searchParams.get("website")).toBe("acme.com");
+  expect(url.searchParams.get("join")).toBe("1");
+});
+
+test("/start passes a friend's share code on to the app", async ({ page }) => {
+  await stubApp(page);
+  await page.goto(base() + "/start?ref=abc23456");
+  const form = page.locator("main form").first();
+  await form.getByLabel(/website/i).fill("acme.com");
+  await form.getByLabel(/email/i).fill("rep@acme.com");
+  await form.getByRole("button", { name: "Join the Waitlist" }).click();
+  await page.waitForURL(/\/sign-in\?/);
+  expect(new URL(page.url()).searchParams.get("ref")).toBe("abc23456");
 });
 
 test("/start shows how to fix an invalid entry and stays put", async ({ page }) => {
@@ -108,7 +120,7 @@ test("/start shows how to fix an invalid entry and stays put", async ({ page }) 
   const form = page.locator("main form").first();
   await form.getByLabel(/website/i).fill("acme");
   await form.getByLabel(/email/i).fill("rep");
-  await form.getByRole("button", { name: "Email me a sign-in code" }).click();
+  await form.getByRole("button", { name: "Join the Waitlist" }).click();
   await expect(form.getByText(/doesn't look like a website/)).toBeVisible();
   await expect(page).toHaveURL(base() + "/start");
 });
@@ -126,10 +138,10 @@ test("the home industry picker switches the sample business", async ({ page }) =
 test("the home hero asks only for the website and sends it to the app", async ({ page }) => {
   await stubApp(page);
   await page.goto(base() + "/");
-  const form = page.getByRole("form", { name: "Start free" }).first();
+  const form = page.getByRole("form", { name: "Join the beta" }).first();
   await expect(form.getByLabel(/email/i)).toHaveCount(0);
   await form.getByLabel(/website/i).fill("https://Acme.com/");
-  await form.getByRole("button", { name: /Start free/i }).click();
+  await form.getByRole("button", { name: /Join the Beta/i }).click();
   await page.waitForURL(/\/sign-in\?/);
   const url = new URL(page.url());
   expect(url.searchParams.get("website")).toBe("acme.com");
@@ -259,9 +271,9 @@ test.describe("phone menu", () => {
     expect(new Set(lefts.slice(0, -1)).size).toBe(1);
     for (const item of NAV) await expect(nav.getByRole("link", { name: new RegExp(item.name) })).toBeVisible();
 
-    // Sign in and Start free share one row of equal width.
+    // Sign in and Join the Beta share one row of equal width.
     const signIn = (await nav.getByRole("link", { name: "Sign in" }).boundingBox())!;
-    const start = (await nav.getByRole("link", { name: "Start free" }).boundingBox())!;
+    const start = (await nav.getByRole("link", { name: "Join the Beta" }).boundingBox())!;
     expect(Math.round(signIn.y)).toBe(Math.round(start.y));
     expect(Math.abs(signIn.width - start.width)).toBeLessThanOrEqual(1);
 

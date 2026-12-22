@@ -84,7 +84,7 @@ function EntryLink({ entry }: { entry: Entry }) {
 
 /**
  * The marketing header on wide screens: logo, three menus that open one shared
- * panel, Sign In and Start Free. It sits flat at the top of the page and turns
+ * panel, Sign In and Join the Beta. It sits flat at the top of the page and turns
  * into a narrower floating bar once the page scrolls. Phones get MobileMenu.
  */
 export function NightNav({ current }: { current: string }) {
@@ -171,7 +171,7 @@ export function NightNav({ current }: { current: string }) {
               Sign In
             </a>
             <Link href={START_HREF} className="b bp min-h-[42px] p-[0_18px] text-[#1e2033]">
-              Start Free
+              Join the Beta
             </Link>
             <MobileMenu tone="night" current={current} />
           </div>

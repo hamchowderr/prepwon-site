@@ -17,7 +17,7 @@ export const MENU_NOTES: Record<string, string> = {
 /**
  * The menu button shown under 760px. It opens a full-screen menu that keeps the
  * header in place (logo left, close where the menu button was), the links as
- * full-width rows, and Sign in and Start free side by side at the bottom.
+ * full-width rows, and Sign in and Join the Beta side by side at the bottom.
  */
 export function MobileMenu({ tone, current }: { tone: Tone; current: string }) {
   const night = tone === "night";
@@ -44,7 +44,7 @@ export function MobileMenu({ tone, current }: { tone: Tone; current: string }) {
         )}
       >
         <SheetTitle className="sr">Menu</SheetTitle>
-        <SheetDescription className="sr">Pages, sign in and start free</SheetDescription>
+        <SheetDescription className="sr">Pages, sign in and join the beta</SheetDescription>
         <div className={night ? "px-[20px] pt-[18px]" : cn("border-b px-[20px]", line)}>
           <div
             className={cn(
@@ -98,7 +98,7 @@ export function MobileMenu({ tone, current }: { tone: Tone; current: string }) {
             </SheetClose>
             <SheetClose asChild>
               <Link href={START_HREF} className={night ? "b bp text-[#1e2033]" : "btn pri justify-center"}>
-                Start Free
+                Join the Beta
               </Link>
             </SheetClose>
           </div>
