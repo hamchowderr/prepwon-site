@@ -1,4 +1,6 @@
 import { INDUSTRIES } from "@/components/home/industries";
+import { SECTIONS } from "@/lib/guides";
+import type { Guide } from "@/lib/guides/types";
 import { TOOL_GROUPS } from "@/lib/integrations";
 import { GOLD, INK, LINE, MUTED, PEACH, logoData } from "./card";
 
@@ -170,6 +172,21 @@ export function GapsPicture() {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+/** Guides: the five sections every guide has. */
+export function GuidePicture({ guide }: { guide?: Guide }) {
+  return (
+    <div style={{ ...PANEL, padding: 28, gap: 14 }}>
+      <span style={{ fontSize: 23, fontWeight: 700, color: PEACH }}>{guide ? `${guide.industry}: What to Ask` : "Every Guide Asks About"}</span>
+      {SECTIONS.map((q, i) => (
+        <div key={q.id} style={{ display: "flex", alignItems: "center", gap: 18, padding: "13px 18px", borderRadius: 16, border: LINE }}>
+          <span style={{ fontFamily: "Newsreader", fontSize: 34, lineHeight: 1, color: PEACH }}>{i + 1}</span>
+          <span style={{ fontSize: 25, fontWeight: 700 }}>{q.topic}</span>
+        </div>
+      ))}
     </div>
   );
 }

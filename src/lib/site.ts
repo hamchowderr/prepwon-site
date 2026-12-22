@@ -1,3 +1,5 @@
+import { GUIDE_HREFS, GUIDES_HREF } from "@/lib/guide-links";
+
 /** Links shared by the header and footer of every marketing page. */
 export type SiteLink = { href: string; label: string; external?: boolean };
 
@@ -11,7 +13,7 @@ export const MAIN_NAV: SiteLink[] = [
 export const SITE_URL = "https://prepwon.com";
 
 /** Every page search engines should list; a test checks none is missing. */
-export const PAGES = ["/", "/product", "/who-its-for", "/integrations", "/start"];
+export const PAGES = ["/", "/product", "/who-its-for", "/integrations", "/start", GUIDES_HREF, ...GUIDE_HREFS];
 
 /** Where people sign in and use prepwon (repo hamchowderr/prepwon). */
 export const APP_URL = "https://app.prepwon.com";
@@ -38,6 +40,7 @@ export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
       { href: "/who-its-for#voice", label: "Voice AI Agencies" },
       { href: "/who-its-for#solo", label: "Solo Builders" },
       { href: "/who-its-for#teams", label: "Agency Sales Teams" },
+      { href: "/guides", label: "Discovery Call Guides" },
     ],
   },
   {

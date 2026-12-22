@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { GUIDES, guideHref, SECTIONS } from "../src/lib/guides";
 
 const ROUTES = [
   { path: "/", heading: /Turn booked calls into\s+signed\s+clients\./i },
@@ -6,6 +7,8 @@ const ROUTES = [
   { path: "/who-its-for", heading: /Made for the people who build\./i },
   { path: "/integrations", heading: /Works with the tools you already use\./i },
   { path: "/start", heading: /Join the Beta/i },
+  { path: "/guides", heading: /Know What to Ask\s+First\./i },
+  ...GUIDES.map((guide) => ({ path: guideHref(guide), heading: `${guide.title} Before You Suggest Anything.` })),
 ];
 
 const NAV = [
@@ -185,7 +188,7 @@ test("every header menu entry points at a page or section that exists", async ({
     for (const h of await nav.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!)))
       hrefs.add(h);
   }
-  expect(hrefs.size).toBe(11);
+  expect(hrefs.size).toBe(12);
   for (const href of hrefs) {
     const [path, hash] = href.split("#");
     await page.goto(base() + (path || "/"));
@@ -537,7 +540,8 @@ test("every link on every page leads somewhere", async ({ page, request }) => {
         const res = await request.get(base() + path, { maxRedirects: 5 });
         if (res.status() >= 400) broken.push(`${route.path} → ${href} (${res.status()})`);
       }
-      if (hash) {
+      if (hash && !seen.has(href)) {
+        seen.add(href);
         await page.goto(base() + path);
         if (!(await page.locator(`[id="${hash}"]`).count())) broken.push(`${route.path} → ${href} (no #${hash})`);
         await page.goto(base() + route.path);
@@ -546,6 +550,44 @@ test("every link on every page leads somewhere", async ({ page, request }) => {
   }
   expect(broken).toEqual([]);
 });
+
+test("the guides page opens every guide, in full rows", async ({ page }) => {
+  await page.goto(base() + "/guides");
+  for (const guide of GUIDES) {
+    const card = page.getByRole("link", { name: `Read the ${guide.industry} Guide` });
+    await expect(card).toHaveAttribute("href", guideHref(guide));
+    await expect(card.locator("svg")).toBeVisible();
+  }
+  await page.getByRole("link", { name: "Read the HVAC Guide" }).click();
+  await expect(page).toHaveURL(base() + "/guides/hvac-owner-questions");
+});
+
+for (const guide of GUIDES) {
+  test(`the ${guide.industry} guide has every section and links each number to its source`, async ({ page }) => {
+    await page.goto(base() + guideHref(guide));
+    const article = page.locator("article");
+    await expect(article.getByRole("heading", { level: 2 })).toHaveText([
+      ...SECTIONS.map((section, i) => `${i + 1}. ${section.topic}`),
+      "Then Pick the Fix.",
+      "Sources",
+    ]);
+    for (const label of ["A Strong Answer", "Dig Deeper If You Hear", "Where to Look First"])
+      await expect(article.getByText(label, { exact: true })).toHaveCount(SECTIONS.length);
+    await expect(article).not.toContainText("](");
+    for (const source of guide.sources) expect(await article.locator(`a[href="${source.href}"]`).count()).toBeGreaterThan(1);
+    await expect(page.getByRole("link", { name: /Join the Beta/ }).last()).toHaveAttribute("href", "/start");
+  });
+}
+
+for (const width of [360, 768, 1280]) {
+  test(`guides at ${width}px never scroll sideways`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/guides", ...GUIDES.map(guideHref)]) {
+      await page.goto(base() + path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width);
+    }
+  });
+}
 
 test("/pricing redirects to the start page during the beta", async ({ page }) => {
   await page.goto(base() + "/pricing");
