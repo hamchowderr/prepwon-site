@@ -6,6 +6,8 @@ const ROUTES = [
   { path: "/who-its-for", heading: /Made for the people who build\./i },
   { path: "/integrations", heading: /Works with the tools you already use\./i },
   { path: "/start", heading: /Join the Beta/i },
+  { path: "/guides", heading: /Know What to Ask\s+First\./i },
+  { path: "/guides/hvac-owner-questions", heading: /Five Questions to Ask an HVAC Owner\s+Before You Suggest Anything\./i },
 ];
 
 const NAV = [
@@ -185,7 +187,7 @@ test("every header menu entry points at a page or section that exists", async ({
     for (const h of await nav.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!)))
       hrefs.add(h);
   }
-  expect(hrefs.size).toBe(11);
+  expect(hrefs.size).toBe(12);
   for (const href of hrefs) {
     const [path, hash] = href.split("#");
     await page.goto(base() + (path || "/"));
@@ -546,6 +548,28 @@ test("every link on every page leads somewhere", async ({ page, request }) => {
   }
   expect(broken).toEqual([]);
 });
+
+test("the HVAC guide asks all five questions and links each number to its source", async ({ page }) => {
+  await page.goto(base() + "/guides");
+  await page.getByRole("link", { name: /Read the HVAC Guide/ }).click();
+  await expect(page).toHaveURL(base() + "/guides/hvac-owner-questions");
+  await expect(page.getByRole("heading", { level: 2, name: /^\d\. / })).toHaveCount(5);
+  await expect(page.getByText("Dig Deeper If You Hear", { exact: true })).toHaveCount(5);
+  const article = page.locator("article");
+  for (const [number, host] of [["$390", "achrnews"], ["38% of calls", "servicetitan"], ["45% on average", "achrnews"], ["72% of 100 contractors", "achrnews"], ["6%", "contractingbusiness"]] as const)
+    await expect(article.getByRole("link", { name: number, exact: true })).toHaveAttribute("href", new RegExp(host));
+  await expect(page.getByRole("link", { name: /Join the Beta/ }).last()).toHaveAttribute("href", "/start");
+});
+
+for (const width of [360, 768, 1280]) {
+  test(`guides at ${width}px never scroll sideways`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/guides", "/guides/hvac-owner-questions"]) {
+      await page.goto(base() + path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width);
+    }
+  });
+}
 
 test("/pricing redirects to the start page during the beta", async ({ page }) => {
   await page.goto(base() + "/pricing");

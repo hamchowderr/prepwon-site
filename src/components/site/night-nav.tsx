@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, FileText, Layers, Network, PhoneCall, Route, Users, Workflow, Wrench } from "lucide-react";
+import { BookOpen, ChevronDown, FileText, Layers, Network, PhoneCall, Route, Users, Workflow, Wrench } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { NavigationMenu } from "radix-ui";
@@ -38,6 +38,7 @@ export const MENUS: Menu[] = [
       { href: "/who-its-for#voice", title: "Voice AI Agencies", line: "Scope the agent before the demo", Icon: PhoneCall },
       { href: "/who-its-for#solo", title: "Solo Builders", line: "Homework done before every call", Icon: Wrench },
       { href: "/who-its-for#teams", title: "Agency Sales Teams", line: "The same good call from every closer", Icon: Users },
+      { href: "/guides", title: "Discovery Call Guides", line: "What to ask an owner, by industry", Icon: BookOpen },
     ],
   },
   {
