@@ -113,6 +113,34 @@ test("/start shows how to fix an invalid entry and stays put", async ({ page }) 
   await expect(page).toHaveURL(base() + "/start");
 });
 
+for (const width of [390, 1280]) {
+  test(`/start at ${width}px: beta badge, one form box, check row, no numbered steps`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base() + "/start");
+    const main = page.locator("main");
+    await expect(main.getByTestId("beta-badge")).toHaveText(/beta/i);
+    await expect(main.locator("ol")).toHaveCount(0);
+    await expect(main.getByText("What Happens Next")).toHaveCount(0);
+    await expect(main.getByRole("list", { name: "Free to start" }).getByRole("listitem")).toHaveCount(3);
+    // The form has no panel of its own inside the page's panel.
+    await expect(main.locator(".pn .pn")).toHaveCount(0);
+    await expect(main.getByText(/salesforce/i)).toHaveCount(0);
+    // The check row stays inside the page column.
+    const row = await main.getByRole("list", { name: "Free to start" }).boundingBox();
+    expect(row!.x).toBeGreaterThanOrEqual(0);
+    expect(row!.x + row!.width).toBeLessThanOrEqual(width);
+    // No sideways scroll, and no list item or heading wraps onto a second line.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    const wrapped = await main.locator("h1, li").evaluateAll((els) =>
+      els.filter((el) => {
+        const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.3;
+        return el.getBoundingClientRect().height > lh * 1.6;
+      }).map((el) => el.textContent),
+    );
+    expect(wrapped).toEqual([]);
+  });
+}
+
 test("the home industry picker switches the sample business", async ({ page }) => {
   await page.goto(base() + "/");
   const hero = page.locator(".x-dental").first();

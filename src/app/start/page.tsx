@@ -1,92 +1,67 @@
 import type { Metadata } from "next";
+import { CreditCard, Globe, MailCheck } from "lucide-react";
 import { SiteShell } from "@/components/site/shell";
 import { StartForm } from "@/components/site/start-form";
-import { TOOLS } from "@/lib/integrations";
+import { WORKS_WITH } from "@/lib/integrations";
 import { PRIVACY_HREF, TERMS_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Start Free",
-  description: "Start free with your company website and work email. No card.",
+  description: "Start free with your company website and work email. No card. Free while prepwon is in beta.",
 };
 
-const NEXT_STEPS = [
-  {
-    title: "Connect Your Calendar",
-    body: "Google or Outlook. prepwon watches for booked calls with a meeting link.",
-  },
-  {
-    title: "Add Your Services",
-    body: "Start from an industry playbook or type your own services and prices.",
-  },
-  { title: "Connect Your CRM", body: "Optional. GoHighLevel, HubSpot, Salesforce or FluentCRM." },
-  { title: "Your Next Booked Call Gets a Pre-Call Report", body: "You get a message when it is ready." },
-];
-
-const CONNECT_LOGOS = [
-  TOOLS.googleCalendar,
-  TOOLS.outlookCalendar,
-  TOOLS.gohighlevel,
-  TOOLS.hubspot,
-  TOOLS.salesforce,
-  TOOLS.fluentcrm,
-];
+const CHECKS = [
+  [CreditCard, "No Credit Card"],
+  [MailCheck, "No Password"],
+  [Globe, "Built From Your Site"],
+] as const;
 
 export default function StartPage() {
   return (
-    <SiteShell tone="night" current="/start" className="[&_main]:p-[64px_0_96px]">
-      <div className="w grid grid-cols-[repeat(auto-fit,minmax(min(360px,100%),1fr))] items-start gap-[56px]">
-        <div className="pn flex max-w-[480px] flex-col gap-[18px] p-[36px] max-[760px]:p-[24px]">
-          <h1 className="m-0 font-serif text-[40px] leading-[1.1] font-normal">Start Free</h1>
+    <SiteShell tone="night" current="/start" className="[&_main]:p-[64px_0_96px] max-[760px]:[&_main]:p-[32px_0_64px]">
+      <div className="w flex flex-col items-center gap-[28px]">
+        <div className="pn flex w-full max-w-[520px] flex-col gap-[18px] p-[36px] max-[760px]:p-[24px]">
+          <div className="flex flex-wrap items-center gap-[12px]">
+            <h1 className="m-0 font-serif text-[40px] leading-[1.1] font-normal">Start Free</h1>
+            <span
+              data-testid="beta-badge"
+              className="rounded-full border border-[#f2b89a]/50 bg-[#f2b89a]/10 px-[10px] py-[3px] text-[12px] font-semibold tracking-[.04em] text-[#f2b89a] uppercase"
+            >
+              Beta
+            </span>
+          </div>
           <p className="m-0 text-[16px] text-[#9a96aa]">
-            No card. Free while prepwon is in beta.
+            prepwon is in beta and free while it is. Tell us your website and we&apos;ll set up your account from
+            it.
           </p>
-          <StartForm tone="night" />
+          <StartForm tone="night" framed={false} />
           <p className="m-0 text-[13px] text-[#9a96aa]">
             Already have an account? The same form signs you in. By continuing you agree to the{" "}
-            <a href={TERMS_HREF}>Terms</a> and <a href={PRIVACY_HREF}>Privacy policy</a>.
+            <a href={TERMS_HREF}>Terms</a> and <a href={PRIVACY_HREF}>Privacy Policy</a>.
           </p>
         </div>
-        <div className="flex flex-col gap-[24px] pt-[12px]">
-          <h2 className="m-0 font-serif text-[32px] font-normal">What Happens Next</h2>
-          <ol className="m-0 flex list-none flex-col p-0">
-            {NEXT_STEPS.map((step, i) => {
-              const last = i === NEXT_STEPS.length - 1;
-              return (
-                <li
-                  key={step.title}
-                  className="grid grid-cols-[40px_1fr] gap-[14px] [border-top:1px_solid_rgba(241,236,246,.10)] p-[18px_0]"
-                >
-                  <span
-                    className={
-                      last
-                        ? "inline-flex h-[32px] w-[32px] items-center justify-center rounded-full bg-[#f2b89a] text-[14px] font-semibold text-[#1e2033]"
-                        : "inline-flex h-[32px] w-[32px] items-center justify-center rounded-full bg-[#3b426d] text-[14px] font-semibold text-[#fff]"
-                    }
-                  >
-                    {i + 1}
-                  </span>
-                  <div>
-                    <p className="m-0 text-[17px] font-semibold">{step.title}</p>
-                    <p className="m-[4px_0_0] text-[15px] text-[#9a96aa]">{step.body}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          <div className="flex flex-wrap items-center gap-[14px] text-[14px] text-[#9a96aa]">
-            {CONNECT_LOGOS.map((t) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={t.name}
-                src={t.logo}
-                alt={t.name}
-                width={22}
-                height={22}
-                className="h-[22px] w-[22px] flex-none object-contain"
-              />
+        <ul
+          aria-label="Free to start"
+          className="m-0 flex list-none justify-center gap-x-[12px] p-0 text-[12.5px] whitespace-nowrap text-[#9a96aa] max-[379px]:gap-x-[8px] max-[379px]:text-[11.5px] sm:gap-x-[18px] sm:text-[13px]"
+        >
+          {CHECKS.map(([Icon, item]) => (
+            <li key={item} className="flex items-center gap-[6px]">
+              <Icon aria-hidden="true" className="size-[15px] flex-none text-[#f2b89a]" strokeWidth={1.75} />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-[20px] flex flex-col items-center gap-[14px]" aria-label="Works With">
+          <p className="m-0 text-[12px] font-semibold tracking-[.08em] text-[#9a96aa] uppercase">Works With</p>
+          <ul className="m-0 grid list-none grid-cols-2 gap-x-[28px] gap-y-[12px] p-0 text-[14px] text-[#f3efe7] sm:flex sm:gap-x-[32px]">
+            {WORKS_WITH.map((t) => (
+              <li key={t.name} className="flex items-center gap-[8px] whitespace-nowrap">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={t.logo} alt="" width={20} height={20} className="h-[20px] w-[20px] flex-none object-contain" />
+                {t.name}
+              </li>
             ))}
-            <span>Works with your calendar and CRM.</span>
-          </div>
+          </ul>
         </div>
       </div>
     </SiteShell>

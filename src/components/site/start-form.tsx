@@ -17,10 +17,13 @@ export function StartForm({
   tone,
   className,
   askEmail = true,
+  framed = true,
 }: {
   tone: Tone;
   className?: string;
   askEmail?: boolean;
+  /** Night tone draws its own panel around the form; false when the page already puts it in one. */
+  framed?: boolean;
 }) {
   const id = useId();
   const [errors, setErrors] = useState<StartErrors>({});
@@ -56,7 +59,7 @@ export function StartForm({
       onSubmit={onSubmit}
       className={cn(
         "flex flex-col gap-[14px]",
-        night && "pn max-w-[560px] rounded-[16px] p-[16px]",
+        night && framed && "pn max-w-[560px] rounded-[16px] p-[16px]",
         className,
       )}
     >
