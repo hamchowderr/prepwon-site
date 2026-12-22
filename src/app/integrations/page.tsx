@@ -6,8 +6,9 @@ import { AllTools, IntegrationsHero, IntegrationsStory } from "@/components/inte
 import { SiteShell } from "@/components/site/shell";
 
 export const metadata: Metadata = {
-  title: "Integrations",
-  description: "prepwon works with your calendar, meeting apps, CRM and team chat.",
+  title: "Calendar, Meeting and CRM Integrations",
+  alternates: { canonical: "/integrations" },
+  description: "Connect Google Calendar, Outlook, Zoom, Google Meet, Microsoft Teams, HubSpot, GoHighLevel, Salesforce and Slack to prepwon.",
 };
 
 export default function IntegrationsPage() {

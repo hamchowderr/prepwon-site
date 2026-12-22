@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   openGraph: { type: "website", siteName: "prepwon", locale: "en_US" },
   twitter: { card: "summary_large_image" },
-  title: { default: "prepwon: turn booked calls into signed clients", template: "%s · prepwon" },
+  title: { default: "prepwon: Sales Call Prep for Automation and AI Agencies", template: "%s · prepwon" },
   description:
     "prepwon learns each prospect's business before you meet, gives you the questions that fill the gaps, guides you through the call, and writes the follow-up.",
 };

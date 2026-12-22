@@ -10,6 +10,9 @@ export const MAIN_NAV: SiteLink[] = [
 /** The website's own address; link previews need full URLs. */
 export const SITE_URL = "https://prepwon.com";
 
+/** Every page search engines should list; a test checks none is missing. */
+export const PAGES = ["/", "/product", "/who-its-for", "/integrations", "/start"];
+
 /** Where people sign in and use prepwon (repo hamchowderr/prepwon). */
 export const APP_URL = "https://app.prepwon.com";
 export const SIGN_IN_HREF = `${APP_URL}/sign-in`;

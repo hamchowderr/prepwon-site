@@ -1,5 +1,8 @@
+import { readdirSync } from "node:fs";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { FOOTER_COLUMNS, MAIN_NAV, isCurrent } from "@/lib/site";
+import { FOOTER_COLUMNS, MAIN_NAV, PAGES, isCurrent } from "@/lib/site";
 
 describe("isCurrent", () => {
   it("matches the page path and ignores a fragment", () => {
@@ -10,6 +13,16 @@ describe("isCurrent", () => {
   it("does not match a different page or a bare fragment", () => {
     expect(isCurrent("/integrations", "/product")).toBe(false);
     expect(isCurrent("#contact", "/")).toBe(false);
+  });
+});
+
+describe("sitemap pages", () => {
+  it("lists every page of the site", () => {
+    const app = fileURLToPath(new URL("../src/app", import.meta.url));
+    const routes = readdirSync(app, { recursive: true, encoding: "utf8" })
+      .filter((f) => /(^|\/)page\.tsx$/.test(f))
+      .map((f) => (f === "page.tsx" ? "/" : `/${dirname(f)}`));
+    expect([...PAGES].sort()).toEqual(routes.sort());
   });
 });
 
