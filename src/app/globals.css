@@ -410,3 +410,10 @@ input.sr[name=ind]{position:fixed;top:0;left:0}
 @keyframes navToR{to{opacity:0;transform:translateX(40px)}}
 @media (prefers-reduced-motion:reduce){.nav-viewport,.nav-content{animation:none!important}}
 
+
+/* The beta page's report frame: the report scrolls slowly through its frame and back; hover pauses it. */
+@media (prefers-reduced-motion:no-preference){
+.rs{animation:rs 24s ease-in-out infinite alternate}
+.rs:hover{animation-play-state:paused}
+}
+@keyframes rs{0%,12%{transform:none}88%,100%{transform:translateY(min(0px,calc(-100% + 100cqh)))}}
