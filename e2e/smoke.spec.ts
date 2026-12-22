@@ -554,7 +554,9 @@ test("every link on every page leads somewhere", async ({ page, request }) => {
 test("the guides page opens every guide, in full rows", async ({ page }) => {
   await page.goto(base() + "/guides");
   for (const guide of GUIDES) {
-    await expect(page.getByRole("link", { name: `Read the ${guide.industry} Guide` })).toHaveAttribute("href", guideHref(guide));
+    const card = page.getByRole("link", { name: `Read the ${guide.industry} Guide` });
+    await expect(card).toHaveAttribute("href", guideHref(guide));
+    await expect(card.locator("svg")).toBeVisible();
   }
   await page.getByRole("link", { name: "Read the HVAC Guide" }).click();
   await expect(page).toHaveURL(base() + "/guides/hvac-owner-questions");
