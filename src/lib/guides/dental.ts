@@ -1,8 +1,10 @@
+import { Smile } from "lucide-react";
 import type { Guide } from "./types";
 
 export const DENTAL: Guide = {
   slug: "dental-owner-questions",
   industry: "Dental",
+  icon: Smile,
   title: "Five Questions to Ask a Dental Practice Owner",
   card: "Dental *Owner.*",
   description:

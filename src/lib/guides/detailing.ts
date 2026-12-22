@@ -1,8 +1,10 @@
+import { CarFront } from "lucide-react";
 import type { Guide } from "./types";
 
 export const DETAILING: Guide = {
   slug: "car-detailing-owner-questions",
   industry: "Car Detailing",
+  icon: CarFront,
   title: "Five Questions to Ask a Car Detailing Owner",
   card: "Car *Detailer.*",
   description:

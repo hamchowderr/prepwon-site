@@ -1,8 +1,10 @@
+import { Wrench } from "lucide-react";
 import type { Guide } from "./types";
 
 export const TRADES: Guide = {
   slug: "contractor-owner-questions",
   industry: "Trades and Contractors",
+  icon: Wrench,
   title: "Five Questions to Ask a Contractor",
   card: "*Contractor.*",
   description:

@@ -1,8 +1,10 @@
+import { Syringe } from "lucide-react";
 import type { Guide } from "./types";
 
 export const MED_SPA: Guide = {
   slug: "med-spa-owner-questions",
   industry: "Med Spa",
+  icon: Syringe,
   title: "Five Questions to Ask a Med Spa Owner",
   card: "Med Spa *Owner.*",
   description:

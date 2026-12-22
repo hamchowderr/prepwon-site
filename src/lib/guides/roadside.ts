@@ -1,8 +1,10 @@
+import { TrafficCone } from "lucide-react";
 import type { Guide } from "./types";
 
 export const ROADSIDE: Guide = {
   slug: "towing-company-owner-questions",
   industry: "Roadside Assistance",
+  icon: TrafficCone,
   title: "Five Questions to Ask a Towing Company Owner",
   card: "Towing *Owner.*",
   description:

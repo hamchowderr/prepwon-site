@@ -1,8 +1,10 @@
+import { KeyRound } from "lucide-react";
 import type { Guide } from "./types";
 
 export const PROPERTY: Guide = {
   slug: "property-management-owner-questions",
   industry: "Property Management",
+  icon: KeyRound,
   title: "Five Questions to Ask a Property Management Owner",
   card: "*Property Manager.*",
   description:

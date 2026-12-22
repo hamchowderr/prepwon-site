@@ -1,8 +1,10 @@
+import { Laptop } from "lucide-react";
 import type { Guide } from "./types";
 
 export const ONLINE: Guide = {
   slug: "online-business-owner-questions",
   industry: "Online Business",
+  icon: Laptop,
   title: "Five Questions to Ask an Online Business Owner",
   card: "Online *Business.*",
   description:

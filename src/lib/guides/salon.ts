@@ -1,8 +1,10 @@
+import { Scissors } from "lucide-react";
 import type { Guide } from "./types";
 
 export const SALON: Guide = {
   slug: "salon-owner-questions",
   industry: "Salon and Spa",
+  icon: Scissors,
   title: "Five Questions to Ask a Salon Owner",
   card: "Salon *Owner.*",
   description:

@@ -1,8 +1,10 @@
+import { UtensilsCrossed } from "lucide-react";
 import type { Guide } from "./types";
 
 export const RESTAURANT: Guide = {
   slug: "restaurant-owner-questions",
   industry: "Restaurant",
+  icon: UtensilsCrossed,
   title: "Five Questions to Ask a Restaurant Owner",
   card: "Restaurant *Owner.*",
   description:

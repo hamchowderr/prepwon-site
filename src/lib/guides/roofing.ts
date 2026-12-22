@@ -1,8 +1,10 @@
+import { House } from "lucide-react";
 import type { Guide } from "./types";
 
 export const ROOFING: Guide = {
   slug: "roofing-owner-questions",
   industry: "Roofing",
+  icon: House,
   title: "Five Questions to Ask a Roofing Owner",
   card: "Roofing *Owner.*",
   description:

@@ -1,8 +1,10 @@
+import { Dumbbell } from "lucide-react";
 import type { Guide } from "./types";
 
 export const GYM: Guide = {
   slug: "gym-owner-questions",
   industry: "Gym",
+  icon: Dumbbell,
   title: "Five Questions to Ask a Gym Owner",
   card: "Gym *Owner.*",
   description:

@@ -1,8 +1,10 @@
+import { SprayCan } from "lucide-react";
 import type { Guide } from "./types";
 
 export const CLEANING: Guide = {
   slug: "cleaning-owner-questions",
   industry: "Cleaning",
+  icon: SprayCan,
   title: "Five Questions to Ask a Cleaning Company Owner",
   card: "Cleaning *Owner.*",
   description:

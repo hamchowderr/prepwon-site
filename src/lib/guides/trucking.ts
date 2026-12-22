@@ -1,8 +1,10 @@
+import { Truck } from "lucide-react";
 import type { Guide } from "./types";
 
 export const TRUCKING: Guide = {
   slug: "trucking-owner-questions",
   industry: "Trucking",
+  icon: Truck,
   title: "Five Questions to Ask a Trucking Company Owner",
   card: "Trucking *Owner.*",
   description:

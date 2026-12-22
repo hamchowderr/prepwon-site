@@ -1,8 +1,10 @@
+import { Scale } from "lucide-react";
 import type { Guide } from "./types";
 
 export const LAW: Guide = {
   slug: "law-firm-owner-questions",
   industry: "Law Firm",
+  icon: Scale,
   title: "Five Questions to Ask a Law Firm Owner",
   card: "Law Firm *Owner.*",
   description:

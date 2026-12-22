@@ -1,8 +1,10 @@
+import { PackageOpen } from "lucide-react";
 import type { Guide } from "./types";
 
 export const MOVING: Guide = {
   slug: "moving-company-owner-questions",
   industry: "Moving Company",
+  icon: PackageOpen,
   title: "Five Questions to Ask a Moving Company Owner",
   card: "*Mover.*",
   description:

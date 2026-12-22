@@ -1,8 +1,10 @@
+import { Stethoscope } from "lucide-react";
 import type { Guide } from "./types";
 
 export const MEDICAL: Guide = {
   slug: "medical-practice-owner-questions",
   industry: "Medical Practice",
+  icon: Stethoscope,
   title: "Five Questions to Ask a Medical Practice Owner",
   card: "Practice *Owner.*",
   description:
