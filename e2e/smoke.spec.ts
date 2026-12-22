@@ -115,7 +115,7 @@ test("/start passes a friend's share code on to the app", async ({ page }) => {
   expect(new URL(page.url()).searchParams.get("ref")).toBe("abc23456");
 });
 
-test("/start shows a sample report, the beta deal and the beta questions", async ({ page }) => {
+test("/start shows a report, the beta deal and the beta questions", async ({ page }) => {
   await page.goto(base() + "/start");
   await expect(page.getByRole("article", { name: "Sample pre-call report" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "What You Get", exact: true })).toBeVisible();
@@ -123,6 +123,35 @@ test("/start shows a sample report, the beta deal and the beta questions", async
   await expect(page.getByText(/each friend who joins moves you up 5 spots/)).toBeVisible();
   await page.getByRole("button", { name: "How Do I Move Up the Line?" }).click();
   await expect(page.getByText(/Each friend who joins with it moves you up 5 spots/)).toBeVisible();
+});
+
+for (const width of [390, 1280]) {
+  test(`/start at ${width}px: beta badge, one form box, check row, only tools that connect`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base() + "/start");
+    await expect(page.getByTestId("beta-badge")).toBeVisible();
+    await expect(page.locator(".pn .pn")).toHaveCount(0);
+    const checks = page.getByRole("list", { name: "Free to start" });
+    await expect(checks.getByRole("listitem")).toHaveCount(3);
+    const box = (await checks.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/Salesforce|FluentCRM/);
+    expect(text).not.toMatch(/sample/i);
+    const h1 = page.getByRole("heading", { level: 1 });
+    const lh = await h1.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight));
+    expect((await h1.boundingBox())!.height).toBeLessThan(lh * 1.5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+test("/start: the industry picker switches the report and the join steps", async ({ page }) => {
+  await page.goto(base() + "/start");
+  await page.locator("main label[for='ind-hvac']").first().click();
+  await expect(page.locator("main .x-hvac").first()).toBeVisible();
+  await expect(page.locator("main .x-dental").first()).toBeHidden();
+  await expect(page.getByRole("heading", { name: "We Open Your Spot" })).toBeVisible();
 });
 
 test("/start shows how to fix an invalid entry and stays put", async ({ page }) => {
