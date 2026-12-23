@@ -8,6 +8,7 @@ import { Booking, BriefReady, CrmNote, LogoTile, PANEL, ScrollStory, type StoryS
 import { ToolLogo } from "@/components/site/tool-logo";
 import { TOOLS, type Tool } from "@/lib/integrations";
 import { cn } from "@/lib/utils";
+import { GlowCard, Reveal } from "@/components/site/motion";
 
 /** Tools that feed prepwon (left) and tools it sends to (right) in the hero picture. */
 const INPUTS: Tool[] = [TOOLS.googleCalendar, TOOLS.zoom, TOOLS.googleMeet, TOOLS.teams];
@@ -268,14 +269,16 @@ export function AllTools() {
   return (
     <section id="all-tools" className="scroll-mt-[24px] p-[40px_0_80px]">
       <div className="w flex flex-col gap-[48px]">
-        <h2 className="h2">
-          Every Tool prepwon Connects To.
-          <br />
-          <span>Grouped by What It Does.</span>
-        </h2>
-        <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2">
+        <Reveal>
+          <h2 className="h2">
+            Every Tool prepwon Connects To.
+            <br />
+            <span>Grouped by What It Does.</span>
+          </h2>
+        </Reveal>
+        <Reveal stagger={0.1} className="grid grid-cols-1 gap-[16px] md:grid-cols-2">
           {GROUPS.map((g) => (
-            <article key={g.title} className="pn flex flex-col gap-[16px] p-[26px] max-[760px]:p-[20px]">
+            <GlowCard key={g.title} role="article" className="flex flex-col gap-[16px]" padding="clamp(20px, 3vw, 26px)">
               <div className="flex flex-col gap-[6px]">
                 <h3 className="m-0 font-serif text-[28px] leading-[1.1] font-normal tracking-[-0.03em]">{g.title}</h3>
                 <p className="m-0 text-[15px] text-[#9a96aa]">{g.does}</p>
@@ -294,9 +297,9 @@ export function AllTools() {
                   </li>
                 ))}
               </ul>
-            </article>
+            </GlowCard>
           ))}
-        </div>
+        </Reveal>
         <div className="pn flex flex-wrap items-center justify-between gap-[20px] p-[28px] max-[760px]:p-[20px]">
           <div className="flex max-w-[680px] flex-col gap-[6px]">
             <h3 className="m-0 font-serif text-[26px] font-normal tracking-[-0.03em]">Using Another CRM?</h3>

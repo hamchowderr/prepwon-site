@@ -5,6 +5,7 @@ import { PerIndustry } from "@/components/home/picker";
 import { Booking, BriefReady, LiveNumbers, PANEL, ScrollStory, type StoryStep } from "@/components/home/story";
 import { CircleCheck } from "@/components/site/check";
 import { cn } from "@/lib/utils";
+import { GlowCard, Reveal } from "@/components/site/motion";
 
 const STAGE_ICONS = [CalendarCheck, Search, Layers, FileText, MessageCircleQuestion];
 /** Staggered reveal classes from globals.css, one per stage. */
@@ -241,20 +242,22 @@ export function Principles() {
   return (
     <section className="[border-top:1px_solid_rgba(241,236,246,.10)] p-[120px_0]">
       <div className="w flex flex-col gap-[48px]">
-        <h2 className="h2 max-w-[1040px]">
-          A Starting Point, Not a Verdict.
-          <br />
-          <span>The Call Confirms or Corrects the Report.</span>
-        </h2>
-        <div className="grid gap-[16px] md:grid-cols-3">
+        <Reveal>
+          <h2 className="h2 max-w-[1040px]">
+            A Starting Point, Not a Verdict.
+            <br />
+            <span>The Call Confirms or Corrects the Report.</span>
+          </h2>
+        </Reveal>
+        <Reveal stagger={0.1} className="grid gap-[16px] md:grid-cols-3">
           {PRINCIPLES.map((p) => (
-            <div key={p.title} className="pn flex flex-col gap-[14px] p-[22px]">
+            <GlowCard key={p.title} className="flex flex-col gap-[14px]" padding="22px">
               {p.picture}
               <h3 className="m-[6px_0_0] text-[19px] font-semibold tracking-[-0.02em]">{p.title}</h3>
               <p className="m-0 text-[15px] leading-[1.6] text-[#9a96aa]">{p.body}</p>
-            </div>
+            </GlowCard>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

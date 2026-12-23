@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import type { Industry } from "./industries";
 import { INDUSTRIES } from "./industries";
 import { IndustryIcon, PerIndustry } from "./picker";
+import { HeroLight } from "@/components/site/motion";
 
 const WAVE_DELAYS = ["0s", "0.3s", "0.15s", "0.45s", "0.05s", "0.35s", "0.2s", "0.5s", "0.1s", "0.4s"];
 const LINE_CLASSES = ["t1", "t2", "t3", "t4"];
@@ -22,6 +23,7 @@ export function HeroBackdrop() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-[0_0_auto_0] h-[1000px] bg-[linear-gradient(rgba(241,236,246,.10)_1px,transparent_1px),linear-gradient(90deg,rgba(241,236,246,.10)_1px,transparent_1px)] bg-[size:80px_80px] opacity-45 [mask-image:radial-gradient(60%_60%_at_50%_20%,#000,transparent_75%)]"
       />
+      <HeroLight />
     </>
   );
 }

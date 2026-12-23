@@ -2,6 +2,7 @@ import { CircleCheck } from "@/components/site/check";
 import { cn } from "@/lib/utils";
 import type { Industry } from "./industries";
 import { IndustryPicker, PerIndustry } from "./picker";
+import { Reveal } from "@/components/site/motion";
 
 export const PANEL =
   "rounded-[18px] [border:1px_solid_rgba(241,236,246,.10)] bg-[#16172a] p-[24px] [box-shadow:0_40px_100px_-40px_rgba(0,0,0,.8),inset_0_1px_0_rgba(255,255,255,.04)]";
@@ -263,11 +264,13 @@ export function ScrollStory({
   return (
     <section id={id} className="story [border-top:1px_solid_rgba(241,236,246,.10)] p-[40px_0_80px]">
       <div className="w">
-        <h2 className="h2 pt-[80px]">
-          {heading}
-          <br />
-          <span>{sub}</span>
-        </h2>
+        <Reveal>
+          <h2 className="h2 pt-[80px]">
+            {heading}
+            <br />
+            <span>{sub}</span>
+          </h2>
+        </Reveal>
         <div className="mt-[28px]">
           <IndustryPicker label={pickerLabel} />
         </div>

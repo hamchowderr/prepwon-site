@@ -1,4 +1,5 @@
 import { Faq, type Question } from "@/components/site/faq";
+import { Reveal } from "@/components/site/motion";
 
 const QUESTIONS: Question[] = [
   {
@@ -23,12 +24,16 @@ export function HomeFaq() {
   return (
     <section className="[border-top:1px_solid_rgba(241,236,246,.10)] p-[110px_0]">
       <div className="w grid grid-cols-[repeat(auto-fit,minmax(min(380px,100%),1fr))] gap-[48px]">
-        <h2 className="h2 text-[52px] max-[760px]:text-[42px]">
-          Good Questions.
-          <br />
-          <span>Plain Answers.</span>
-        </h2>
-        <Faq tone="night" questions={QUESTIONS} />
+        <Reveal>
+          <h2 className="h2 text-[52px] max-[760px]:text-[42px]">
+            Good Questions.
+            <br />
+            <span>Plain Answers.</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <Faq tone="night" questions={QUESTIONS} />
+        </Reveal>
       </div>
     </section>
   );

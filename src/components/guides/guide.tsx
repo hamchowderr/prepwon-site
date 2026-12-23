@@ -5,6 +5,7 @@ import { PANEL } from "@/components/home/story";
 import { SECTIONS } from "@/lib/guides";
 import type { Guide } from "@/lib/guides/types";
 import { cn } from "@/lib/utils";
+import { DawnLight, Reveal, StarLink } from "@/components/site/motion";
 
 /** Guide text, with each `[words](key)` linked to that source. */
 export function Cited({ guide, text }: { guide: Guide; text: string }) {
@@ -99,9 +100,9 @@ export function QuestionSection({ guide, index }: { guide: Guide; index: number 
             ))}
           </dl>
         </div>
-        <div className="min-w-0">
+        <Reveal className="min-w-0">
           <GuideFigure figure={question.figure} />
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -112,9 +113,11 @@ export function PickTheFix({ guide }: { guide: Guide }) {
   return (
     <section className="[border-top:1px_solid_rgba(241,236,246,.10)] p-[90px_0] max-[760px]:p-[64px_0]">
       <div className="w grid gap-[24px] min-[900px]:grid-cols-[1fr_1.25fr] min-[900px]:gap-[64px]">
-        <h2 className="h2 text-[56px] max-[760px]:text-[42px]">
-          Then Pick <span className="italic">the Fix.</span>
-        </h2>
+        <Reveal>
+          <h2 className="h2 text-[56px] max-[760px]:text-[42px]">
+            Then Pick <span className="italic">the Fix.</span>
+          </h2>
+        </Reveal>
         <div className="flex max-w-[620px] flex-col gap-[14px] text-[17px] leading-[1.65] text-[#c9c5d4] [&_p]:m-0">
           {guide.fix.map((text) => (
             <p key={text}>
@@ -132,7 +135,9 @@ export function Sources({ guide }: { guide: Guide }) {
   return (
     <section className="[border-top:1px_solid_rgba(241,236,246,.10)] p-[72px_0]">
       <div className="w flex flex-col gap-[24px]">
-        <h2 className="h2 text-[34px]!">Sources</h2>
+        <Reveal>
+          <h2 className="h2 text-[34px]!">Sources</h2>
+        </Reveal>
         <ul className="m-0 flex list-none flex-col gap-[12px] p-0">
           {guide.sources.map((s) => (
             <li key={s.href} className="grid items-baseline gap-x-[32px] gap-y-[6px] rounded-[14px] p-[16px_20px] min-[900px]:grid-cols-2 [border:1px_solid_rgba(241,236,246,.10)]">
@@ -152,26 +157,29 @@ export function Sources({ guide }: { guide: Guide }) {
 export function GuideClosing() {
   return (
     <section className="relative overflow-hidden bg-[radial-gradient(50%_70%_at_50%_100%,rgba(242,184,154,.22),transparent_70%)] p-[120px_0]">
-      <div className="w flex flex-col items-center gap-[24px] text-center">
-        <h2 className="h2 text-[68px] max-[760px]:text-[42px]">
-          Walk In With the
-          <br />
-          <span className="italic">Questions Ready.</span>
-        </h2>
+      <DawnLight />
+      <div className="w relative flex flex-col items-center gap-[24px] text-center">
+        <Reveal>
+          <h2 className="h2 text-[68px] max-[760px]:text-[42px]">
+            Walk In With the
+            <br />
+            <span className="italic">Questions Ready.</span>
+          </h2>
+        </Reveal>
         <p className="m-0 max-w-[600px] text-[17px] leading-[1.6] text-[#c9c5d4]">
           prepwon does this preparation when a prospect books with you. It researches their business and the
           problems their industry usually has, then writes a pre-call report with the questions worth asking. The
           call confirms or corrects it.
         </p>
         <div className="flex flex-wrap justify-center gap-[12px]">
-          <Link href="/start" className="b bp text-[#1e2033]">
+          <StarLink href="/start">
             Join the Beta <span aria-hidden="true">→</span>
-          </Link>
+          </StarLink>
           <Link href="/product" className="b bg">
             See How It Works
           </Link>
         </div>
-        <p className="m-0 text-[14.5px] text-[#9a96aa]">Free during the beta. We email you when your spot opens.</p>
+        <p className="m-0 text-[14.5px] text-[#f1ecf6]">Free during the beta. We email you when your spot opens.</p>
       </div>
     </section>
   );

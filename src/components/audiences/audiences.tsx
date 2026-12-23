@@ -4,6 +4,7 @@ import type { FixKind, Industry } from "@/components/home/industries";
 import { BriefReady, LogoTile, PANEL, ScrollStory, type StoryStep } from "@/components/home/story";
 import { Check } from "@/components/site/check";
 import { cn } from "@/lib/utils";
+import { GlowCard, Reveal } from "@/components/site/motion";
 
 const REVEAL = ["bf1", "bf2", "bf3", "bf4", "bf5"];
 
@@ -353,23 +354,25 @@ export function GapFirst() {
   return (
     <section className="p-[40px_0_110px]">
       <div className="w flex flex-col gap-[48px]">
-        <h2 className="h2">
-          Not Every Gap Needs AI.
-          <br />
-          <span>Find It First, Then Pick the Fix.</span>
-        </h2>
-        <div className="grid grid-cols-1 gap-[16px] md:grid-cols-3">
+        <Reveal>
+          <h2 className="h2">
+            Not Every Gap Needs AI.
+            <br />
+            <span>Find It First, Then Pick the Fix.</span>
+          </h2>
+        </Reveal>
+        <Reveal stagger={0.1} className="grid grid-cols-1 gap-[16px] md:grid-cols-3">
           {KIND_CARDS.map((c) => (
-            <article key={c.kind} className="pn flex flex-col gap-[16px] p-[24px]">
+            <GlowCard key={c.kind} role="article" className="flex flex-col gap-[16px]" padding="24px">
               <div className="flex h-[112px] items-center rounded-[14px] bg-[rgba(10,11,20,.45)] p-[14px] [border:1px_solid_rgba(241,236,246,.08)]">
                 <KindPicture kind={c.kind} />
               </div>
               <span className="ml text-[11px] text-[#f2b89a]">{c.kind}</span>
               <h3 className="m-0 font-serif text-[26px] leading-[1.1] font-normal tracking-[-0.03em]">{c.title}</h3>
               <p className="m-0 text-[15.5px] leading-[1.6] text-[#9a96aa]">{c.body}</p>
-            </article>
+            </GlowCard>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -452,17 +455,21 @@ export function AudienceCards() {
   return (
     <section className="p-[40px_0_130px]">
       <div className="w flex flex-col gap-[48px]">
-        <h2 className="h2">
-          Made for Builders.
-          <br />
-          <span>Pick What Fits Your Agency.</span>
-        </h2>
-        <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2">
+        <Reveal>
+          <h2 className="h2">
+            Made for Builders.
+            <br />
+            <span>Pick What Fits Your Agency.</span>
+          </h2>
+        </Reveal>
+        <Reveal stagger={0.08} className="grid grid-cols-1 gap-[16px] md:grid-cols-2">
           {AUDIENCES.map((a) => (
-            <article
+            <GlowCard
               key={a.id}
               id={a.id}
-              className="pn grid scroll-mt-[90px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-[22px] p-[24px]"
+              role="article"
+              padding="24px"
+              className="grid scroll-mt-[90px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-[22px]"
             >
               <div className="flex flex-col justify-center rounded-[14px] bg-[rgba(10,11,20,.45)] p-[14px] [border:1px_solid_rgba(241,236,246,.08)]">
                 <CardPicture id={a.id} />
@@ -484,9 +491,9 @@ export function AudienceCards() {
                   ))}
                 </ul>
               </div>
-            </article>
+            </GlowCard>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

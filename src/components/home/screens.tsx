@@ -1,14 +1,18 @@
+import { Reveal } from "@/components/site/motion";
+
 /** "Your screen, their screen": three line drawings, animated only when motion is allowed. */
 export function Screens() {
   return (
     <section className="p-[130px_0]">
       <div className="w flex flex-col gap-[56px]">
-        <h2 className="h2">
-          Your Screen, Their Screen.
-          <br />
-          <span>Kept Apart on Purpose.</span>
-        </h2>
-        <div className="grid [border-top:1px_solid_rgba(241,236,246,.10)] md:grid-cols-3">
+        <Reveal>
+          <h2 className="h2">
+            Your Screen, Their Screen.
+            <br />
+            <span>Kept Apart on Purpose.</span>
+          </h2>
+        </Reveal>
+        <Reveal stagger={0.12} className="grid [border-top:1px_solid_rgba(241,236,246,.10)] md:grid-cols-3">
           <div className="p-[32px_28px_8px_0] flex flex-col gap-[14px]">
             <svg viewBox="0 0 220 140" width="100%" height="180" aria-hidden="true">
               <rect
@@ -165,7 +169,7 @@ export function Screens() {
               actually sell.
             </p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
