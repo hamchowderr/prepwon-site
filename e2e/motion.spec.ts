@@ -142,3 +142,60 @@ for (const path of ["/", "/guides/hvac-owner-questions"]) {
     expect(contrast).toBeGreaterThan(4.5);
   });
 }
+
+test.describe("the cards under the profit formula", () => {
+  const cards = (page: Page) =>
+    page.locator("section", { has: page.getByRole("heading", { name: /Built on the Profit Formula/ }) }).locator(".x-dental");
+
+  test("each picture moves", async ({ page }) => {
+    await page.goto(base() + "/");
+    const section = cards(page);
+    await section.getByRole("heading", { name: "Small Gains Multiply" }).scrollIntoViewIfNeeded();
+    for (const part of [".gn1", ".gn5", ".gt1", ".gt5", ".wkb", ".wko", ".hd1", ".hd4", ".har", ".hbx", ".hnm"]) {
+      const el = section.locator(part).first();
+      const states = await el.evaluate((node) => {
+        const [loop] = node.getAnimations();
+        if (!loop) return [];
+        loop.pause();
+        const { duration } = loop.effect!.getComputedTiming();
+        // The whole look at 21 points of the loop.
+        return Array.from({ length: 21 }, (_, i) => {
+          loop.currentTime = (Number(duration) * i) / 21;
+          const s = getComputedStyle(node);
+          return [s.opacity, s.transform, s.backgroundColor, s.borderTopColor].join("|");
+        });
+      });
+      expect(new Set(states).size, part).toBeGreaterThan(1);
+    }
+  });
+
+  test("the total climbs to 61% and never shows two figures at once", async ({ page }) => {
+    await page.goto(base() + "/");
+    const total = cards(page).locator("[data-total]");
+    await total.scrollIntoViewIfNeeded();
+    const seen = await total.evaluate((node) => {
+      const spans = [...node.children] as HTMLElement[];
+      const loops = spans.map((el) => el.getAnimations()[0]!);
+      loops.forEach((l) => l.pause());
+      const order: string[] = [];
+      for (let ms = 0; ms < 8000; ms += 50) {
+        loops.forEach((l) => (l.currentTime = ms));
+        const clear = spans.filter((el) => Number(getComputedStyle(el).opacity) > 0.6).map((el) => el.textContent!);
+        if (clear.length > 1) return ["two at once", ...clear];
+        if (clear[0] && order.at(-1) !== clear[0]) order.push(clear[0]);
+      }
+      return order;
+    });
+    expect(seen).toEqual(["+10%", "+21%", "+33%", "+46%", "+61%"]);
+  });
+
+  test("rest on the finished picture with reduced motion", async ({ browser }) => {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    await page.goto(base() + "/");
+    const section = cards(page);
+    expect(await section.locator("[data-total] > span").evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity === "1").map((el) => el.textContent))).toEqual(["+61%"]);
+    await expect(section.locator(".hnm")).toHaveText("60");
+    await expect(section.locator(".hnm")).toHaveCSS("opacity", "1");
+    await page.close();
+  });
+});

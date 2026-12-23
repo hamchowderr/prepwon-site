@@ -6,9 +6,14 @@ import { GlowCard, Reveal, RollingFigure } from "@/components/site/motion";
 const NAMES = ["Leads", "Conversion", "Average sale", "Transactions", "Margin"];
 
 const CARD = { className: "flex flex-col gap-[18px]", padding: "22px", radius: 16, surface: "rgba(255,255,255,.02)", shadow: "none" };
+/** What five 10% gains add up to, one after another: 1.1, 1.1², … 1.1⁵. */
+const TOTALS = NAMES.map((_, i) => `+${Math.round((1.1 ** (i + 1) - 1) * 100)}%`);
 const BAR_HEIGHTS = [88, 72, 100, 64, 80];
 
-/** Three cards under the formula: compounding, the weak link, and where the numbers come from. */
+/**
+ * Three cards under the formula: compounding, the weak link, and where the numbers come from.
+ * Their pictures play in a loop (globals.css, "Profit formula cards") and rest on the finished picture without motion.
+ */
 function FormulaNotes({ ind }: { ind: Industry }) {
   const leads = ind.call.metrics[0]?.value ?? "";
   const weakIndex = ind.call.metrics.findIndex((m) => m.weak);
@@ -16,16 +21,20 @@ function FormulaNotes({ ind }: { ind: Industry }) {
     <Reveal stagger={0.1} className="grid gap-[12px] md:grid-cols-3">
       <GlowCard {...CARD}>
         <div aria-hidden="true" className="flex h-[64px] items-center gap-[5px]">
-          {NAMES.map((n) => (
+          {NAMES.map((n, i) => (
             <span
               key={n}
-              className="min-w-0 flex-1 rounded-[8px] [border:1px_solid_rgba(241,236,246,.14)] p-[6px_0] text-center font-mono text-[11px] text-[#c9c3d8]"
+              className={cn(`gn${i + 1}`, "min-w-0 flex-1 rounded-[8px] [border:1px_solid_rgba(241,236,246,.14)] p-[6px_0] text-center font-mono text-[11px] text-[#c9c3d8]")}
             >
               +10%
             </span>
           ))}
-          <span className="ml-[6px] flex-none font-serif text-[30px] leading-[1] tracking-[-0.03em] text-[#f2b89a]">
-            <RollingFigure value="+61%" />
+          <span data-total className="ml-[6px] grid flex-none text-right font-serif text-[30px] leading-[1] tracking-[-0.03em] text-[#f2b89a]">
+            {TOTALS.map((total, i) => (
+              <span key={total} className={cn("[grid-area:1/1]", `gt${i + 1}`, i < TOTALS.length - 1 && "opacity-0")}>
+                {total}
+              </span>
+            ))}
           </span>
         </div>
         <div>
@@ -37,13 +46,19 @@ function FormulaNotes({ ind }: { ind: Industry }) {
       </GlowCard>
       <GlowCard {...CARD}>
         <div aria-hidden="true" className="flex h-[64px] items-end gap-[10px]">
-          {NAMES.map((n, i) => (
-            <span
-              key={n}
-              className={cn("w-[22px] flex-none rounded-[5px]", i === weakIndex ? "bg-[#fdcc5c]" : "bg-[rgba(241,236,246,.16)]")}
-              style={{ height: i === weakIndex ? "28%" : `${BAR_HEIGHTS[i]}%` }}
-            />
-          ))}
+          {NAMES.map((n, i) =>
+            i === weakIndex ? (
+              <span key={n} data-weak-bar className="h-[92%] w-[22px] flex-none overflow-hidden rounded-[5px]">
+                <span className="wkb block h-full translate-y-[70%] rounded-[5px] bg-[#fdcc5c]" />
+              </span>
+            ) : (
+              <span
+                key={n}
+                className="wko w-[22px] flex-none rounded-[5px] bg-[rgba(241,236,246,.16)]"
+                style={{ height: `${BAR_HEIGHTS[i]}%` }}
+              />
+            ),
+          )}
         </div>
         <div>
           <h3 className="m-0 text-[18px] font-semibold">Fix the Weakest One First</h3>
@@ -56,12 +71,13 @@ function FormulaNotes({ ind }: { ind: Industry }) {
       <GlowCard {...CARD}>
         <div aria-hidden="true" className="flex h-[64px] items-center gap-[10px]">
           <span className="min-w-0 rounded-[12px_12px_12px_4px] bg-[#f3efe7] p-[8px_12px] text-[13px] leading-[1.35] text-[#1e2033]">
-            &ldquo;About {leads} new leads a month.&rdquo;
+            <span className="hd1">&ldquo;About</span> <span className="hd2 rounded-[4px] bg-[rgba(242,184,154,.6)] px-[3px]">{leads}</span>{" "}
+            <span className="hd3">new leads</span> <span className="hd4">a month.&rdquo;</span>
           </span>
-          <span className="text-[#9a96aa]">→</span>
-          <span className="flex flex-none flex-col rounded-[8px] [border:1px_solid_rgba(241,236,246,.14)] p-[6px_10px]">
+          <span className="har text-[#9a96aa]">→</span>
+          <span className="hbx flex flex-none flex-col rounded-[8px] [border:1px_solid_rgba(241,236,246,.14)] p-[6px_10px]">
             <span className="ml text-[10px]">Leads</span>
-            <span className="font-serif text-[22px] leading-[1.1]">{leads}</span>
+            <span className="hnm font-serif text-[22px] leading-[1.1]">{leads}</span>
           </span>
         </div>
         <div>

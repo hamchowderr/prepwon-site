@@ -418,6 +418,48 @@ input.sr[name=ind]{position:fixed;top:0;left:0}
 }
 @keyframes rs{0%,12%{transform:none}88%,100%{transform:translateY(min(0px,calc(-100% + 100cqh)))}}
 
+/* Profit formula cards: gains that add up, the weak number growing, and a spoken figure landing in Leads. */
+@media (prefers-reduced-motion:no-preference){
+.gn1{animation:gn1 8s cubic-bezier(.22,1,.36,1) infinite}
+.gt1{animation:gt1 8s infinite}
+.gn2{animation:gn2 8s cubic-bezier(.22,1,.36,1) infinite}
+.gt2{animation:gt2 8s infinite}
+.gn3{animation:gn3 8s cubic-bezier(.22,1,.36,1) infinite}
+.gt3{animation:gt3 8s infinite}
+.gn4{animation:gn4 8s cubic-bezier(.22,1,.36,1) infinite}
+.gt4{animation:gt4 8s infinite}
+.gn5{animation:gn5 8s cubic-bezier(.22,1,.36,1) infinite}
+.gt5{animation:gt5 8s infinite}
+.wkb{animation:wkb 7s cubic-bezier(.22,1,.36,1) infinite}
+.wko{animation:wko 7s infinite}
+.hd1{animation:hd1 7s infinite}
+.hd2{animation:hd2 7s infinite}
+.hd3{animation:hd3 7s infinite}
+.hd4{animation:hd4 7s infinite}
+.har{animation:har 7s cubic-bezier(.22,1,.36,1) infinite}
+.hbx{animation:hbx 7s infinite}
+.hnm{animation:hnm 7s cubic-bezier(.22,1,.36,1) infinite}
+}
+@keyframes gn1{0%,6%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8;transform:none}9%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:translateY(-5px)}14%,93%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:none}98%,100%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8}}
+@keyframes gt1{0%,6%{opacity:0;transform:translateY(10px)}9%,16%{opacity:1;transform:none}18%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes gn2{0%,16%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8;transform:none}19%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:translateY(-5px)}24%,93%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:none}98%,100%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8}}
+@keyframes gt2{0%,16%{opacity:0;transform:translateY(10px)}19%,26%{opacity:1;transform:none}28%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes gn3{0%,26%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8;transform:none}29%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:translateY(-5px)}34%,93%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:none}98%,100%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8}}
+@keyframes gt3{0%,26%{opacity:0;transform:translateY(10px)}29%,36%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes gn4{0%,36%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8;transform:none}39%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:translateY(-5px)}44%,93%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:none}98%,100%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8}}
+@keyframes gt4{0%,36%{opacity:0;transform:translateY(10px)}39%,46%{opacity:1;transform:none}48%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes gn5{0%,46%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8;transform:none}49%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:translateY(-5px)}54%,93%{background:rgba(242,184,154,.18);border-color:rgba(242,184,154,.7);color:#f2b89a;transform:none}98%,100%{background:transparent;border-color:rgba(241,236,246,.14);color:#c9c3d8}}
+@keyframes gt5{0%,46%{opacity:0;transform:translateY(10px)}49%{opacity:1;transform:scale(1.15)}53%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes wkb{0%,8%{transform:none}14%{opacity:.45}20%{opacity:1}26%{opacity:.45}32%,36%{opacity:1;transform:none}56%,90%{transform:translateY(-70%)}100%{transform:none}}
+@keyframes wko{0%,36%{background:rgba(241,236,246,.16)}56%,90%{background:rgba(242,184,154,.75)}100%{background:rgba(241,236,246,.16)}}
+@keyframes hd1{0%,4%{opacity:0}7%,94%{opacity:1}100%{opacity:0}}
+@keyframes hd2{0%,11%{opacity:0;background:transparent}14%,34%{opacity:1;background:transparent}40%,94%{opacity:1;background:rgba(242,184,154,.6)}100%{opacity:0}}
+@keyframes hd3{0%,18%{opacity:0}21%,94%{opacity:1}100%{opacity:0}}
+@keyframes hd4{0%,25%{opacity:0}28%,94%{opacity:1}100%{opacity:0}}
+@keyframes har{0%,40%{opacity:.25;transform:translateX(-6px)}50%{opacity:1;transform:translateX(3px)}56%,94%{opacity:1;transform:none}100%{opacity:.25;transform:translateX(-6px)}}
+@keyframes hbx{0%,50%{border-color:rgba(241,236,246,.14);box-shadow:none}56%{border-color:#f2b89a;box-shadow:0 0 18px rgba(242,184,154,.35)}80%,100%{border-color:rgba(241,236,246,.14);box-shadow:none}}
+@keyframes hnm{0%,50%{opacity:0;transform:translateY(-8px)}58%,94%{opacity:1;transform:none}100%{opacity:0}}
+
 /* Content that comes in on scroll starts hidden and is shown by script: show it at once without script or motion. */
 @media (scripting:none){.invisible:not([aria-hidden]){visibility:visible!important}}
 @media (prefers-reduced-motion:reduce){.invisible:not([aria-hidden]){visibility:visible!important}}
