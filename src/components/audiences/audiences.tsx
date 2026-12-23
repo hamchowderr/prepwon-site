@@ -1,4 +1,4 @@
-import { Network, PhoneCall, Users, Workflow, Wrench } from "lucide-react";
+import { PhoneCall, Users, Workflow, Wrench } from "lucide-react";
 import Link from "next/link";
 import type { FixKind, Industry } from "@/components/home/industries";
 import { BriefReady, LogoTile, PANEL, ScrollStory, type StoryStep } from "@/components/home/story";
@@ -21,30 +21,16 @@ type Audience = {
 export const AUDIENCES: Audience[] = [
   {
     id: "agencies",
-    name: "Automation Agencies",
+    name: "Automation & AI Agencies",
     Icon: Workflow,
-    line: "Every rep sells from your own service menu",
-    title: "Prepare Every Discovery Call Against Your Own Service Menu.",
-    body: (ind) =>
-      `Your calls cover a different industry every day. When ${ind.company} books, prepwon matches what it finds to your services and prices, so whoever takes the call walks in with the same research and the build that fits.`,
-    points: [
-      "Your services and prices in one playbook every rep uses",
-      "The notetaker joins under your agency's name",
-      "Notes land on the contact in GoHighLevel or HubSpot",
-    ],
-  },
-  {
-    id: "ai-automation",
-    name: "AI Automation Agencies",
-    Icon: Network,
     line: "Find the gap first, then pick the fix",
     title: "Find the Gap First. Then Pick the Fix.",
     body: (ind) =>
-      `Not every gap needs AI. Before you meet ${ind.firstName}, prepwon lists what usually goes wrong for a ${ind.label.toLowerCase()} and the kind of fix each one usually needs: fixed steps that run the same way every time, or an AI step where the work needs judgment. You confirm on the call which gap costs them most.`,
+      `Not every gap needs AI. Before you meet ${ind.firstName}, prepwon lists what usually goes wrong for a ${ind.label.toLowerCase()} and the kind of fix each one usually needs: fixed steps that run the same way every time, or an AI step where the work needs judgment. It matches them to your own services and prices, and you confirm on the call which gap costs them most.`,
     points: [
       "What usually goes wrong in each industry",
       "Fixed Steps or AI Step, marked for each gap",
-      "Questions that confirm the gap before you scope a build",
+      "Your services and prices in one playbook every rep uses",
     ],
   },
   {
@@ -91,13 +77,13 @@ export const AUDIENCES: Audience[] = [
   },
 ];
 
-/** Hero picture: the five kinds of builder, revealed one by one. */
+/** Hero picture: the four kinds of builder, revealed one by one. */
 function AudienceList() {
   return (
     <div className={PANEL}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-[12px] gap-y-[4px]">
         <span className="text-[14px] font-semibold">Who Uses prepwon</span>
-        <span className="ml text-[10.5px]">Five Kinds of Builder</span>
+        <span className="ml text-[10.5px]">Four Kinds of Builder</span>
       </div>
       <ul className="m-[18px_0_0] flex list-none flex-col gap-[6px] p-0">
         {AUDIENCES.map((a, i) => (
@@ -157,47 +143,6 @@ export function AudienceHero() {
   );
 }
 
-/** Agencies: the booking matched to the agency's own service menu. */
-function AgencyMenu({ ind }: { ind: Industry }) {
-  return (
-    <div className={PANEL}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-[12px] gap-y-[4px]">
-        <span className="text-[14px] font-semibold">Northwind Automation</span>
-        <span className="ml text-[10.5px]">Your Services</span>
-      </div>
-      <p className="m-[10px_0_0] text-[13.5px] text-[#9a96aa]">
-        Matched for <b className="font-semibold text-[#f3efe7]">{ind.company}</b>
-      </p>
-      <div className="m-[14px_0_0] flex flex-col gap-[8px]">
-        {ind.brief.fits.map((fit, i) => (
-          <div
-            key={fit.name}
-            className={cn(
-              REVEAL[i + 1],
-              "rounded-[12px] p-[11px_14px]",
-              i === 0
-                ? "[border:1px_solid_rgba(242,184,154,.5)] bg-[rgba(242,184,154,.08)]"
-                : "[border:1px_solid_rgba(241,236,246,.10)]",
-            )}
-          >
-            <div className="flex flex-wrap justify-between gap-x-[10px] text-[14px]">
-              <span className="font-semibold">{fit.name}</span>
-              <span className="font-mono text-[12.5px] text-[#9a96aa]">{fit.score}</span>
-            </div>
-            <div className="mt-[8px] h-[4px] rounded-[2px] bg-[rgba(241,236,246,.08)]">
-              <i className="block h-[4px] rounded-[2px] bg-[#f2b89a]" style={{ width: `${fit.score}%` }} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-[14px] flex flex-wrap items-center gap-x-[10px] gap-y-[6px] text-[13px] text-[#9a96aa]">
-        <LogoTile src="/logos/gohighlevel.png" alt="GoHighLevel" size={18} />
-        Note saved to the contact in GoHighLevel
-      </div>
-    </div>
-  );
-}
-
 const REPS: [string, string, number][] = [
   ["Ana", "AR", 5],
   ["Ben", "BK", 4],
@@ -241,7 +186,7 @@ function TeamWeek({ ind }: { ind: Industry }) {
   );
 }
 
-/** AI automation agencies: each likely gap with the kind of fix it usually needs. */
+/** Automation and AI agencies: each likely gap with the kind of fix it usually needs. */
 function GapCheck({ ind }: { ind: Industry }) {
   return (
     <div className={PANEL}>
@@ -327,7 +272,7 @@ function FixTag({ kind }: { kind: FixKind }) {
   );
 }
 
-const VISUALS = [AgencyMenu, GapCheck, VoiceScope, BriefReady, TeamWeek];
+const VISUALS = [GapCheck, VoiceScope, BriefReady, TeamWeek];
 
 const STEPS: StoryStep[] = AUDIENCES.map((a, i) => ({
   Visual: VISUALS[i]!,
@@ -338,7 +283,7 @@ export function AudienceStory() {
   return (
     <ScrollStory
       id="teams-story"
-      heading="Five Kinds of Builder."
+      heading="Four Kinds of Builder."
       sub="One Booking, Seen by Each."
       pickerLabel="Their prospect:"
       steps={STEPS}
@@ -438,28 +383,6 @@ function CardPicture({ id }: { id: string }) {
       <div className="flex flex-col gap-[6px]">
         {(
           [
-            ["Missed-Call Text Back", 92],
-            ["Review Requests", 74],
-            ["CRM Setup", 61],
-          ] as const
-        ).map(([name, score], i) => (
-          <div key={name} className={cn(row, "flex-col items-stretch gap-[6px]", i === 0 && "[border-color:rgba(242,184,154,.5)]")}>
-            <span className="flex justify-between gap-[10px]">
-              <span className="font-semibold">{name}</span>
-              <span className="font-mono text-[#9a96aa]">{score}</span>
-            </span>
-            <span className="h-[3px] rounded-[2px] bg-[rgba(241,236,246,.08)]">
-              <i className="block h-[3px] rounded-[2px] bg-[#f2b89a]" style={{ width: `${score}%` }} />
-            </span>
-          </div>
-        ))}
-      </div>
-    );
-  if (id === "ai-automation")
-    return (
-      <div className="flex flex-col gap-[6px]">
-        {(
-          [
             ["Missed Calls", "Fixed Steps"],
             ["Slow Replies", "AI Step"],
             ["No Rebooking", "Fixed Steps"],
@@ -534,16 +457,12 @@ export function AudienceCards() {
           <br />
           <span>Pick What Fits Your Agency.</span>
         </h2>
-        <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2 lg:grid-cols-6">
-          {AUDIENCES.map((a, i) => (
+        <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2">
+          {AUDIENCES.map((a) => (
             <article
               key={a.id}
               id={a.id}
-              className={cn(
-                "pn grid scroll-mt-[90px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-[22px] p-[24px]",
-                i < 3 ? "lg:col-span-2" : "lg:col-span-3",
-                i === AUDIENCES.length - 1 && "md:col-span-2 lg:col-span-3",
-              )}
+              className="pn grid scroll-mt-[90px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-[22px] p-[24px]"
             >
               <div className="flex flex-col justify-center rounded-[14px] bg-[rgba(10,11,20,.45)] p-[14px] [border:1px_solid_rgba(241,236,246,.08)]">
                 <CardPicture id={a.id} />

@@ -19,8 +19,7 @@ export const BETA_QUESTIONS = [
     name: "builds",
     legend: "What Do You Build?",
     choices: [
-      { value: "automation-agency", label: "Automation Agency" },
-      { value: "ai-automation-agency", label: "AI Automation Agency" },
+      { value: "automation-ai-agency", label: "Automation & AI Agency" },
       { value: "voice-ai-agency", label: "Voice AI Agency" },
       { value: "solo-builder", label: "Solo Builder" },
       { value: "agency-sales-team", label: "Agency Sales Team" },
