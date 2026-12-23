@@ -4,6 +4,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { filterPlaybooks, type Industry, type Lever } from "./industries";
 import { IndustryPicker, PerIndustry } from "./picker";
+import { GlowCard, Reveal } from "@/components/site/motion";
 
 const FILTERS: { label: string; lever?: Lever }[] = [
   { label: "All" },
@@ -21,34 +22,40 @@ const FILTERS: { label: string; lever?: Lever }[] = [
  */
 function PlaybookCard({ playbook, index }: { playbook: Industry["playbooks"][number]; index: number }) {
   return (
-    <li
-      data-testid="playbook-card"
-      className="pn flex flex-col gap-[12px] rounded-[16px] [border-color:rgba(242,184,154,.45)] p-[20px] [box-shadow:0_30px_80px_-40px_rgba(242,184,154,.45)]"
-    >
-      <div className="flex items-center justify-between gap-[10px]">
-        <span className="ml text-[10.5px] text-[#f2b89a]">Fixes {playbook.lever}</span>
-        <span className="font-mono text-[11px] text-[#9a96aa]">{playbook.questions} questions</span>
-      </div>
-      <h3 className="m-0 font-serif text-[26px] leading-[1.1] font-normal tracking-[-0.03em]">
-        {playbook.name}
-      </h3>
-      <span className="text-[14px] text-[#9a96aa]">{playbook.audience}</span>
-      <div className="mt-auto flex min-h-[44px] items-center justify-between gap-[10px] [border-top:1px_solid_rgba(241,236,246,.10)] pt-[12px]">
-        <div className="flex flex-col gap-[2px]">
-          <span className="ml text-[10px]">Your Price</span>
-          <div
-            className="typ overflow-hidden font-mono text-[15px] whitespace-nowrap text-[#f3efe7] [border-right:2px_solid_#f2b89a]"
-            style={{
-              width: `${playbook.price.length}ch`,
-              animationDelay: `${index * -0.8}s`,
-              ["--w" as string]: `${playbook.price.length}ch`,
-            }}
-          >
-            {playbook.price}
+    <li data-testid="playbook-card">
+      <Reveal className="h-full" delay={(index % 3) * 0.08}>
+        <GlowCard
+          className="flex h-full flex-col gap-[12px] [border-color:rgba(242,184,154,.45)]"
+          padding="20px"
+          radius={16}
+          shadow="0 30px 80px -40px rgba(242,184,154,.45)"
+        >
+          <div className="flex items-center justify-between gap-[10px]">
+            <span className="ml text-[10.5px] text-[#f2b89a]">Fixes {playbook.lever}</span>
+            <span className="font-mono text-[11px] text-[#9a96aa]">{playbook.questions} questions</span>
           </div>
-        </div>
-        <span className="b bp min-h-[38px] p-[0_14px] text-[13px] text-[#1e2033]">Added ✓</span>
-      </div>
+          <h3 className="m-0 font-serif text-[26px] leading-[1.1] font-normal tracking-[-0.03em]">
+            {playbook.name}
+          </h3>
+          <span className="text-[14px] text-[#9a96aa]">{playbook.audience}</span>
+          <div className="mt-auto flex min-h-[44px] items-center justify-between gap-[10px] [border-top:1px_solid_rgba(241,236,246,.10)] pt-[12px]">
+            <div className="flex flex-col gap-[2px]">
+              <span className="ml text-[10px]">Your Price</span>
+              <div
+                className="typ overflow-hidden font-mono text-[15px] whitespace-nowrap text-[#f3efe7] [border-right:2px_solid_#f2b89a]"
+                style={{
+                  width: `${playbook.price.length}ch`,
+                  animationDelay: `${index * -0.8}s`,
+                  ["--w" as string]: `${playbook.price.length}ch`,
+                }}
+              >
+                {playbook.price}
+              </div>
+            </div>
+            <span className="b bp min-h-[38px] p-[0_14px] text-[13px] text-[#1e2033]">Added ✓</span>
+          </div>
+        </GlowCard>
+      </Reveal>
     </li>
   );
 }
@@ -60,11 +67,13 @@ export function Playbooks() {
     <section id="playbooks" className="scroll-mt-[90px] p-[0_0_130px]">
       <div className="w flex flex-col gap-[44px]">
         <div className="flex flex-wrap items-end justify-between gap-[32px]">
-          <h2 className="h2">
-            Start From a Playbook.
-            <br />
-            <span>Set Your Own Price.</span>
-          </h2>
+          <Reveal>
+            <h2 className="h2">
+              Start From a Playbook.
+              <br />
+              <span>Set Your Own Price.</span>
+            </h2>
+          </Reveal>
           <p className="m-0 max-w-[380px] text-[16px] leading-[1.6] text-[#9a96aa]">
             Each playbook holds the offer, the leak it fixes and the questions to ask. Add the ones you sell,
             put in your price, and prepwon starts suggesting them on calls.

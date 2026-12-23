@@ -25,6 +25,15 @@ async function stubApp(page: Page): Promise<void> {
   await page.route(`${APP}/**`, (route) => route.fulfill({ contentType: "text/html", body: "<h1>Sign in</h1>" }));
 }
 
+/**
+ * Opens a page with the sections below the fold shown, not waiting for a scroll
+ * to bring them in, so checks on their text and layout can read them.
+ */
+async function openShown(page: Page, path: string): Promise<void> {
+  await page.goto(base() + path);
+  await page.addStyleTag({ content: ".invisible:not([aria-hidden]){visibility:visible!important}" });
+}
+
 /** Collects console errors and uncaught page errors while a test runs. */
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -286,7 +295,7 @@ test("/start shows a report, the beta deal and the beta questions", async ({ pag
 for (const width of [360, 390, 1280]) {
   test(`/start at ${width}px: beta badge, one form box, check row, only tools that connect`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(base() + "/start");
+    await openShown(page, "/start");
     await expect(page.getByTestId("beta-badge")).toBeVisible();
     await expect(page.locator(".pn .pn")).toHaveCount(0);
     const checks = page.getByRole("list", { name: "Free to start" });
@@ -449,11 +458,11 @@ for (const width of [390, 768, 1280]) {
     test.use({ viewport: { width, height: 900 } });
     for (const route of ROUTES) {
       test(`${route.path} has no short last rows`, async ({ page }) => {
-        await page.goto(base() + route.path);
+        await openShown(page, route.path);
         expect(await unevenGrids(page)).toEqual([]);
       });
       test(`${route.path} labels fit on one line`, async ({ page }) => {
-        await page.goto(base() + route.path);
+        await openShown(page, route.path);
         expect(await crampedLabels(page)).toEqual([]);
       });
     }
@@ -520,6 +529,8 @@ for (const width of [360, 390, 1280]) {
 }
 
 test("every link on every page leads somewhere", async ({ page, request }) => {
+  // Links are the same without motion, and drawing the lights on every page load slows this walk down.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const broken: string[] = [];
   const seen = new Set<string>();
   for (const route of ROUTES) {
@@ -657,7 +668,7 @@ for (const width of [390, 1280]) {
     test.use({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     for (const path of ROUTES.map((r) => r.path)) {
       test(`${path} has no faint text`, async ({ page }) => {
-        await page.goto(base() + path);
+        await openShown(page, path);
         expect(await faintText(page)).toEqual([]);
       });
     }
@@ -722,7 +733,7 @@ async function notTitleCase(page: Page): Promise<string[]> {
 
 for (const path of ROUTES.map((r) => r.path)) {
   test(`${path} headings, buttons and labels are in Title Case`, async ({ page }) => {
-    await page.goto(base() + path);
+    await openShown(page, path);
     expect(await notTitleCase(page)).toEqual([]);
   });
 }
@@ -732,7 +743,7 @@ for (const width of [360, 390]) {
     test.use({ viewport: { width, height: 844 } });
     for (const path of ROUTES.map((r) => r.path)) {
       test(`${path} fits the screen`, async ({ page }) => {
-        await page.goto(base() + path);
+        await openShown(page, path);
         const wide = await page.evaluate(() => {
           const out: string[] = [];
           if (document.documentElement.scrollWidth > window.innerWidth) out.push("page");
@@ -748,7 +759,7 @@ for (const width of [360, 390]) {
       });
 
       test(`${path} keeps text inside its cards`, async ({ page }) => {
-        await page.goto(base() + path);
+        await openShown(page, path);
         const spilled = await page.evaluate(() => {
           const out: string[] = [];
           for (const el of document.querySelectorAll<HTMLElement>("body *")) {
@@ -770,7 +781,7 @@ for (const width of [360, 390]) {
 }
 
 test("home report section walks through five sources and lights the report row each fills", async ({ page }) => {
-  await page.goto(base() + "/");
+  await openShown(page, "/");
   const frames = page.locator(".x-dental [data-src-frame]");
   await expect(frames).toHaveCount(5);
   const all = await page.locator(".x-dental [data-src-frame] > div:first-child b").allInnerTexts();
@@ -779,7 +790,7 @@ test("home report section walks through five sources and lights the report row e
 });
 
 test("Who It's For speaks only to automation and AI agencies", async ({ page }) => {
-  await page.goto(base() + "/who-its-for");
+  await openShown(page, "/who-its-for");
   for (const id of ["agencies", "ai-automation", "voice", "solo", "teams"]) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
@@ -792,7 +803,7 @@ test("Who It's For speaks only to automation and AI agencies", async ({ page }) 
   for (const old of ["founder-led", "advisors", "chambers", "consultants", "small sales teams"]) {
     expect(text, `page still mentions ${old}`).not.toContain(old);
   }
-  await page.goto(base() + "/");
+  await openShown(page, "/");
   const home = (await page.locator("main").innerText()).toLowerCase();
   for (const old of ["founder-led", "advisors", "chambers"]) {
     expect(home, `home still mentions ${old}`).not.toContain(old);
