@@ -411,7 +411,8 @@ input.sr[name=ind]{position:fixed;top:0;left:0}
 @media (prefers-reduced-motion:reduce){.nav-viewport,.nav-content{animation:none!important}}
 
 
-/* The beta page's report frame: the report scrolls slowly through its frame and back; hover pauses it. */
+/* The beta page's report frame: a report shorter than the frame spreads out to fill it; a longer one scrolls slowly through and back, and hover pauses it. */
+.rs>article{min-height:100cqh;justify-content:space-between}
 @media (prefers-reduced-motion:no-preference){
 .rs{animation:rs 24s ease-in-out infinite alternate}
 .rs:hover{animation-play-state:paused}

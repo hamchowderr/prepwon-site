@@ -173,9 +173,10 @@ export default function StartPage() {
                 </div>
               )}
             </PerIndustry>
+            {/* As tall as the report's bottom padding, so it never covers text once the report rests at its end. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[56px] rounded-b-[14px] bg-[linear-gradient(rgba(251,246,238,0),#fbf6ee_75%)]"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[34px] rounded-b-[14px] max-[760px]:h-[24px] bg-[linear-gradient(rgba(251,246,238,0),#fbf6ee_75%)]"
             />
           </div>
         </div>
