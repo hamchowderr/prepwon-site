@@ -417,3 +417,7 @@ input.sr[name=ind]{position:fixed;top:0;left:0}
 .rs:hover{animation-play-state:paused}
 }
 @keyframes rs{0%,12%{transform:none}88%,100%{transform:translateY(min(0px,calc(-100% + 100cqh)))}}
+
+/* Content that comes in on scroll starts hidden and is shown by script: show it at once without script or motion. */
+@media (scripting:none){.invisible:not([aria-hidden]){visibility:visible!important}}
+@media (prefers-reduced-motion:reduce){.invisible:not([aria-hidden]){visibility:visible!important}}

@@ -11,6 +11,7 @@ import { StartForm } from "@/components/site/start-form";
 import { PlaceInLine, Services, SPOTS_PER_FRIEND } from "@/components/start/visuals";
 import { WORKS_WITH } from "@/lib/integrations";
 import { PRIVACY_HREF, SIGN_IN_HREF, TERMS_HREF } from "@/lib/site";
+import { Reveal } from "@/components/site/motion";
 
 // No canonical address: Facebook would treat it as the link's own and drop a shared link's ?ref= code.
 export const metadata: Metadata = {
@@ -182,12 +183,14 @@ export default function StartPage() {
 
       <section aria-labelledby="deal-title" className="p-[110px_0_110px]">
         <div className="w flex flex-col gap-[40px]">
-          <h2 id="deal-title" className="h2 text-[52px] max-[760px]:text-[42px]">
-            The Beta Deal.
-            <br />
-            <span>Free, in Return for Honest Feedback.</span>
-          </h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-[48px]">
+          <Reveal>
+            <h2 id="deal-title" className="h2 text-[52px] max-[760px]:text-[42px]">
+              The Beta Deal.
+              <br />
+              <span>Free, in Return for Honest Feedback.</span>
+            </h2>
+          </Reveal>
+          <Reveal stagger={0.12} className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-[48px]">
             {[
               { title: "What You Get", items: GET },
               { title: "What We Ask", items: ASK },
@@ -206,7 +209,7 @@ export default function StartPage() {
                 </ul>
               </div>
             ))}
-          </div>
+          </Reveal>
           <div className="flex flex-col items-center gap-[14px]">
             <span className="ml text-[11px]">Works With</span>
             <ul
@@ -235,11 +238,13 @@ export default function StartPage() {
 
       <section aria-labelledby="faq-title" className="p-[40px_0_110px]">
         <div className="w grid grid-cols-[repeat(auto-fit,minmax(min(380px,100%),1fr))] gap-[48px]">
-          <h2 id="faq-title" className="h2 text-[52px] max-[760px]:text-[42px]">
-            Beta Questions.
-            <br />
-            <span>Plain Answers.</span>
-          </h2>
+          <Reveal>
+            <h2 id="faq-title" className="h2 text-[52px] max-[760px]:text-[42px]">
+              Beta Questions.
+              <br />
+              <span>Plain Answers.</span>
+            </h2>
+          </Reveal>
           <Faq tone="night" questions={QUESTIONS} />
         </div>
       </section>

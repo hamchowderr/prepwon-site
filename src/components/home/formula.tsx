@@ -1,10 +1,11 @@
 import { cn } from "@/lib/utils";
 import type { Industry } from "./industries";
 import { IndustryPicker, PerIndustry } from "./picker";
+import { GlowCard, Reveal, RollingFigure } from "@/components/site/motion";
 
 const NAMES = ["Leads", "Conversion", "Average sale", "Transactions", "Margin"];
 
-const CARD = "flex flex-col gap-[18px] rounded-[16px] [border:1px_solid_rgba(241,236,246,.10)] bg-[rgba(255,255,255,.02)] p-[22px]";
+const CARD = { className: "flex flex-col gap-[18px]", padding: "22px", radius: 16, surface: "rgba(255,255,255,.02)", shadow: "none" };
 const BAR_HEIGHTS = [88, 72, 100, 64, 80];
 
 /** Three cards under the formula: compounding, the weak link, and where the numbers come from. */
@@ -12,8 +13,8 @@ function FormulaNotes({ ind }: { ind: Industry }) {
   const leads = ind.call.metrics[0]?.value ?? "";
   const weakIndex = ind.call.metrics.findIndex((m) => m.weak);
   return (
-    <div className="grid gap-[12px] md:grid-cols-3">
-      <div className={CARD}>
+    <Reveal stagger={0.1} className="grid gap-[12px] md:grid-cols-3">
+      <GlowCard {...CARD}>
         <div aria-hidden="true" className="flex h-[64px] items-center gap-[5px]">
           {NAMES.map((n) => (
             <span
@@ -23,7 +24,9 @@ function FormulaNotes({ ind }: { ind: Industry }) {
               +10%
             </span>
           ))}
-          <span className="ml-[6px] flex-none font-serif text-[30px] leading-[1] tracking-[-0.03em] text-[#f2b89a]">+61%</span>
+          <span className="ml-[6px] flex-none font-serif text-[30px] leading-[1] tracking-[-0.03em] text-[#f2b89a]">
+            <RollingFigure value="+61%" />
+          </span>
         </div>
         <div>
           <h3 className="m-0 text-[18px] font-semibold">Small Gains Multiply</h3>
@@ -31,8 +34,8 @@ function FormulaNotes({ ind }: { ind: Industry }) {
             Raise all five numbers by 10% and profit grows by 61%.
           </p>
         </div>
-      </div>
-      <div className={CARD}>
+      </GlowCard>
+      <GlowCard {...CARD}>
         <div aria-hidden="true" className="flex h-[64px] items-end gap-[10px]">
           {NAMES.map((n, i) => (
             <span
@@ -49,8 +52,8 @@ function FormulaNotes({ ind }: { ind: Industry }) {
             easiest gain.
           </p>
         </div>
-      </div>
-      <div className={CARD}>
+      </GlowCard>
+      <GlowCard {...CARD}>
         <div aria-hidden="true" className="flex h-[64px] items-center gap-[10px]">
           <span className="min-w-0 rounded-[12px_12px_12px_4px] bg-[#f3efe7] p-[8px_12px] text-[13px] leading-[1.35] text-[#1e2033]">
             &ldquo;About {leads} new leads a month.&rdquo;
@@ -68,8 +71,8 @@ function FormulaNotes({ ind }: { ind: Industry }) {
             numbers.
           </p>
         </div>
-      </div>
-    </div>
+      </GlowCard>
+    </Reveal>
   );
 }
 
@@ -87,11 +90,13 @@ export function Formula() {
     <section className="[border-top:1px_solid_rgba(241,236,246,.10)] [border-bottom:1px_solid_rgba(241,236,246,.10)] bg-[radial-gradient(60%_80%_at_80%_50%,rgba(59,66,109,.35),transparent)] p-[120px_0]">
       <div className="w flex flex-col gap-[40px]">
         <div className="flex flex-wrap items-end justify-between gap-[32px]">
-          <h2 className="h2">
-            Built on the Profit Formula.
-            <br />
-            <span>Five Numbers Every Business Runs on.</span>
-          </h2>
+          <Reveal>
+            <h2 className="h2">
+              Built on the Profit Formula.
+              <br />
+              <span>Five Numbers Every Business Runs on.</span>
+            </h2>
+          </Reveal>
           <p className="m-0 max-w-[400px] text-[16px] leading-[1.6] text-[#9a96aa]">
             Every call fills in the same five numbers. The weakest one is where the money is, and every
             estimate you show is worked out with this formula, the same way every time.
@@ -115,7 +120,9 @@ export function Formula() {
                     <span className={cn("ml text-[10.5px] whitespace-nowrap", m.weak && "text-[#fdcc5c]")}>
                       {NAMES[i]}
                     </span>
-                    <span className="font-serif text-[40px] leading-[1] tracking-[-0.04em]">{m.value}</span>
+                    <span className="font-serif text-[40px] leading-[1] tracking-[-0.04em]">
+                      <RollingFigure value={m.value} />
+                    </span>
                     <span className={cn("text-[13px]", m.weak ? "text-[#fdcc5c]" : "text-[#9a96aa]")}>
                       {ind.formulaNotes[i]}
                     </span>

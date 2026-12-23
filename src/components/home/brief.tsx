@@ -2,6 +2,7 @@ import { BriefcaseBusiness, Globe, Layers, Star, Tag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Industry } from "./industries";
 import { IndustryPicker, PerIndustry } from "./picker";
+import { Reveal } from "@/components/site/motion";
 
 const LABEL = "font-mono text-[11px] tracking-[.08em] text-[#6b2f22]";
 const LINE_WIDTHS = ["92%", "78%", "85%", "60%"];
@@ -264,11 +265,13 @@ export function Brief() {
   return (
     <section id="report" className="scroll-mt-[90px] p-[60px_0_140px]">
       <div className="w flex flex-col gap-[56px]">
-        <h2 className="h2 max-w-[1040px]">
-          Know Their Business Before You Say Hello.
-          <br />
-          <span>What&apos;s Missing Becomes Your Questions.</span>
-        </h2>
+        <Reveal>
+          <h2 className="h2 max-w-[1040px]">
+            Know Their Business Before You Say Hello.
+            <br />
+            <span>What&apos;s Missing Becomes Your Questions.</span>
+          </h2>
+        </Reveal>
         <p className="m-0 max-w-[720px] text-[18px] leading-[1.6] text-[#9a96aa]">
           Most builders open the prospect&apos;s website, Google listing and reviews by hand before each call. prepwon
           does that homework as soon as the call is booked, and turns what it can&apos;t find into questions.
@@ -276,12 +279,12 @@ export function Brief() {
         <IndustryPicker label="See a report for:" />
         <PerIndustry>
           {(ind) => (
-            <div className="grid items-stretch gap-[32px] lg:grid-cols-[1fr_2fr]">
+            <Reveal stagger={0.15} className="grid items-stretch gap-[32px] lg:grid-cols-[1fr_2fr]">
               <SiteRead ind={ind} />
               <div className="min-w-0">
                 <BriefSheet ind={ind} />
               </div>
-            </div>
+            </Reveal>
           )}
         </PerIndustry>
       </div>

@@ -1,3 +1,4 @@
+import { UnpickedCopy } from "@/components/site/motion";
 import { cn } from "@/lib/utils";
 import { DEFAULT_INDUSTRY, INDUSTRIES, type Industry, type IndustryId } from "./industries";
 
@@ -98,7 +99,7 @@ export function PerIndustry({
     <>
       {INDUSTRIES.map((ind) => (
         <div key={ind.id} className={cn("x", `x-${ind.id}`, className)}>
-          {children(ind)}
+          {ind.id === DEFAULT_INDUSTRY ? children(ind) : <UnpickedCopy>{children(ind)}</UnpickedCopy>}
         </div>
       ))}
     </>
