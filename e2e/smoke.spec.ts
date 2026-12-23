@@ -333,6 +333,36 @@ test("/start at 1280px: the form card and the report end level, and Works With h
   expect(next.y - (logos.y + logos.height)).toBeGreaterThanOrEqual(64);
 });
 
+for (const width of [390, 1100, 1440, 1920]) {
+  test(`/start at ${width}px: every industry's report fills its frame`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base() + "/start");
+    const frame = page.getByTestId("report-frame");
+    const industries = await page.locator("input[id^='ind-']").evaluateAll((els) => els.map((el) => el.id.slice(4)));
+    expect(industries.length).toBeGreaterThan(1);
+    for (const industry of industries) {
+      await page.locator(`main label[for='ind-${industry}']`).first().click();
+      const report = frame.locator(`.x-${industry} article`);
+      await expect(report).toBeVisible();
+      // Both ends of the slow scroll: no bare frame under the report, and its last line clear of the fade.
+      for (const end of [0, 1]) {
+        const gaps = await report.evaluate((el, at) => {
+          const scroll = el.parentElement!.getAnimations()[0]!;
+          scroll.pause();
+          scroll.currentTime = at * Number(scroll.effect!.getComputedTiming().duration) * 0.999;
+          const box = el.getBoundingClientRect();
+          const around = el.closest("[data-testid=report-frame]")!;
+          const fade = around.lastElementChild!.getBoundingClientRect();
+          const text = el.lastElementChild!.getBoundingClientRect();
+          return { below: around.getBoundingClientRect().bottom - box.bottom, underFade: text.bottom - fade.top };
+        }, end);
+        expect(gaps.below, `${industry}, end ${end}`).toBeLessThanOrEqual(1);
+        if (end === 1) expect(gaps.underFade, `${industry} text under the fade`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+}
+
 test("/start: the industry picker switches the report and the join steps", async ({ page }) => {
   await page.goto(base() + "/start");
   await page.locator("main label[for='ind-hvac']").first().click();
