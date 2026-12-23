@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { normalizeEmail, normalizeWebsite, signInHref, validateStart } from "@/lib/sign-in";
+import { BETA_QUESTIONS, normalizeEmail, normalizeWebsite, signInHref, validateStart } from "@/lib/sign-in";
+
+describe("beta form choices", () => {
+  it("lists automation and AI agencies as one kind of builder", () => {
+    const builds = BETA_QUESTIONS.find((q) => q.name === "builds")!.choices.map((c) => c.label);
+    expect(builds.filter((label) => /automation/i.test(label))).toEqual(["Automation & AI Agency"]);
+  });
+});
 
 describe("normalizeWebsite", () => {
   it("drops the scheme and trailing slashes and lower-cases the host", () => {

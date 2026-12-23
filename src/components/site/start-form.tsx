@@ -8,6 +8,9 @@ import { BETA_QUESTIONS, signInHref, validateStart, type StartErrors } from "@/l
 import { cn } from "@/lib/utils";
 import type { Tone } from "./logo";
 
+/** Columns that give a question's choices even rows; any other count sits three across. */
+const PICK_COLS: Record<number, string> = { 4: "grid-cols-2", 5: "grid-cols-6" };
+
 /**
  * Company website, plus the work email unless `askEmail` is false. prepwon is
  * a closed beta: on submit it goes to the app's sign-in page with what was
@@ -132,8 +135,8 @@ export function StartForm({
               className="m-0 flex min-w-0 flex-col gap-[8px] border-0 p-0"
             >
               <legend className={cn(label, "mb-[8px] p-0")}>{q.legend}</legend>
-              {/* Five choices fill two even rows: three across, then two wider ones. */}
-              <div data-picks className={cn("grid gap-[6px]", q.choices.length === 5 ? "grid-cols-6" : "grid-cols-3")}>
+              {/* Even rows: four choices sit two by two, five sit three across and then two wider ones. */}
+              <div data-picks className={cn("grid gap-[6px]", PICK_COLS[q.choices.length] ?? "grid-cols-3")}>
                 {q.choices.map((c, i) => (
                   <label
                     key={c.value}
