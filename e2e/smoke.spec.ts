@@ -34,6 +34,16 @@ async function openShown(page: Page, path: string): Promise<void> {
   await page.addStyleTag({ content: ".invisible:not([aria-hidden]){visibility:visible!important}" });
 }
 
+/**
+ * Waits until nothing in the block is moving. It looks again rather than waiting on each
+ * animation's `finished`, which throws when a hover effect is cut short under the resting mouse.
+ */
+async function settled(block: Locator): Promise<void> {
+  await expect
+    .poll(() => block.evaluateAll((els) => els.flatMap((el) => el.getAnimations({ subtree: true })).filter((a) => a.playState === "running").length))
+    .toBe(0);
+}
+
 /** Collects console errors and uncaught page errors while a test runs. */
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -160,7 +170,7 @@ for (const width of [800, 1440]) {
         await expect(nav.locator("[data-entries]").last()).toBeVisible({ timeout: 1000 });
       }).toPass({ timeout: 10_000 });
       const panel = nav.locator("[data-entries]").last();
-      await panel.evaluate((el) => Promise.all(el.closest("nav")!.getAnimations({ subtree: true }).map((a) => a.finished)));
+      await settled(nav);
       const tops = await panel.locator("[data-entry]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
       // The first row holds a full row of entries side by side, not one stacked list.
       expect(tops.filter((t) => t === tops[0]).length).toBe(perRow);
@@ -509,7 +519,7 @@ test.describe("phone menu", () => {
     await open.click();
     const menu = page.getByRole("dialog");
     await expect(menu).toBeVisible();
-    await menu.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+    await settled(menu);
     const box = (await menu.boundingBox())!;
     expect(box.x).toBe(0);
     expect(Math.round(box.width)).toBe(390);

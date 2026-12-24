@@ -1,4 +1,4 @@
-import { PhoneCall, Users, Workflow, Wrench } from "lucide-react";
+import { Check as CheckIcon, PhoneCall, Users, Workflow, Wrench } from "lucide-react";
 import Link from "next/link";
 import type { FixKind, Industry } from "@/components/home/industries";
 import { BriefReady, LogoTile, PANEL, ScrollStory, type StoryStep } from "@/components/home/story";
@@ -310,46 +310,114 @@ const KIND_CARDS = [
   },
 ] as const;
 
-/** A small drawing for each kind of fix: a straight line of steps, a branch, a question. */
-function KindPicture({ kind }: { kind: (typeof KIND_CARDS)[number]["kind"] }) {
-  const box = "rounded-[8px] p-[6px_9px] text-[11.5px] [border:1px_solid_rgba(241,236,246,.14)] bg-[rgba(241,236,246,.04)]";
-  const wire = "h-px w-[14px] flex-none bg-[rgba(241,236,246,.25)]";
-  if (kind === "Fixed Steps")
-    return (
-      <div className="flex items-center">
-        <i className={cn(box, "not-italic")}>Booked</i>
-        <span className={wire} />
-        <i className={cn(box, "not-italic")}>Reminder</i>
-        <span className={wire} />
-        <i className={cn(box, "not-italic text-[#8fd1a6]")}>CRM</i>
-      </div>
-    );
-  if (kind === "AI Step")
-    return (
-      <div className="flex items-center">
-        <i className={cn(box, "not-italic")}>Inquiry</i>
-        <span className={wire} />
-        <i className={cn(box, "not-italic text-[#e9e2f2] [border-color:rgba(233,226,242,.4)]")}>Read It</i>
-        <span className={wire} />
-        <span className="flex flex-col gap-[6px]">
-          <i className={cn(box, "not-italic")}>Urgent</i>
-          <i className={cn(box, "not-italic")}>Later</i>
-        </span>
-      </div>
-    );
+const RUNS = ["Maria", "James", "Priya"];
+const RUN_STEPS = ["Text", "Remind", "CRM"];
+
+/** Three bookings go through the same three steps and come out the same. */
+function SameEveryTime() {
   return (
-    <div className="flex flex-col items-start gap-[6px]">
-      <i className="not-italic rounded-[12px_12px_12px_4px] bg-[rgba(242,184,154,.12)] p-[7px_11px] text-[12px] text-[#f2b89a]">
-        How many calls a month go to voicemail?
-      </i>
-      <i className="not-italic rounded-[12px_12px_4px_12px] self-end p-[7px_11px] text-[12px] text-[#9a96aa] [border:1px_solid_rgba(241,236,246,.12)]">
-        Maybe twenty?
-      </i>
+    <div className="flex flex-col gap-[8px]">
+      <div className="grid grid-cols-[1.25fr_repeat(3,1fr)] items-center px-[11px]">
+        <span className="ml text-[10px]">Booking</span>
+        {RUN_STEPS.map((step) => (
+          <span key={step} className="ml text-center text-[10px]">
+            {step}
+          </span>
+        ))}
+      </div>
+      {RUNS.map((name, row) => (
+        <div
+          key={name}
+          data-run
+          className="grid grid-cols-[1.25fr_repeat(3,1fr)] items-center rounded-[10px] p-[9px_11px] [border:1px_solid_rgba(241,236,246,.10)] bg-[rgba(241,236,246,.03)]"
+        >
+          <span className="text-[13px] leading-[24px] font-semibold">{name}</span>
+          {RUN_STEPS.map((step, col) => (
+            <span key={step} className="flex items-center">
+              <span className="h-px flex-1 bg-[rgba(143,209,166,.3)]" />
+              <span
+                className={cn(`kf-t${row + 1}`, "flex size-[24px] flex-none items-center justify-center rounded-full bg-[rgba(143,209,166,.14)] text-[#8fd1a6]")}
+                style={{ animationDelay: `${(col * 0.35).toFixed(2)}s` }}
+              >
+                <CheckIcon className="size-[13px]" strokeWidth={2.5} />
+              </span>
+              <span className={cn("h-px flex-1", col < 2 && "bg-[rgba(143,209,166,.3)]")} />
+            </span>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
 
-/** Not every gap needs AI: the three kinds of answer the report points to. */
+const INQUIRIES = [
+  { before: "Our AC died and ", key: "the baby can't sleep", after: ".", route: "Urgent", reply: "We can be there at 4 today." },
+  { before: "What would a new unit ", key: "cost", after: "?", route: "Quote", reply: "Want a free estimate Friday?" },
+];
+const ROUTES = ["Urgent", "Quote", "Question"];
+
+/** Two inquiries in the owner's customers' own words, each read, sorted and answered in turn. */
+function ReadsAndSorts() {
+  return (
+    <div className="grid">
+      {INQUIRIES.map((q, i) => (
+        <div key={q.route} data-inquiry className={cn("flex flex-col justify-center gap-[12px] [grid-area:1/1]", `kf-q${i + 1}`, i > 0 && "opacity-0")}>
+          <span className="max-w-[92%] self-start rounded-[12px_12px_12px_4px] bg-[#f3efe7] p-[8px_12px] text-[13px] leading-[1.4] text-[#1e2033]">
+            {q.before}
+            <span className="kf-key rounded-[4px] bg-[rgba(242,184,154,.6)] px-[2px]">{q.key}</span>
+            {q.after}
+          </span>
+          <span className="grid grid-cols-3 gap-[6px]">
+            {ROUTES.map((route) => (
+              <span
+                key={route}
+                className={cn(
+                  "rounded-[8px] p-[5px_0] text-center text-[12px] [border:1px_solid_rgba(241,236,246,.12)]",
+                  route === q.route
+                    ? "kf-route font-semibold text-[#f2b89a] [border-color:rgba(242,184,154,.7)] bg-[rgba(242,184,154,.14)]"
+                    : "text-[#9a96aa]",
+                )}
+              >
+                {route}
+              </span>
+            ))}
+          </span>
+          <span className="kf-reply max-w-[92%] self-end rounded-[12px_12px_4px_12px] p-[8px_12px] text-[13px] leading-[1.4] [border:1px_solid_rgba(241,236,246,.16)] bg-[rgba(241,236,246,.06)]">
+            {q.reply}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A figure the research couldn't confirm, asked on the call and filled in from the answer. */
+function AskedOnTheCall() {
+  return (
+    <div className="flex flex-col gap-[12px]">
+      <div className="kf-row flex items-center justify-between gap-[10px] rounded-[10px] p-[9px_12px] [border:1px_solid_rgba(143,209,166,.45)] bg-[rgba(143,209,166,.07)]">
+        <span className="text-[13px] font-semibold">Missed Calls</span>
+        <span data-answer className="grid text-right text-[13px]">
+          <span className="kf-unknown text-[#9a96aa] opacity-0 [grid-area:1/1]">Not Found</span>
+          <span className="kf-known font-semibold text-[#8fd1a6] [grid-area:1/1]">20 a Month</span>
+        </span>
+      </div>
+      <span className="kf-ask max-w-[92%] self-start rounded-[12px_12px_12px_4px] bg-[rgba(242,184,154,.14)] p-[8px_12px] text-[13px] leading-[1.4] text-[#f2b89a]">
+        How many calls a month go to voicemail?
+      </span>
+      <span className="kf-say max-w-[92%] self-end rounded-[12px_12px_4px_12px] bg-[#f3efe7] p-[8px_12px] text-[13px] leading-[1.4] text-[#1e2033]">
+        Maybe twenty?
+      </span>
+    </div>
+  );
+}
+
+const KIND_PICTURES = { "Fixed Steps": SameEveryTime, "AI Step": ReadsAndSorts, "Ask First": AskedOnTheCall };
+
+/**
+ * Not every gap needs AI: the three kinds of answer the report points to.
+ * Their pictures play in a loop (globals.css, "Fix cards") and rest on the finished picture without motion.
+ */
 export function GapFirst() {
   return (
     <section className="p-[40px_0_110px]">
@@ -361,17 +429,30 @@ export function GapFirst() {
             <span>Find It First, Then Pick the Fix.</span>
           </h2>
         </Reveal>
-        <Reveal stagger={0.1} className="grid grid-cols-1 gap-[16px] md:grid-cols-3">
-          {KIND_CARDS.map((c) => (
-            <GlowCard key={c.kind} role="article" className="flex flex-col gap-[16px]" padding="24px">
-              <div className="flex h-[112px] items-center rounded-[14px] bg-[rgba(10,11,20,.45)] p-[14px] [border:1px_solid_rgba(241,236,246,.08)]">
-                <KindPicture kind={c.kind} />
-              </div>
-              <span className="ml text-[11px] text-[#f2b89a]">{c.kind}</span>
-              <h3 className="m-0 font-serif text-[26px] leading-[1.1] font-normal tracking-[-0.03em]">{c.title}</h3>
-              <p className="m-0 text-[15.5px] leading-[1.6] text-[#9a96aa]">{c.body}</p>
-            </GlowCard>
-          ))}
+        <Reveal stagger={0.1} className="grid grid-cols-1 gap-[16px] lg:grid-cols-3">
+          {KIND_CARDS.map((c) => {
+            const Picture = KIND_PICTURES[c.kind];
+            return (
+              <GlowCard
+                key={c.kind}
+                role="article"
+                className="grid grid-cols-1 content-start gap-[22px] md:max-lg:grid-cols-2 md:max-lg:items-center"
+                padding="24px"
+              >
+                <div
+                  aria-hidden="true"
+                  className="flex h-[208px] flex-col justify-center rounded-[14px] bg-[rgba(10,11,20,.45)] p-[16px] [border:1px_solid_rgba(241,236,246,.08)]"
+                >
+                  <Picture />
+                </div>
+                <div className="flex flex-col gap-[12px]">
+                  <span className="ml text-[11px] text-[#f2b89a]">{c.kind}</span>
+                  <h3 className="m-0 font-serif text-[26px] leading-[1.1] font-normal tracking-[-0.03em] lg:text-[24px]">{c.title}</h3>
+                  <p className="m-0 text-pretty text-[15.5px] leading-[1.6] text-[#9a96aa]">{c.body}</p>
+                </div>
+              </GlowCard>
+            );
+          })}
         </Reveal>
       </div>
     </section>
