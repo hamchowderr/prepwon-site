@@ -199,3 +199,84 @@ test.describe("the cards under the profit formula", () => {
     await page.close();
   });
 });
+
+test.describe("the fix cards on Who It's For", () => {
+  const cards = (page: Page) =>
+    page.locator("section", { has: page.getByRole("heading", { name: /Not Every Gap Needs AI\./ }) }).getByRole("article");
+
+  test("each picture moves", async ({ page }) => {
+    await page.goto(base() + "/who-its-for");
+    await expect(cards(page)).toHaveCount(3);
+    for (const part of [".kf-t1", ".kf-t2", ".kf-t3", ".kf-q1", ".kf-q2", ".kf-key", ".kf-route", ".kf-reply", ".kf-row", ".kf-unknown", ".kf-known", ".kf-ask", ".kf-say"]) {
+      const states = await cards(page).locator(part).first().evaluate((node) => {
+        const [loop] = node.getAnimations();
+        if (!loop) return [];
+        loop.pause();
+        const { duration } = loop.effect!.getComputedTiming();
+        return Array.from({ length: 21 }, (_, i) => {
+          loop.currentTime = (Number(duration) * i) / 21;
+          const s = getComputedStyle(node);
+          return [s.opacity, s.transform, s.backgroundColor, s.borderTopColor].join("|");
+        });
+      });
+      expect(new Set(states).size, part).toBeGreaterThan(1);
+    }
+  });
+
+  test("never show two inquiries, or an unknown and its answer, at once", async ({ page }) => {
+    await page.goto(base() + "/who-its-for");
+    for (const pair of ["[data-inquiry]", "[data-answer] > span"]) {
+      const both = await cards(page).locator(pair).evaluateAll((nodes) => {
+        const loops = nodes.map((el) => el.getAnimations()[0]!);
+        loops.forEach((l) => l.pause());
+        const clashes: number[] = [];
+        for (let ms = 12000; ms < 48000; ms += 50) {
+          loops.forEach((l) => (l.currentTime = ms));
+          if (nodes.filter((el) => Number(getComputedStyle(el).opacity) > 0.5).length > 1) clashes.push(ms);
+        }
+        return clashes;
+      });
+      expect(both, pair).toEqual([]);
+    }
+  });
+
+  for (const width of [360, 390, 768, 1024, 1440]) {
+    test(`pictures fill their boxes at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(base() + "/who-its-for");
+      const boxes = await cards(page).evaluateAll((all) =>
+        all.map((card) => {
+          const box = card.querySelector<HTMLElement>(":scope > [aria-hidden='true']:not(span)")!;
+          const b = box.getBoundingClientRect();
+          const parts = [...box.querySelectorAll("*")].map((el) => el.getBoundingClientRect());
+          return {
+            left: Math.min(...parts.map((r) => r.left)) - b.left,
+            right: b.right - Math.max(...parts.map((r) => r.right)),
+            top: Math.min(...parts.map((r) => r.top)) - b.top,
+            bottom: b.bottom - Math.max(...parts.map((r) => r.bottom)),
+          };
+        }),
+      );
+      expect(boxes).toHaveLength(3);
+      for (const gap of boxes) {
+        expect(Math.abs(gap.left - gap.right)).toBeLessThanOrEqual(2);
+        expect(gap.left).toBeLessThanOrEqual(20);
+        expect(gap.top).toBeGreaterThanOrEqual(8);
+        expect(gap.bottom).toBeGreaterThanOrEqual(8);
+      }
+    });
+  }
+
+  test("rest on the finished picture with reduced motion", async ({ browser }) => {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    await page.goto(base() + "/who-its-for");
+    const clear = (part: string) =>
+      cards(page).locator(part).evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity === "1").length);
+    expect(await clear("[data-run] svg")).toBe(9);
+    expect(await clear("[data-inquiry]")).toBe(1);
+    await expect(cards(page).locator(".kf-known")).toHaveCSS("opacity", "1");
+    await expect(cards(page).locator(".kf-unknown")).toHaveCSS("opacity", "0");
+    await page.close();
+  });
+});
