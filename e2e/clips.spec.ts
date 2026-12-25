@@ -34,6 +34,20 @@ for (const { path, name } of CLIPS) {
   }
 }
 
+test("the button still says Pause, and pauses, once the recording has scrolled out of view", async ({ page }) => {
+  await page.goto(base() + "/");
+  await clip(page, "report").scrollIntoViewIfNeeded();
+  await expect.poll(() => time(page, "report")).toBeGreaterThan(0.2);
+  await clip(page, "report").getByRole("button").evaluate((b) => scrollTo({ top: b.getBoundingClientRect().top + scrollY - 120, behavior: "instant" }));
+  await expect.poll(() => paused(page, "report")).toBe(true);
+  await expect(clip(page, "report").getByRole("button")).toHaveAccessibleName("Pause The Recording");
+  await clip(page, "report").getByRole("button").click();
+  await clip(page, "report").scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollBy({ top: -400, behavior: "instant" }));
+  await page.waitForTimeout(500);
+  expect(await paused(page, "report")).toBe(true);
+});
+
 test("a paused recording stays paused after scrolling away and back", async ({ page }) => {
   await page.goto(base() + "/");
   await clip(page, "report").scrollIntoViewIfNeeded();

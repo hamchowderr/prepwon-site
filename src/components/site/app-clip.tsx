@@ -19,22 +19,28 @@ const LOOPS = "(prefers-reduced-motion: no-preference)";
 export function AppClip({ name, label }: { name: ClipName; label: string }) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  /** What the visitor chose with the button. It wins over scrolling. */
-  const chosen = useRef<"play" | "pause">(undefined);
+  /** Whether it plays while on screen. The visitor's choice, once made, wins over their motion setting. */
+  const chosen = useRef<boolean>(undefined);
   const onScreen = useRef(false);
-  const [playing, setPlaying] = useState(false);
+  /** The same, for the button. Scrolling away stops the recording but not this, so a press never means the opposite of the button's words. */
+  const [on, setOn] = useState(false);
   const [started, setStarted] = useState(false);
+
+  function update() {
+    const v = video.current;
+    if (!v) return;
+    const wanted = chosen.current ?? matchMedia(LOOPS).matches;
+    setOn(wanted);
+    if (!onScreen.current || !wanted) return v.pause();
+    // A browser that refuses to start it by itself (a phone saving power) leaves the still and a Play button.
+    v.play().catch((e: DOMException) => e.name === "NotAllowedError" && setOn((chosen.current = false)));
+  }
 
   useEffect(() => {
     const v = video.current;
     if (!v || !box.current) return;
     const loops = matchMedia(LOOPS);
     const wide = matchMedia(WIDE);
-    const update = () => {
-      const wanted = chosen.current ? chosen.current === "play" : loops.matches;
-      if (onScreen.current && wanted) void v.play().catch(() => {});
-      else v.pause();
-    };
     const io = new IntersectionObserver(
       ([e]) => {
         onScreen.current = e!.isIntersecting;
@@ -59,14 +65,12 @@ export function AppClip({ name, label }: { name: ClipName; label: string }) {
   }, []);
 
   function toggle() {
-    const v = video.current!;
-    chosen.current = v.paused ? "play" : "pause";
-    if (v.paused) void v.play().catch(() => {});
-    else v.pause();
+    chosen.current = !on;
+    update();
   }
 
   const file = (size: "wide" | "phone", ext: string) => `/clips/${name}-${size}.${ext}`;
-  const Icon = playing ? Pause : Play;
+  const Icon = on ? Pause : Play;
   return (
     <div data-clip={name} className="mx-auto w-full max-w-[420px] min-[761px]:max-w-none">
       {/* Tapping the recording pauses it too; the button below is the way in for keyboards and screen readers. */}
@@ -87,11 +91,7 @@ export function AppClip({ name, label }: { name: ClipName; label: string }) {
           preload="none"
           aria-hidden="true"
           tabIndex={-1}
-          onPlaying={() => {
-            setStarted(true);
-            setPlaying(true);
-          }}
-          onPause={() => setPlaying(false)}
+          onPlaying={() => setStarted(true)}
           className={cn("absolute inset-0 h-full w-full object-cover", !started && "opacity-0")}
         >
           {/* The mp4 is smaller; the webm is for browsers without H.264. */}
@@ -106,7 +106,7 @@ export function AppClip({ name, label }: { name: ClipName; label: string }) {
         <button
           type="button"
           onClick={toggle}
-          aria-label={playing ? "Pause The Recording" : "Play The Recording"}
+          aria-label={on ? "Pause The Recording" : "Play The Recording"}
           className="flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-full bg-transparent text-[#f3efe7] [border:1px_solid_rgba(241,236,246,.18)] hover:[border-color:rgba(241,236,246,.4)]"
         >
           <Icon className="size-[16px]" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
