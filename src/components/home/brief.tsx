@@ -2,6 +2,7 @@ import { BriefcaseBusiness, Globe, Layers, Star, Tag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Industry } from "./industries";
 import { IndustryPicker, PerIndustry } from "./picker";
+import { AppClip } from "@/components/site/app-clip";
 import { Reveal } from "@/components/site/motion";
 
 const LABEL = "font-mono text-[11px] tracking-[.08em] text-[#6b2f22]";
@@ -276,6 +277,12 @@ export function Brief() {
           Most builders open the prospect&apos;s website, Google listing and reviews by hand before each call. prepwon
           does that homework as soon as the call is booked, and turns what it can&apos;t find into questions.
         </p>
+        <Reveal>
+          <AppClip
+            name="report"
+            label="A pre-call report opening in prepwon: where to start, the questions to ask and the numbers to ask for."
+          />
+        </Reveal>
         <IndustryPicker label="See a report for:" />
         <PerIndustry>
           {(ind) => (

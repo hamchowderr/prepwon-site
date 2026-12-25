@@ -4,6 +4,7 @@ import { Closing } from "@/components/home/closing";
 import { HeroBackdrop } from "@/components/home/hero";
 import { IndustryRadios } from "@/components/home/picker";
 import { Tools } from "@/components/home/tools";
+import { FollowUpClip, PracticeClip } from "@/components/product/clips";
 import { Principles, ProcessHero, ProcessStory } from "@/components/product/process";
 import { SiteShell } from "@/components/site/shell";
 
@@ -29,7 +30,9 @@ export default function Page() {
       <ProcessHero />
       <ProcessStory />
       <Brief />
+      <PracticeClip />
       <Principles />
+      <FollowUpClip />
       <Tools />
       <Closing secondary={{ href: "/who-its-for", label: "See Who It's For" }} />
     </SiteShell>

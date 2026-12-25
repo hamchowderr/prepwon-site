@@ -1,6 +1,7 @@
+import { AppClip } from "@/components/site/app-clip";
 import { Reveal } from "@/components/site/motion";
 
-/** "Your screen, their screen": three line drawings, animated only when motion is allowed. */
+/** "Your screen, their screen": a recording of a live call, then three line drawings, animated only when motion is allowed. */
 export function Screens() {
   return (
     <section className="p-[130px_0]">
@@ -11,6 +12,15 @@ export function Screens() {
             <br />
             <span>Kept Apart on Purpose.</span>
           </h2>
+        </Reveal>
+        <p className="m-0 max-w-[720px] text-[18px] leading-[1.6] text-[#9a96aa]">
+          This is your side of a live call. As the owner answers, their numbers fill in and the next question comes up.
+        </p>
+        <Reveal>
+          <AppClip
+            name="live-call"
+            label="Your screen during a live call in prepwon: the next question to ask, the owner's numbers as they say them, and the gap that was found."
+          />
         </Reveal>
         <Reveal stagger={0.12} className="grid [border-top:1px_solid_rgba(241,236,246,.10)] md:grid-cols-3">
           <div className="p-[32px_28px_8px_0] flex flex-col gap-[14px]">
