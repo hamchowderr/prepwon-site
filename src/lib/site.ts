@@ -12,16 +12,20 @@ export const MAIN_NAV: SiteLink[] = [
 /** The website's own address; link previews need full URLs. */
 export const SITE_URL = "https://prepwon.com";
 
+export const PRIVACY_HREF = "/privacy";
+export const TERMS_HREF = "/terms";
+/** HubSpot's marketplace listing links here, so the address has to stay. */
+export const HUBSPOT_SETUP_HREF = "/integrations/hubspot";
+
 /** Every page search engines should list; a test checks none is missing. */
-export const PAGES = ["/", "/product", "/who-its-for", "/integrations", "/start", GUIDES_HREF, ...GUIDE_HREFS];
+export const PAGES = ["/", "/product", "/who-its-for", "/integrations", HUBSPOT_SETUP_HREF, "/start", PRIVACY_HREF, TERMS_HREF, GUIDES_HREF, ...GUIDE_HREFS];
 
 /** Where people sign in and use prepwon (repo hamchowderr/prepwon). */
 export const APP_URL = "https://app.prepwon.com";
 export const SIGN_IN_HREF = `${APP_URL}/sign-in`;
 export const START_HREF = "/start";
-/** prepwon is made by Otaku Solutions; its privacy policy and terms cover the site. */
-export const PRIVACY_HREF = "https://otakusolutions.io/privacy";
-export const TERMS_HREF = "https://otakusolutions.io/terms";
+export const SUPPORT_EMAIL = "hello@otakusolutions.io";
+export const PRIVACY_EMAIL = "privacy@otakusolutions.io";
 
 export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
   {
@@ -45,8 +49,8 @@ export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
   {
     title: "Legal",
     links: [
-      { href: PRIVACY_HREF, label: "Privacy", external: true },
-      { href: TERMS_HREF, label: "Terms", external: true },
+      { href: PRIVACY_HREF, label: "Privacy" },
+      { href: TERMS_HREF, label: "Terms" },
     ],
   },
 ];
