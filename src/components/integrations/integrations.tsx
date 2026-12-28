@@ -7,6 +7,7 @@ import type { Industry } from "@/components/home/industries";
 import { Booking, BriefReady, CrmNote, LogoTile, PANEL, ScrollStory, type StoryStep } from "@/components/home/story";
 import { ToolLogo } from "@/components/site/tool-logo";
 import { TOOLS, type Tool } from "@/lib/integrations";
+import { HUBSPOT_SETUP_HREF } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { GlowCard, Reveal } from "@/components/site/motion";
 
@@ -224,7 +225,7 @@ export function IntegrationsStory() {
   );
 }
 
-const GROUPS: { title: string; does: string; tools: { tool: Tool; what: string }[] }[] = [
+const GROUPS: { title: string; does: string; tools: { tool: Tool; what: string; guide?: string }[] }[] = [
   {
     title: "Calendars",
     does: "Sees each booked call and its meeting link.",
@@ -248,7 +249,7 @@ const GROUPS: { title: string; does: string; tools: { tool: Tool; what: string }
     does: "Reads the contact before the call, adds the note after.",
     tools: [
       { tool: TOOLS.gohighlevel, what: "Contacts, form answers, notes and custom fields" },
-      { tool: TOOLS.hubspot, what: "Contacts, companies, notes and properties" },
+      { tool: TOOLS.hubspot, what: "Contacts, notes and properties", guide: HUBSPOT_SETUP_HREF },
       { tool: TOOLS.salesforce, what: "Leads, contacts, notes and fields" },
       { tool: TOOLS.fluentcrm, what: "Contacts, custom fields and notes in WordPress" },
     ],
@@ -284,7 +285,7 @@ export function AllTools() {
                 <p className="m-0 text-[15px] text-[#9a96aa]">{g.does}</p>
               </div>
               <ul className="m-0 flex list-none flex-col gap-[8px] p-0">
-                {g.tools.map(({ tool, what }) => (
+                {g.tools.map(({ tool, what, guide }) => (
                   <li
                     key={tool.name}
                     className="flex items-center gap-[12px] rounded-[12px] bg-[rgba(255,255,255,.03)] p-[12px_14px]"
@@ -294,6 +295,11 @@ export function AllTools() {
                       <span className="text-[15px] font-semibold">{tool.name}</span>
                       <span className="text-[13px] text-[#9a96aa]">{what}</span>
                     </span>
+                    {guide && (
+                      <Link href={guide} aria-label={`${tool.name} Setup Guide`} className="ml-auto flex-none text-[13px] text-[#f2b89a]! underline underline-offset-[4px]">
+                        Setup Guide
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

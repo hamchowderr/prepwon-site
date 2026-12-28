@@ -6,6 +6,9 @@ const ROUTES = [
   { path: "/product", heading: /From a Booking to a\s+Better\s+Sales Call\./i },
   { path: "/who-its-for", heading: /Made for the people who build\./i },
   { path: "/integrations", heading: /Works with the tools you already use\./i },
+  { path: "/integrations/hubspot", heading: "HubSpot Setup Guide" },
+  { path: "/privacy", heading: "Privacy Policy" },
+  { path: "/terms", heading: "Terms of Service" },
   { path: "/start", heading: /Join the Beta/i },
   { path: "/guides", heading: /Know What to Ask\s+First\./i },
   ...ALL_GUIDES.map((guide) => ({ path: guideHref(guide), heading: `${guide.title} ${frameOf(guide).end}` })),
@@ -916,4 +919,26 @@ test("on a phone the co-pilot line breaks only before the app names", async ({ b
   const tops = await line.locator("img").evaluateAll((imgs) => imgs.map((i) => Math.round(i.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
   await page.close();
+});
+
+test("the HubSpot setup guide is linked, shows its pictures and opens HubSpot's card in the app", async ({ page }) => {
+  await openShown(page, "/integrations");
+  await page.getByRole("link", { name: "HubSpot Setup Guide" }).click();
+  await expect(page).toHaveURL(base() + "/integrations/hubspot");
+  const pictures = page.locator("article img");
+  await expect(pictures).toHaveCount(4);
+  for (const picture of await pictures.all()) {
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator("article").getByRole("link", { name: "prepwon", exact: true })).toHaveAttribute("href", `${APP}/app/connections?open=hubspot`);
+});
+
+test("every section named beside a policy or guide is on its page", async ({ page }) => {
+  for (const path of ["/privacy", "/terms", "/integrations/hubspot"]) {
+    await page.goto(base() + path);
+    const hrefs = await page.getByRole("navigation", { name: "On This Page" }).getByRole("link").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+    expect(hrefs.length).toBeGreaterThan(5);
+    for (const href of hrefs) await expect(page.locator(`article ${href}`)).toHaveCount(1);
+  }
 });
