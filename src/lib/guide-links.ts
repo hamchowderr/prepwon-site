@@ -19,4 +19,7 @@ export const GUIDE_HREFS = [
   "towing-company-owner-questions",
   "trucking-owner-questions",
   "online-business-owner-questions",
+  "find-your-first-client",
+  "choose-an-industry",
+  "no-past-work",
 ].map((slug) => `${GUIDES_HREF}/${slug}`);

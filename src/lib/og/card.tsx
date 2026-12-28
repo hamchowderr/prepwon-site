@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { ImageResponse } from "next/og";
+import { markWords } from "./words";
 
 /** The size every social site crops from: 1.91 to 1. */
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -59,21 +60,17 @@ function Wordmark() {
   );
 }
 
-/** The page's headline, one array entry per line; the word between asterisks gets the site's peach italic. */
+/** The page's headline, one array entry per line; the words between asterisks get the site's peach italic. */
 function Headline({ lines, fontSize }: { lines: string[]; fontSize: number }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", fontFamily: "Newsreader", fontSize, lineHeight: 1, letterSpacing: "-0.045em" }}>
       {lines.map((line) => (
         <div key={line} style={{ display: "flex", columnGap: fontSize * 0.22, whiteSpace: "nowrap" }}>
-          {line.split(" ").map((word, i) =>
-            word.startsWith("*") ? (
-              <span key={i} style={{ fontStyle: "italic", color: PEACH }}>
-                {word.replaceAll("*", "")}
-              </span>
-            ) : (
-              <span key={i}>{word}</span>
-            ),
-          )}
+          {markWords(line).map(({ text, marked }, i) => (
+            <span key={i} style={marked ? { fontStyle: "italic", color: PEACH } : {}}>
+              {text}
+            </span>
+          ))}
         </div>
       ))}
     </div>

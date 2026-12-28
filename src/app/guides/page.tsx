@@ -7,7 +7,7 @@ import { Closing } from "@/components/home/closing";
 import { HeroBackdrop } from "@/components/home/hero";
 import { SiteShell } from "@/components/site/shell";
 import { GUIDES_HREF } from "@/lib/guide-links";
-import { GUIDES, guideHref, SECTIONS } from "@/lib/guides";
+import { GUIDES, guideHref, SECTIONS, STARTER_GUIDES } from "@/lib/guides";
 import { cn } from "@/lib/utils";
 import { GlowCard, Reveal } from "@/components/site/motion";
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Discovery Call Guides for Builders",
   alternates: { canonical: GUIDES_HREF },
   description:
-    "Guides for automation and AI agencies in 17 industries: what to ask a business owner before you suggest a fix.",
+    "Guides for automation and AI agencies: what to ask a business owner in 17 industries, and how to find a first client.",
 };
 
 const CARD =
@@ -64,9 +64,12 @@ export default function GuidesPage() {
               One guide for each of {GUIDES.length} industries. Each has the same five sections: what to ask the owner,
               what a strong answer sounds like, and where to look when you hear a weak one.
             </p>
-            <div className="up d3">
+            <div className="up d3 flex flex-wrap gap-[12px]">
               <a href="#industries" className="b bp text-[#1e2033]">
                 Pick an Industry <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#new-builders" className="b bg">
+                No Clients Yet?
               </a>
             </div>
           </div>
@@ -121,6 +124,24 @@ export default function GuidesPage() {
                 />
               </Reveal>
             </li>
+          </ul>
+        </div>
+      </section>
+      <section id="new-builders" className="scroll-mt-[90px] [border-top:1px_solid_rgba(241,236,246,.10)] p-[90px_0] max-[760px]:p-[64px_0]">
+        <div className="w flex flex-col gap-[36px]">
+          <Reveal>
+            <h2 className="h2 text-[56px] max-[760px]:text-[42px]">
+              Before Your <span className="italic">First Client.</span>
+            </h2>
+          </Reveal>
+          <ul className="m-0 grid list-none gap-[14px] p-0 min-[1000px]:grid-cols-3">
+            {STARTER_GUIDES.map((guide, i) => (
+              <li key={guide.slug}>
+                <Reveal className="h-full" delay={i * 0.08}>
+                  <GuideCard href={guideHref(guide)} Icon={guide.icon} name={guide.name} line={`${guide.title} ${guide.end}`} action="Read the Guide" />
+                </Reveal>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

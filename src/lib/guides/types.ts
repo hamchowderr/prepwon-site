@@ -25,19 +25,46 @@ export type GuideQuestion = {
   look: string;
 };
 
-export type Guide = {
+type GuideText = {
   slug: string;
-  industry: string;
   icon: LucideIcon;
   title: string;
-  /** The industry's line on the link picture, with the accent part in asterisks. */
-  card: string;
   description: string;
   intro: string;
-  /** Whose talks and interviews the questions come from, such as "HVAC owners". */
-  heardFrom: string;
-  /** One per section, in the order of SECTIONS. */
+  /** One per section. */
   questions: [GuideQuestion, GuideQuestion, GuideQuestion, GuideQuestion, GuideQuestion];
   fix: [string, string];
   sources: Source[];
 };
+
+/** What to ask an owner in one industry. Its sections are SECTIONS. */
+export type Guide = GuideText & {
+  industry: string;
+  /** The industry's line on the link picture, with the accent part in asterisks. */
+  card: string;
+  /** Whose talks and interviews the questions come from, such as "HVAC owners". */
+  heardFrom: string;
+};
+
+export type GuideSection = { id: string; topic: string };
+
+/** Someone else's published result. */
+export type CaseStudy = { industry: string; business: string; work: string; result: string; publisher: string; href: string };
+
+/** For a builder with no clients yet: five steps in place of five questions. */
+export type StarterGuide = GuideText & {
+  /** Its short name on the Guides page. */
+  name: string;
+  /** The rest of the heading, in the accent color. */
+  end: string;
+  /** The lines on the link picture, with the accent part in asterisks. */
+  card: [string, string, string];
+  /** What the five steps are, under the intro. */
+  after: string;
+  topics: [GuideSection, GuideSection, GuideSection, GuideSection, GuideSection];
+  /** The heading over `fix`: plain part, then accent part. */
+  fixTitle: [string, string];
+  cases?: CaseStudy[];
+};
+
+export type AnyGuide = Guide | StarterGuide;

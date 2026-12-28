@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { GUIDES, guideHref } from "@/lib/guides";
+import { ALL_GUIDES, guideHref } from "@/lib/guides";
 import { FOOTER_COLUMNS, MAIN_NAV, PAGES, isCurrent } from "@/lib/site";
 
 describe("isCurrent", () => {
@@ -23,7 +23,7 @@ describe("sitemap pages", () => {
     const routes = readdirSync(app, { recursive: true, encoding: "utf8" })
       .filter((f) => /(^|\/)page\.tsx$/.test(f))
       .map((f) => (f === "page.tsx" ? "/" : `/${dirname(f)}`))
-      .flatMap((r) => (r === "/guides/[slug]" ? GUIDES.map(guideHref) : [r]));
+      .flatMap((r) => (r === "/guides/[slug]" ? ALL_GUIDES.map(guideHref) : [r]));
     expect([...PAGES].sort()).toEqual(routes.sort());
   });
 });

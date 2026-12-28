@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GUIDE_HREFS } from "@/lib/guide-links";
-import { GUIDES, guideHref, SECTIONS } from "@/lib/guides";
+import { ALL_GUIDES, frameOf, GUIDES, guideHref, SECTIONS, STARTER_GUIDES } from "@/lib/guides";
 import { FOOTER_COLUMNS } from "@/lib/site";
 
 const cited = (text: string) => [...text.matchAll(/\]\((\w+)\)/g)].map((m) => m[1]);
@@ -12,10 +12,29 @@ describe("guides", () => {
 
   it("cover 17 industries, each with its own page, title and description", () => {
     expect(GUIDES).toHaveLength(17);
-    expect(GUIDE_HREFS).toEqual(GUIDES.map(guideHref));
+    expect(GUIDE_HREFS).toEqual(ALL_GUIDES.map(guideHref));
     for (const key of ["slug", "industry", "icon", "title", "description"] as const) {
       expect(new Set(GUIDES.map((g) => g[key])).size, key).toBe(GUIDES.length);
     }
+  });
+
+  it("cover what comes before a first client", () => {
+    expect(STARTER_GUIDES.map((g) => g.name)).toEqual(["Your First Client", "Your Industry", "No Past Work Yet"]);
+    for (const key of ["slug", "title", "description"] as const) expect(new Set(ALL_GUIDES.map((g) => g[key])).size, key).toBe(ALL_GUIDES.length);
+  });
+
+  it("name the publisher of every case study and link to it, once per industry", () => {
+    const cases = STARTER_GUIDES.flatMap((g) => g.cases ?? []);
+    expect(cases).toHaveLength(14);
+    // Two to a row, so an odd one would sit alone.
+    expect(cases.length % 2).toBe(0);
+    const industries = new Set(GUIDES.map((g) => g.industry));
+    for (const c of cases) {
+      for (const text of [c.business, c.work, c.result, c.publisher]) expect(text.trim()).not.toBe("");
+      expect(c.href).toMatch(/^https:\/\//);
+      expect(industries).toContain(c.industry);
+    }
+    for (const key of ["industry", "href"] as const) expect(new Set(cases.map((c) => c[key])).size).toBe(cases.length);
   });
 
   it("have five sections with their own anchors", () => {
@@ -38,7 +57,9 @@ describe.each(GUIDES.map((g) => [g.industry, g] as const))("the %s guide", (_, g
       expect(q.body.length).toBeGreaterThan(0);
     }
   });
+});
 
+describe.each(ALL_GUIDES.map((g) => [frameOf(g).name, g] as const))("the %s guide's text", (_, guide) => {
   it("cites every source it lists, and lists every source it cites", () => {
     const used = [...guide.questions.flatMap((q) => q.body), ...guide.fix].flatMap(cited);
     expect([...new Set(used)].sort()).toEqual(guide.sources.map((s) => s.key).sort());
@@ -59,7 +80,7 @@ describe.each(GUIDES.map((g) => [g.industry, g] as const))("the %s guide", (_, g
   });
 
   it("fits search results", () => {
-    expect(`${guide.title} · prepwon`.length).toBeLessThanOrEqual(60);
+    expect(`${frameOf(guide).searchTitle} · prepwon`.length).toBeLessThanOrEqual(60);
     expect(guide.description.length).toBeLessThanOrEqual(160);
   });
 });
