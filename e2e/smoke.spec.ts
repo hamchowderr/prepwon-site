@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { GUIDES, guideHref, SECTIONS } from "../src/lib/guides";
+import { ALL_GUIDES, frameOf, GUIDES, guideHref, SECTIONS, STARTER_GUIDES } from "../src/lib/guides";
 
 const ROUTES = [
   { path: "/", heading: /Turn booked calls into\s+signed\s+clients\./i },
@@ -8,7 +8,7 @@ const ROUTES = [
   { path: "/integrations", heading: /Works with the tools you already use\./i },
   { path: "/start", heading: /Join the Beta/i },
   { path: "/guides", heading: /Know What to Ask\s+First\./i },
-  ...GUIDES.map((guide) => ({ path: guideHref(guide), heading: `${guide.title} Before You Suggest Anything.` })),
+  ...ALL_GUIDES.map((guide) => ({ path: guideHref(guide), heading: `${guide.title} ${frameOf(guide).end}` })),
 ];
 
 const NAV = [
@@ -609,6 +609,7 @@ test("the guides page opens every guide, in full rows", async ({ page }) => {
     await expect(card).toHaveAttribute("href", guideHref(guide));
     await expect(card.locator("svg")).toBeVisible();
   }
+  for (const guide of STARTER_GUIDES) await expect(page.locator("#new-builders").getByRole("link", { name: guide.title })).toHaveAttribute("href", guideHref(guide));
   await page.getByRole("link", { name: "Read the HVAC Guide" }).click();
   await expect(page).toHaveURL(base() + "/guides/hvac-owner-questions");
 });
@@ -630,10 +631,33 @@ for (const guide of GUIDES) {
   });
 }
 
+for (const guide of STARTER_GUIDES) {
+  test(`the ${guide.name} guide opens on a phone with every step, source and case study`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base() + "/guides");
+    await page.locator("#new-builders").getByRole("link", { name: guide.title }).click();
+    await expect(page).toHaveURL(base() + guideHref(guide));
+    const article = page.locator("article");
+    await expect(article.getByRole("heading", { level: 2 })).toHaveText([
+      ...guide.topics.map((t, i) => `${i + 1}. ${t.topic}`),
+      ...(guide.cases ? ["Published Case Studies."] : []),
+      guide.fixTitle.join(" "),
+      "Sources",
+    ]);
+    for (const label of ["A Good Sign", "Watch Out For", "Do This First"]) await expect(article.getByText(label, { exact: true })).toHaveCount(5);
+    await expect(article).not.toContainText("](");
+    for (const source of guide.sources) expect(await article.locator(`a[href="${source.href}"]`).count()).toBeGreaterThan(1);
+    const cases = article.getByRole("list", { name: "Case Studies" }).getByRole("listitem");
+    await expect(cases).toHaveCount(guide.cases?.length ?? 0);
+    for (const [i, c] of (guide.cases ?? []).entries())
+      await expect(cases.nth(i).getByRole("link", { name: `Published by ${c.publisher}` })).toHaveAttribute("href", c.href);
+  });
+}
+
 for (const width of [360, 768, 1280]) {
   test(`guides at ${width}px never scroll sideways`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/guides", ...GUIDES.map(guideHref)]) {
+    for (const path of ["/guides", ...ALL_GUIDES.map(guideHref)]) {
       await page.goto(base() + path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width);
     }
