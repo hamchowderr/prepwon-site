@@ -1,21 +1,19 @@
 import { Check } from "lucide-react";
 import { INDUSTRIES } from "@/components/home/industries";
 import { GlowCard, Reveal } from "@/components/site/motion";
+import { ToolLogo } from "@/components/site/tool-logo";
 import { HERO_CALL_APPS } from "@/lib/integrations";
 import { cn } from "@/lib/utils";
 
 const CALL = INDUSTRIES[0]!;
 const LINE = "[border:1px_solid_rgba(241,236,246,.10)]";
+const SYSTEMS = [
+  { name: "Windows", logo: "/logos/windows.svg" },
+  { name: "Mac", logo: "/logos/apple.svg" },
+  { name: "Linux", logo: "/logos/linux.svg" },
+];
 const CAPTION_CLASSES = ["t1", "t2", "t3", "t4"];
 const WAVE_DELAYS = ["0s", "0.3s", "0.15s", "0.45s", "0.2s"];
-
-function WindowsMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className={className} fill="currentColor">
-      <path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z" />
-    </svg>
-  );
-}
 
 function Person({ className }: { className?: string }) {
   return (
@@ -70,12 +68,12 @@ function QuestionWindow() {
   );
 }
 
-/** A video call on a Windows screen with the app's window over it; on phones the window sits under the call. */
+/** A video call on a computer screen with the app's window over it; on phones the window sits under the call. */
 function DesktopPicture() {
   return (
     <div
       role="img"
-      aria-label="A video call on a Windows computer with the prepwon window beside it, showing the next question to ask, the gap that was found and the owner's numbers."
+      aria-label="A video call on a computer with the prepwon window beside it, showing the next question to ask, the gap that was found and the owner's numbers."
       data-desktop-picture
       className="rounded-[20px] [border:1px_solid_rgba(241,236,246,.12)] bg-[radial-gradient(70%_90%_at_20%_0%,#2b3157,#16172a_70%)] p-[14px] [box-shadow:0_50px_120px_-50px_rgba(242,184,154,.3)] md:p-[22px]"
     >
@@ -171,7 +169,7 @@ function SharedScreen() {
 const POINTS = [
   {
     title: "No Bot in the Call",
-    body: "It records from your own computer, so nobody extra joins your Zoom, Google Meet or Microsoft Teams call.",
+    body: "On Windows and Mac, it records from your own computer, so nobody extra joins your Zoom, Google Meet or Microsoft Teams call.",
     Picture: TwoPeople,
   },
   {
@@ -181,12 +179,15 @@ const POINTS = [
   },
   {
     title: "Hidden When You Share",
-    body: "Share your screen and the window stays out of it. The prospect sees what you share, not your notes.",
+    body: "Share your screen on Windows and the window stays out of it. The prospect sees what you share, not your notes.",
     Picture: SharedScreen,
   },
 ];
 
-/** The Windows app. Nobody can download it yet, so it says Coming Soon and links nowhere. */
+/**
+ * The desktop app. Recording works on Windows and Mac only (Recall's SDK has no Linux build), and only
+ * Windows reliably hides a window from a shared screen, so the cards say which. Nobody can download it yet, so it says Coming Soon and links nowhere.
+ */
 export function DesktopApp() {
   return (
     <section id="desktop-app" className="scroll-mt-[60px] [border-top:1px_solid_rgba(241,236,246,.10)] p-[120px_0]">
@@ -200,16 +201,23 @@ export function DesktopApp() {
         </Reveal>
         <div className="flex flex-wrap items-center justify-between gap-[24px]">
           <p className="m-0 max-w-[660px] text-[18px] leading-[1.6] text-[#9a96aa]">
-            Owners come to a call with problems they know about, and some they don&apos;t. prepwon for Windows sits beside your
-            meeting and keeps their numbers, the gaps and the questions that bring both out in one place.
+            Owners come to a call with problems they know about, and some they don&apos;t. The prepwon desktop app sits beside
+            your meeting and keeps their numbers, the gaps and the questions that bring both out in one place.
           </p>
-          <span
-            data-coming-soon
-            className="inline-flex min-h-[44px] items-center gap-[10px] rounded-[10px] [border:1px_solid_rgba(242,184,154,.4)] bg-[rgba(242,184,154,.08)] px-[16px] text-[15px] font-semibold whitespace-nowrap text-[#f2b89a]"
-          >
-            <WindowsMark className="size-[15px]" />
-            Coming Soon for Windows
-          </span>
+          <div data-coming-soon className="flex flex-col gap-[10px] max-sm:w-full">
+            <span className="text-[15px] font-semibold text-[#f2b89a]">Coming Soon</span>
+            <ul className="m-0 grid list-none grid-cols-3 gap-[8px] p-0">
+              {SYSTEMS.map((system) => (
+                <li
+                  key={system.name}
+                  className={cn("flex items-center gap-[10px] rounded-[12px] bg-[rgba(255,255,255,.02)] p-[10px_14px] text-[14.5px] font-semibold max-sm:flex-col max-sm:gap-[8px]", LINE)}
+                >
+                  <ToolLogo src={system.logo} alt="" />
+                  {system.name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <Reveal>
           <DesktopPicture />

@@ -950,7 +950,13 @@ for (const path of ["/", "/product"]) {
       await openShown(page, path);
       const section = page.locator("#desktop-app");
       await expect(section.getByRole("heading", { name: /A Desktop App, Too\./ })).toBeVisible();
-      await expect(section.getByText("Coming Soon for Windows")).toBeVisible();
+      await expect(section.getByText("Coming Soon", { exact: true })).toBeVisible();
+      const systems = section.locator("[data-coming-soon] li");
+      await expect(systems).toHaveText(["Windows", "Mac", "Linux"]);
+      for (const logo of await systems.locator("img").all()) {
+        await logo.scrollIntoViewIfNeeded();
+        await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      }
       // No release can be downloaded, so nothing here may look like one.
       await expect(section.getByRole("link")).toHaveCount(0);
       const picture = (await section.locator("[data-desktop-picture]").boundingBox())!;
