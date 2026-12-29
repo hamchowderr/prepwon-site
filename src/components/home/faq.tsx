@@ -11,6 +11,10 @@ const QUESTIONS: Question[] = [
     a: "They see a notetaker named after you. Its camera shows only the numbers they gave you.",
   },
   {
+    q: "Is There a Desktop App?",
+    a: "Yes, for Windows and for Macs with Apple chips, and it is coming soon. It keeps the owner's numbers, the gaps and your questions beside the meeting. It also records the call on your own computer, so no notetaker joins. Until then, prepwon works in your browser.",
+  },
+  {
     q: "Do I Need a Credit Card?",
     a: "No. prepwon is free during the beta, and nothing needs a card.",
   },

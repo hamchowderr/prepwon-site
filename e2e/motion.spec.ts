@@ -89,6 +89,40 @@ test("a shorter page after picking an industry still brings in the sections belo
   await expect.poll(() => unseen(page)).toEqual([]);
 });
 
+test("an industry picked while the page is busy still shows its blocks", async ({ page }) => {
+  // A busy browser hands over "not displayed yet" and "displayed now" in one go. Hold both back to do the same.
+  await page.addInitScript(() => {
+    const w = window as unknown as { held: number; release: () => void };
+    const waiting: (() => void)[] = [];
+    let open = false;
+    w.held = 0;
+    w.release = () => {
+      open = true;
+      waiting.forEach((send) => send());
+    };
+    const Real = window.IntersectionObserver;
+    window.IntersectionObserver = class extends Real {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        const entries: IntersectionObserverEntry[] = [];
+        super((news, self) => {
+          if (open || !options?.rootMargin?.startsWith("1000000px")) return callback(news, self);
+          if (!entries.length) waiting.push(() => callback(entries, self));
+          entries.push(...news);
+          w.held += news.filter((e) => e.isIntersecting).length;
+        }, options);
+      }
+    };
+  });
+  await page.goto(base() + "/");
+  const shownButWaiting = () => page.locator("main [data-waiting]").evaluateAll((all) => all.filter((el) => el.getClientRects().length).length);
+  await page.waitForTimeout(500);
+  await page.locator("label[for='ind-law']").first().click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { held: number }).held)).toBeGreaterThan(0);
+  expect(await shownButWaiting()).toBeGreaterThan(0);
+  await page.evaluate(() => (window as unknown as { release: () => void }).release());
+  await expect.poll(shownButWaiting).toBe(0);
+});
+
 test("formula figures roll into place and read as plain numbers", async ({ page }) => {
   await page.goto(base() + "/");
   const section = page.locator("section", { has: page.getByRole("heading", { name: /Built on the Profit Formula/ }) });

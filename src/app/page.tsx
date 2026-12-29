@@ -9,6 +9,7 @@ import { Playbooks } from "@/components/home/playbooks";
 import { Screens } from "@/components/home/screens";
 import { Story } from "@/components/home/story";
 import { Tools } from "@/components/home/tools";
+import { DesktopApp } from "@/components/site/desktop-app";
 import { SiteShell } from "@/components/site/shell";
 import { SITE_URL } from "@/lib/site";
 
@@ -41,6 +42,7 @@ export default function HomePage() {
       <Brief />
       <Formula />
       <Screens />
+      <DesktopApp />
       <Playbooks />
       <Tools />
       <HomeFaq />
