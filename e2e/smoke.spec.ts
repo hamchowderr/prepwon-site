@@ -952,7 +952,7 @@ for (const path of ["/", "/product"]) {
       await expect(section.getByRole("heading", { name: /A Desktop App, Too\./ })).toBeVisible();
       await expect(section.getByText("Coming Soon", { exact: true })).toBeVisible();
       const systems = section.locator("[data-coming-soon] li");
-      await expect(systems).toHaveText(["Windows", "Mac", "Linux"]);
+      await expect(systems).toHaveText(["Windows", "Mac"]);
       for (const logo of await systems.locator("img").all()) {
         await logo.scrollIntoViewIfNeeded();
         await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

@@ -10,7 +10,6 @@ const LINE = "[border:1px_solid_rgba(241,236,246,.10)]";
 const SYSTEMS = [
   { name: "Windows", logo: "/logos/windows.svg" },
   { name: "Mac", logo: "/logos/apple.svg" },
-  { name: "Linux", logo: "/logos/linux.svg" },
 ];
 const CAPTION_CLASSES = ["t1", "t2", "t3", "t4"];
 const WAVE_DELAYS = ["0s", "0.3s", "0.15s", "0.45s", "0.2s"];
@@ -169,7 +168,7 @@ function SharedScreen() {
 const POINTS = [
   {
     title: "No Bot in the Call",
-    body: "On Windows and Mac, it records from your own computer, so nobody extra joins your Zoom, Google Meet or Microsoft Teams call.",
+    body: "It records from your own computer, so nobody extra joins your Zoom, Google Meet or Microsoft Teams call.",
     Picture: TwoPeople,
   },
   {
@@ -185,8 +184,8 @@ const POINTS = [
 ];
 
 /**
- * The desktop app. Recording works on Windows and Mac only (Recall's SDK has no Linux build), and only
- * Windows reliably hides a window from a shared screen, so the cards say which. Nobody can download it yet, so it says Coming Soon and links nowhere.
+ * The desktop app, for the two systems Recall's SDK records on (Macs need an Apple chip). Only
+ * Windows reliably hides a window from a shared screen, so that card says so. Nobody can download it yet, so it says Coming Soon and links nowhere.
  */
 export function DesktopApp() {
   return (
@@ -206,7 +205,7 @@ export function DesktopApp() {
           </p>
           <div data-coming-soon className="flex flex-col gap-[10px] max-sm:w-full">
             <span className="text-[15px] font-semibold text-[#f2b89a]">Coming Soon</span>
-            <ul className="m-0 grid list-none grid-cols-3 gap-[8px] p-0">
+            <ul className="m-0 grid list-none grid-cols-2 gap-[8px] p-0">
               {SYSTEMS.map((system) => (
                 <li
                   key={system.name}
