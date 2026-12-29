@@ -67,7 +67,8 @@ export function Reveal({
   useFreshTriggers();
   useEffect(() => {
     if (!waiting || !box.current) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setWaiting(false), { rootMargin: "1000000px 0px" });
+    // A busy browser can report "not displayed" and "displayed" together, so read every entry, not only the first.
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setWaiting(false), { rootMargin: "1000000px 0px" });
     io.observe(box.current);
     return () => io.disconnect();
   }, [waiting]);
