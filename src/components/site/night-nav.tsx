@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, ChevronDown, FileText, Layers, PhoneCall, Route, Users, Workflow, Wrench } from "lucide-react";
+import { BookOpen, ChevronDown, FileText, Layers, Monitor, PhoneCall, Route, Users, Workflow, Wrench } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { NavigationMenu } from "radix-ui";
@@ -20,11 +20,12 @@ export const MENUS: Menu[] = [
     href: "/product",
     label: "Product",
     blurb: "prepwon researches each booked prospect and hands you a report before the call.",
-    cols: 3,
+    cols: 4,
     entries: [
       { href: "/product", title: "How It Works", line: "From a booking to a better sales call", Icon: Route },
       { href: "/product#report", title: "The Pre-Call Report", line: "What you know before you say hello", Icon: FileText },
       { href: "/#playbooks", title: "Playbooks", line: "Your services and prices, shared by every rep", Icon: Layers },
+      { href: "/product#desktop-app", title: "Desktop App", line: "Coming soon for Windows", Icon: Monitor },
     ],
   },
   {

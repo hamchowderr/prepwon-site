@@ -36,7 +36,7 @@ export function SiteFooter({ tone }: { tone: Tone }) {
               key={col.title}
               data-footer-col
               className={
-                col.links.length > 3
+                col.links.length > 4
                   ? "flex flex-col gap-[12px] max-md:order-last max-md:col-span-2 max-md:grid max-md:grid-cols-2 max-md:gap-x-[24px]"
                   : "flex flex-col gap-[12px]"
               }

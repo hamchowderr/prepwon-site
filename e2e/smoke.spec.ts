@@ -166,7 +166,7 @@ for (const width of [800, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(base() + "/");
     const nav = page.locator("header nav").first();
-    for (const [name, perRow] of [["Product", 3], ["Who It's For", 3], ["Integrations", 4]] as const) {
+    for (const [name, perRow] of [["Product", 4], ["Who It's For", 3], ["Integrations", 4]] as const) {
       await expect(async () => {
         await page.mouse.move(0, 0);
         await nav.getByRole("button", { name, exact: true }).hover();
@@ -210,7 +210,7 @@ test("every header menu entry points at a page or section that exists", async ({
     for (const h of await nav.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!)))
       hrefs.add(h);
   }
-  expect(hrefs.size).toBe(11);
+  expect(hrefs.size).toBe(12);
   for (const href of hrefs) {
     const [path, hash] = href.split("#");
     await page.goto(base() + (path || "/"));
@@ -941,4 +941,32 @@ test("every section named beside a policy or guide is on its page", async ({ pag
     expect(hrefs.length).toBeGreaterThan(5);
     for (const href of hrefs) await expect(page.locator(`article ${href}`)).toHaveCount(1);
   }
+});
+
+for (const path of ["/", "/product"]) {
+  for (const width of [390, 768, 1280]) {
+    test(`${path} at ${width}px: the desktop app section fits and offers no download yet`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openShown(page, path);
+      const section = page.locator("#desktop-app");
+      await expect(section.getByRole("heading", { name: /A Desktop App, Too\./ })).toBeVisible();
+      await expect(section.getByText("Coming Soon for Windows")).toBeVisible();
+      // No release can be downloaded, so nothing here may look like one.
+      await expect(section.getByRole("link")).toHaveCount(0);
+      const picture = (await section.locator("[data-desktop-picture]").boundingBox())!;
+      const spill = await section.locator("[data-desktop-picture] *").evaluateAll((els) => Math.max(...els.map((el) => el.getBoundingClientRect().right)));
+      expect(spill).toBeLessThanOrEqual(picture.x + picture.width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+}
+
+test("the footer and the Product menu lead to the desktop app", async ({ page }) => {
+  await page.goto(base() + "/integrations");
+  await expect(page.locator("footer").getByRole("link", { name: "Desktop App" })).toHaveAttribute("href", "/product#desktop-app");
+  const nav = page.locator("header nav").first();
+  await nav.getByRole("button", { name: "Product", exact: true }).click();
+  await nav.getByRole("link", { name: /^Desktop App/ }).click();
+  await expect(page).toHaveURL(base() + "/product#desktop-app");
+  await expect(page.locator("#desktop-app")).toBeInViewport();
 });

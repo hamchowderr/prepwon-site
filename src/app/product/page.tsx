@@ -6,6 +6,7 @@ import { IndustryRadios } from "@/components/home/picker";
 import { Tools } from "@/components/home/tools";
 import { FollowUpClip, PracticeClip } from "@/components/product/clips";
 import { Principles, ProcessHero, ProcessStory } from "@/components/product/process";
+import { DesktopApp } from "@/components/site/desktop-app";
 import { SiteShell } from "@/components/site/shell";
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function Page() {
       <Brief />
       <PracticeClip />
       <Principles />
+      <DesktopApp />
       <FollowUpClip />
       <Tools />
       <Closing secondary={{ href: "/who-its-for", label: "See Who It's For" }} />
