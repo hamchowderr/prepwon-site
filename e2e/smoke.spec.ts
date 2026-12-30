@@ -229,7 +229,7 @@ test("/start sends the website, email and beta answers to the app", async ({ pag
   await stubApp(page);
   await page.goto(base() + "/start");
   const form = page.locator("main form").first();
-  await form.getByLabel(/website/i).fill("https://Acme.com/");
+  await form.getByRole("textbox", { name: /website/i }).fill("https://Acme.com/");
   await form.getByLabel(/email/i).fill("Rep@Acme.com");
   await answerQuestions(form);
   await form.getByRole("button", { name: "Join the Waitlist" }).click();
@@ -247,7 +247,7 @@ test("/start sends the website, email and beta answers to the app", async ({ pag
 test("/start will not send until each beta question is answered", async ({ page }) => {
   await page.goto(base() + "/start");
   const form = page.locator("main form").first();
-  await form.getByLabel(/website/i).fill("acme.com");
+  await form.getByRole("textbox", { name: /website/i }).fill("acme.com");
   await form.getByLabel(/email/i).fill("rep@acme.com");
   await form.getByRole("button", { name: "Join the Waitlist" }).click();
   await expect(form.getByText("Pick one.")).toHaveCount(3);
@@ -287,7 +287,7 @@ test("/start passes a friend's share code on to the app", async ({ page }) => {
   await stubApp(page);
   await page.goto(base() + "/start?ref=abc23456");
   const form = page.locator("main form").first();
-  await form.getByLabel(/website/i).fill("acme.com");
+  await form.getByRole("textbox", { name: /website/i }).fill("acme.com");
   await form.getByLabel(/email/i).fill("rep@acme.com");
   await answerQuestions(form);
   await form.getByRole("button", { name: "Join the Waitlist" }).click();
@@ -387,7 +387,7 @@ test("/start: the industry picker switches the report and the join steps", async
 test("/start shows how to fix an invalid entry and stays put", async ({ page }) => {
   await page.goto(base() + "/start");
   const form = page.locator("main form").first();
-  await form.getByLabel(/website/i).fill("acme");
+  await form.getByRole("textbox", { name: /website/i }).fill("acme");
   await form.getByLabel(/email/i).fill("rep");
   await form.getByRole("button", { name: "Join the Waitlist" }).click();
   await expect(form.getByText(/doesn't look like a website/)).toBeVisible();
@@ -409,7 +409,7 @@ test("the home hero asks only for the website and sends it to the app", async ({
   await page.goto(base() + "/");
   const form = page.getByRole("form", { name: "Join the beta" }).first();
   await expect(form.getByLabel(/email/i)).toHaveCount(0);
-  await form.getByLabel(/website/i).fill("https://Acme.com/");
+  await form.getByRole("textbox", { name: /website/i }).fill("https://Acme.com/");
   await form.getByRole("button", { name: /Join the Beta/i }).click();
   await page.waitForURL(/\/sign-in\?/);
   const url = new URL(page.url());

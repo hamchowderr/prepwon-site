@@ -21,8 +21,10 @@ export const BETA_QUESTIONS = [
     choices: [
       { value: "automation-ai-agency", label: "Automation & AI Agency" },
       { value: "voice-ai-agency", label: "Voice AI Agency" },
+      { value: "website-crm-agency", label: "Website & CRM Agency" },
       { value: "solo-builder", label: "Solo Builder" },
       { value: "agency-sales-team", label: "Agency Sales Team" },
+      { value: "other", label: "Other" },
     ],
   },
   {
