@@ -6,6 +6,16 @@ describe("beta form choices", () => {
     const builds = BETA_QUESTIONS.find((q) => q.name === "builds")!.choices.map((c) => c.label);
     expect(builds.filter((label) => /automation/i.test(label))).toEqual(["Automation & AI Agency"]);
   });
+
+  it("offers six kinds of builder, Other last, and sends the new ones to the app", () => {
+    const choices = BETA_QUESTIONS.find((q) => q.name === "builds")!.choices;
+    expect(choices).toHaveLength(6);
+    expect(choices.at(-1)!.label).toBe("Other");
+    for (const builds of ["website-crm-agency", "other"]) {
+      const params = new URL(signInHref({ email: "rep@acme.com", website: "acme.com", builds, calls: "1-5", crm: "none" })).searchParams;
+      expect(params.get("builds")).toBe(builds);
+    }
+  });
 });
 
 describe("normalizeWebsite", () => {

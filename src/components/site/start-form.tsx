@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import type { Tone } from "./logo";
 
 /** Columns that give a question's choices even rows; any other count sits three across. */
-const PICK_COLS: Record<number, string> = { 4: "grid-cols-2", 5: "grid-cols-6" };
+const PICK_COLS: Record<number, string> = { 4: "grid-cols-2", 5: "grid-cols-6", 6: "grid-cols-2" };
 
 /**
  * Company website, plus the work email unless `askEmail` is false. prepwon is
@@ -135,7 +135,7 @@ export function StartForm({
               className="m-0 flex min-w-0 flex-col gap-[8px] border-0 p-0"
             >
               <legend className={cn(label, "mb-[8px] p-0")}>{q.legend}</legend>
-              {/* Even rows: four choices sit two by two, five sit three across and then two wider ones. */}
+              {/* Even rows: four or six choices sit two across, five sit three across and then two wider ones. */}
               <div data-picks className={cn("grid gap-[6px]", PICK_COLS[q.choices.length] ?? "grid-cols-3")}>
                 {q.choices.map((c, i) => (
                   <label
