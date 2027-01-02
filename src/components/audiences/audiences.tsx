@@ -592,8 +592,9 @@ export function OwnCalls() {
               Built for Our Own Sales Calls First.
             </h2>
             <p className="m-0 text-[16.5px] leading-[1.6] text-[#9a96aa]">
-              Otaku Solutions, an automation and AI agency, built prepwon to prepare its own discovery calls and
-              uses it on every one of them.
+              Otaku Solutions built prepwon to prepare its own discovery calls and uses it on every one of them.
+              Otaku Solutions is a technology firm that educates, consults, and develops internal tools and
+              automated workflows for businesses and organizations.
             </p>
           </div>
           <a className="b bg" href="https://otakusolutions.io">
